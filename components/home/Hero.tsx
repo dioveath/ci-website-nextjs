@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Play, ShieldCheck } from 'lucide-react';
 
 import Container from '../layout/Container';
 import HeroPreview from './HeroPreview';
+import StatFigure from './StatFigure';
 import Section from '../layout/Section';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
@@ -81,7 +82,7 @@ export default function Hero({
                 <div key={stat.label} className="flex flex-col-reverse gap-1">
                   <dt className="text-sm text-muted-foreground">{stat.label}</dt>
                   <dd className="font-heading text-3xl font-semibold tracking-tight text-primary md:text-4xl">
-                    {stat.value}
+                    <StatFigure value={stat.value} />
                   </dd>
                 </div>
               ))}
