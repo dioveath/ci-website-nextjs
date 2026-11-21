@@ -2,7 +2,7 @@
 
 import { RefreshCw } from 'lucide-react';
 
-import { useServerAction } from '@/components/console/useServerAction';
+import { useServerAction } from '@/components/console/serverAction';
 import { Button } from '@/components/ui/button';
 import type { OrderId, OrderStatus } from '@/types/courses';
 

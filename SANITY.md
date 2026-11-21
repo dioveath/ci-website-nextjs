@@ -18,9 +18,9 @@ publishes editorial posts (`post` type) in the Studio. See "Blog" below.
 | Piece | Where | Notes |
 |---|---|---|
 | **Sanity Studio** (editing UI) | [`studio/`](studio/) | Separate project on Sanity 6 / React 19, needs Node >=22.12. Not embedded in the Next site (both are React 19 now, so embedding is possible, but it is deliberately kept separate). Deploy free to `*.sanity.studio`. |
-| **Schemas** | [`studio/schemaTypes/`](studio/schemaTypes/) | `course` (with `courseSection` / `courseLesson`), `service`, `post` (documents) + `homePage`, `siteSettings`, `contactPage`, `navigation` (singletons). `lessonContent` belongs to the private "Course content" workspace. |
+| **Schemas** | [`studio/schemaTypes/`](studio/schemaTypes/) | `course` (with `courseSection` / `courseLesson`), `courseCategory`, `instructor`, `service`, `post` (documents) + `homePage`, `siteSettings`, `contactPage`, `navigation` (singletons). `lessonContent` belongs to the private "Course content" workspace. |
 | **Workspaces** | [`studio/sanity.config.js`](studio/sanity.config.js) | **Website** (public dataset) and **Course content** (private dataset `course-content`, paid lesson bodies). See "Course content" below. |
-| **Seed data** | [`seed/seed.ndjson`](seed/seed.ndjson) | The current hardcoded content, ready to import. |
+| **Seed data** | [`seed/seed.ndjson`](seed/seed.ndjson) | Sample content, ready to import. Its courses, categories and instructor are generated from [`lib/courses/sampleCatalog.ts`](lib/courses/sampleCatalog.ts) by `npm run seed:catalog`; edit the sample and re-run rather than editing the seed by hand. |
 | **Read client** | [`lib/sanity/`](lib/sanity/) | `@sanity/client` + GROQ. Called from the Next app's server components (App Router). |
 
 Wired pages / components:
@@ -51,7 +51,7 @@ How it fits together:
 - [`getBlogPosts()`](lib/sanity/fetchers.ts) returns `[]` when Sanity is
   unconfigured, so with no CMS the blog shows its empty state — nothing breaks
   (consistent with the rest of the integration).
-- [`lib/blog/normalize.ts`](lib/blog/normalize.ts) turns posts into the one
+- [`lib/blog/posts.ts`](lib/blog/posts.ts) turns posts into the one
   shape the pages render: `getBlogSummaries()` for the list, newest first, and
   `getBlogDetail(slug)` for a single post.
 - [`app/blog/page.tsx`](app/blog/page.tsx) and [`app/blog/[id]/page.tsx`](app/blog/[id]/page.tsx)
@@ -92,7 +92,8 @@ npm run import-seed
 # (equivalent to: npx sanity dataset import ../seed/seed.ndjson production)
 ```
 
-This loads the 9 courses (sample sections, lessons and prices), 6 services, the
+This loads the 9 courses (sample sections, lessons, prices and course-page
+copy), their 4 categories and instructor, 6 services, the
 4 singleton documents, and one sample blog post. Cover images aren't in the seed:
 re-upload them per course in the Studio (the site falls back to `/george.jpg`
 until you do).

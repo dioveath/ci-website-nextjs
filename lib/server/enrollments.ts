@@ -4,7 +4,7 @@ import { Timestamp, type DocumentReference, type Transaction } from 'firebase-ad
 
 import { adminDb } from './firebaseAdmin';
 import { fail } from './errors';
-import { serialize } from './serialize';
+import { serialize } from './serialization';
 import { enrollmentId } from '../courses/ids';
 import { findLesson, isCourseComplete, resumeLessonId, summarizeProgress } from '../courses/progress';
 import type {

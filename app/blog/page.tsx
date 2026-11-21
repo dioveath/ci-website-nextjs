@@ -5,7 +5,7 @@ import CardGrid from '../../components/layout/CardGrid';
 import PageShell from '../../components/layout/PageShell';
 import Section from '../../components/layout/Section';
 import SectionHeading from '../../components/layout/SectionHeading';
-import { getBlogSummaries } from '../../lib/blog/normalize';
+import { getBlogSummaries } from '../../lib/blog/posts';
 
 export const metadata: Metadata = {
   title: 'Blog',

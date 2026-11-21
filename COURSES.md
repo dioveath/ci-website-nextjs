@@ -103,6 +103,10 @@ All of this is under `/admin`, which opens for administrators only. **Overview**
 
 Course content, prices and visibility are edited in the **Sanity Studio**:
 
+- **Course page** tab: the promise shown under the title, "What you will learn", "Who this course is for", the instructor and the course's questions and answers. Each is optional; the page leaves out whatever is empty.
+- **Category** groups courses by goal on `/courses`. Create categories and instructors once (their own document types) and pick them on each course.
+- **Recommended before this course** builds the learning path: the catalog orders courses by it and each course page links what comes before and after.
+- **Free preview** on a lesson lets anyone open it; the first preview video plays in the course page's hero.
 - **Price** is in rupees. Leave it empty for a free course. Khalti's minimum is Rs 10.
 - **Listed** off: the course stops being sold and disappears from `/courses`. Existing students keep access.
 - **Course ID and Lesson ID** are permanent keys for purchases and progress. Never change them once a course has sold.
@@ -180,9 +184,11 @@ app/courses/actions.ts              student server actions
 app/admin/actions.ts                admin: users and roles
 app/admin/courseActions.ts          admin: orders, enrollments, grants
 app/api/payments/[provider]/return/[orderId]/route.ts   provider redirect target
-app/courses/[id]/learn/[lessonId]/  lesson player
+app/courses/                        catalog, course page, lesson page
+components/lesson/                  the lesson player: header, outline, navigation, completion
+lib/courses/paths.ts, sampleCatalog.ts   learning paths; the bundled sample catalog
 app/certificates/[id]/              public certificate
-components/course/                  course card, curriculum, enroll/buy box, progress
+components/course/                  course card, hero, curriculum, enroll card, queries
 lib/server/sessionCookie.ts, session.ts   the server session: cookie, requireUser, requireAdminUser
 lib/server/learner.ts, profiles.ts, adminStats.ts   what the dashboards read
 app/api/session/route.ts, proxy.ts   opening and closing the session; redirects for the signed-in areas

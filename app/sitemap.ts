@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { getCourseIds } from '../lib/sanity/fetchers';
-import { getBlogSummaries } from '../lib/blog/normalize';
+import { getBlogSummaries } from '../lib/blog/posts';
 import { SITE_URL, STATIC_ROUTES } from '../lib/site';
 
 export const revalidate = 3600;

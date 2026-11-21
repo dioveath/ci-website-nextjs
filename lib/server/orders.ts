@@ -4,7 +4,7 @@ import { Timestamp, type DocumentReference } from 'firebase-admin/firestore';
 
 import { adminDb } from './firebaseAdmin';
 import { fail } from './errors';
-import { serialize } from './serialize';
+import { serialize } from './serialization';
 import { activateEnrollment, enrollmentRef, getEnrollment, hasActiveAccess, type Student } from './enrollments';
 import { isSampleCatalog } from './catalog';
 import { gatewayFor } from './payments';

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 
-import { useServerAction } from '@/components/console/useServerAction';
+import { useServerAction } from '@/components/console/serverAction';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

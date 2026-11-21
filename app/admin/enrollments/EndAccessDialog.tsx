@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { useServerAction } from '@/components/console/useServerAction';
+import { useServerAction } from '@/components/console/serverAction';
 import {
   AlertDialog,
   AlertDialogCancel,

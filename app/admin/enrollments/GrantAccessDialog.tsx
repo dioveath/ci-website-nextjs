@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { UserPlus } from 'lucide-react';
 
-import { useServerAction } from '@/components/console/useServerAction';
+import { useServerAction } from '@/components/console/serverAction';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

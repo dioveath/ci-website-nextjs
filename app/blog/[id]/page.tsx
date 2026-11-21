@@ -7,7 +7,7 @@ import PortableBody from '../../../components/blog/PortableBody';
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
 import { Badge } from '../../../components/ui/badge';
-import { getBlogDetail } from '../../../lib/blog/normalize';
+import { getBlogDetail } from '../../../lib/blog/posts';
 
 export const revalidate = 60;
 

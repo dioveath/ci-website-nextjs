@@ -12,7 +12,7 @@ import type {
 import { COURSE_LEVELS } from '../../types/courses';
 import { isCourseId, isLessonId } from './ids';
 
-export const DEFAULT_COVER_IMAGE = '/george.jpg';
+const DEFAULT_COVER_IMAGE = '/george.jpg';
 
 type Maybe<T> = T | null | undefined;
 
