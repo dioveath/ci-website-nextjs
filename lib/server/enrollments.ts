@@ -10,6 +10,7 @@ import { findLesson, isCourseComplete, resumeLessonId, summarizeProgress } from 
 import type {
   CatalogCourse,
   CertificateDoc,
+  CertificateDTO,
   CertificateId,
   CourseAccess,
   EnrollmentDoc,
@@ -188,4 +189,12 @@ export async function listEnrollmentsFor(uid: Uid): Promise<Array<{ id: string; 
   return snapshot.docs
     .map((doc) => ({ id: doc.id, enrollment: doc.data() as EnrollmentDoc }))
     .sort((a, b) => b.enrollment.enrolledAt.toMillis() - a.enrollment.enrolledAt.toMillis());
+}
+
+/** The certificates a student has earned, newest first. */
+export async function listCertificatesFor(uid: Uid): Promise<CertificateDTO[]> {
+  const snapshot = await adminDb().collection(CERTIFICATES).where('uid', '==', uid).get();
+  return snapshot.docs
+    .map((doc) => serialize(doc.id as CertificateId, doc.data() as CertificateDoc))
+    .sort((a, b) => b.issuedAt - a.issuedAt);
 }

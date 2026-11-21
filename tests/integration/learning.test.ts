@@ -7,8 +7,9 @@ import {
   enrollFree,
   getCourseAccess,
   getLesson,
-  getMyCourses,
 } from '../../app/courses/actions';
+import { listCertificatesFor } from '../../lib/server/enrollments';
+import { courseToResume, myCourses } from '../../lib/server/learner';
 import { normalizeCourse } from '../../lib/courses/catalog';
 import { allLessons } from '../../lib/courses/progress';
 import { coursesFallback } from '../../lib/sanity/fallbacks';
@@ -123,11 +124,17 @@ describe('progress and certificates', () => {
     assert.equal(certificates.docs[0].data().courseTitle, FREE.title);
     assert.equal(certificates.docs[0].data().studentName, 'User alice');
 
-    const mine = await getMyCourses(alice);
-    assert.ok(mine.ok);
-    assert.equal(mine.data.length, 1);
-    assert.equal(mine.data[0].progress.percent, 100);
-    assert.equal(mine.data[0].enrollment.certificateId, certificateId);
+    const mine = await myCourses('alice');
+    assert.equal(mine.length, 1);
+    assert.equal(mine[0].progress.percent, 100);
+    assert.equal(mine[0].enrollment.certificateId, certificateId);
+    assert.equal(courseToResume(mine), null, 'a finished course is not offered for resuming');
+
+    const earned = await listCertificatesFor('alice');
+    assert.equal(earned.length, 1);
+    assert.equal(earned[0].id, certificateId);
+    assert.equal(typeof earned[0].issuedAt, 'number');
+    assert.equal((await listCertificatesFor('bob')).length, 0);
 
     expectError(await completeLesson(alice, { courseId: FREE.id, lessonId: 'nope' }), 'not_found');
   });
@@ -139,8 +146,7 @@ describe('progress and certificates', () => {
     expectError(await getLesson(alice, { courseId: FREE.id, lessonId: locked.id }), 'not_enrolled');
     const access = await getCourseAccess(alice, FREE.id);
     assert.ok(access.ok && !access.data.hasAccess && access.data.enrollment?.status === 'revoked');
-    const mine = await getMyCourses(alice);
-    assert.ok(mine.ok && mine.data.length === 0);
+    assert.equal((await myCourses('alice')).length, 0);
 
     // Enrolling again restores access and keeps earlier progress.
     await adminDb().doc(`enrollments/${FREE.id}_alice`).update({ [`progress.${lessons[0].id}`]: { completedAt: new Date() } });

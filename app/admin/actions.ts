@@ -2,22 +2,16 @@
 
 import { requireAdmin } from '../../lib/server/authz';
 import { fail, runAction } from '../../lib/server/actions';
-import { listAllUsers, setAdminRole } from '../../lib/server/roles';
+import { setAdminRole } from '../../lib/server/roles';
 import { isUid } from '../../lib/courses/ids';
-import type { ActionResult, AdminUserRow } from '../../types/courses';
+import type { ActionResult } from '../../types/courses';
 
 /*
  * Admin panel server actions. Each one re-checks the caller's `admin` claim
  * (with revocation), whatever the UI shows. Course and order management are
- * in app/admin/courseActions.ts.
+ * in app/admin/courseActions.ts. The pages read what they list on the server
+ * (lib/server), so there are no "list" actions here.
  */
-
-export async function listUsers(idToken: string): Promise<ActionResult<AdminUserRow[]>> {
-  return runAction('listUsers', async () => {
-    await requireAdmin(idToken);
-    return listAllUsers();
-  });
-}
 
 export async function setAdmin(
   idToken: string,

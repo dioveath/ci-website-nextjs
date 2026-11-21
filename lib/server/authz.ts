@@ -20,7 +20,8 @@ export interface Caller {
   isAdmin: boolean;
 }
 
-function toCaller(token: DecodedIdToken): Caller {
+/** Shared with the session cookie (lib/server/sessionCookie.ts), which carries the same claims. */
+export function toCaller(token: DecodedIdToken): Caller {
   const email = token.email ?? null;
   return {
     uid: token.uid,

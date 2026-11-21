@@ -87,6 +87,22 @@ PageShell            header + main landmark + footer + skip link
       CardGrid       the 2/3/4-column grid
 ```
 
+The signed-in areas (`/dashboard`, `/admin`) have their own scaffold, in
+`components/console/`:
+
+```
+ConsoleShell         sidebar + header bar + main landmark + toasts + skip link
+  PageHeader         the page's h1, its description and its main action
+  StatGrid/StatCard  the headline figures of an overview
+  Panel              a titled card; `flush` holds a table
+  EmptyState         what a list shows when there is nothing in it yet
+```
+
+The sidebar primitive's `sidebar-*` colour roles are aliases of `card`,
+`accent`, `border` and `ring` in the theme map, so the console introduces no
+new colour values. Tables take `numeric` (figures) and `wrap` (long text) on
+their cells instead of utility classes.
+
 `Section tone="brand"` is the only place the brand gradient belongs. It used
 to be the background of every page, behind white body text that measured
 2.65:1 against the gradient's light stop.
@@ -113,9 +129,9 @@ Four, each scoped in `eslint.config.mjs` with its reason:
   reproduced in its owner's colours or not at all.
 - `app/**/opengraph-image.tsx` may use inline styles. Satori supports neither
   classes nor custom properties.
-- `not-prose` and `toaster` are allowed class names. Both are real — one from
-  `@tailwindcss/typography`, one from Sonner — but neither is generated from
-  the theme.
+- `not-prose` is an allowed class name everywhere, and `toaster` inside
+  `components/ui`. Both are real — one from `@tailwindcss/typography`, one
+  from Sonner — but neither is generated from the theme.
 
 ---
 

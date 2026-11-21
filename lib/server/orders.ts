@@ -198,3 +198,11 @@ export async function reconcilePendingOrders(uid: Uid, courseId?: CourseId): Pro
   }
   return stillPending;
 }
+
+/** Every order the user has placed, newest first. */
+export async function listOrdersFor(uid: Uid): Promise<OrderDTO[]> {
+  const snapshot = await adminDb().collection(ORDERS).where('uid', '==', uid).get();
+  return snapshot.docs
+    .map((doc) => toOrderDTO(doc.id, doc.data() as OrderDoc))
+    .sort((a, b) => b.createdAt - a.createdAt);
+}
