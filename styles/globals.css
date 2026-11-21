@@ -118,17 +118,17 @@
   --card: #ffffff;
   --card-foreground: #0f172a;
 
-  --primary: #0369a1;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
 
-  --secondary: #e0f2fe;
-  --secondary-foreground: #075985;
+  --secondary: #dbeafe;
+  --secondary-foreground: #1e40af;
 
   --muted: #f4f6fb;
   --muted-foreground: #475569;
 
-  --accent: #e0f2fe;
-  --accent-foreground: #075985;
+  --accent: #dbeafe;
+  --accent-foreground: #1e40af;
 
   --highlight: #f3a712;
   --highlight-foreground: #271c03;
@@ -138,12 +138,12 @@
 
   --border: #dfe5f0;
   --input: #64748b;
-  --ring: #0369a1;
+  --ring: #2563eb;
 
-  --brand-from: #0369a1;
-  --brand-to: #082f49;
+  --brand-from: #1d4ed8;
+  --brand-to: #172554;
   --on-brand: #ffffff;
-  --on-brand-muted: #d8effe;
+  --on-brand-muted: #cfe0fd;
 
   --shadow-tint-weak: rgb(15 23 42 / 0.06);
   --shadow-tint: rgb(15 23 42 / 0.08);
@@ -160,18 +160,18 @@
   --card-foreground: #e8edf8;
 
   /* On a dark surface the primary has to be the light half of the pair, so
-     the sky lightens to sky-400 -- paired with dark text. */
-  --primary: #38bdf8;
-  --primary-foreground: #082f49;
+     the blue lightens to blue-400 -- paired with dark text. */
+  --primary: #60a5fa;
+  --primary-foreground: #172554;
 
-  --secondary: #132c42;
-  --secondary-foreground: #c3e3f8;
+  --secondary: #1b2742;
+  --secondary-foreground: #c9d8f6;
 
   --muted: #101729;
   --muted-foreground: #9fb0d0;
 
-  --accent: #132c42;
-  --accent-foreground: #c3e3f8;
+  --accent: #1b2742;
+  --accent-foreground: #c9d8f6;
 
   --highlight: #f6b93f;
   --highlight-foreground: #271c03;
@@ -183,12 +183,12 @@
 
   --border: #263453;
   --input: #7a8cb0;
-  --ring: #38bdf8;
+  --ring: #60a5fa;
 
-  --brand-from: #075985;
-  --brand-to: #07192b;
+  --brand-from: #1e40af;
+  --brand-to: #0a102b;
   --on-brand: #ffffff;
-  --on-brand-muted: #d8effe;
+  --on-brand-muted: #cfe0fd;
 
   --shadow-tint-weak: rgb(0 0 0 / 0.3);
   --shadow-tint: rgb(0 0 0 / 0.4);
