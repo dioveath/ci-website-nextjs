@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import Container from '../layout/Container';
 import HeroPreview from './HeroPreview';
 import Section from '../layout/Section';
-import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
 import type { CatalogCourse } from '../../types';
@@ -34,8 +33,6 @@ export default function Hero({
 
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12">
           <div className="flex flex-col items-start gap-6">
-            <Badge variant="on-brand">Online courses &middot; since 2015</Badge>
-
             <h1 className="text-4xl font-bold tracking-tight text-on-brand sm:text-5xl xl:text-6xl">
               {hero.title}
             </h1>
