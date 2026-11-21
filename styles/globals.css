@@ -284,6 +284,24 @@
   }
 }
 
+@utility draw {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* --------------------------------------------------------------- base layer
 
   Element defaults belong in @layer base. Tailwind v4 emits utilities inside
