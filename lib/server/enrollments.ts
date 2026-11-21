@@ -22,7 +22,7 @@ import type {
 } from '../../types/courses';
 
 export const ENROLLMENTS = 'enrollments';
-export const CERTIFICATES = 'certificates';
+const CERTIFICATES = 'certificates';
 
 export function enrollmentRef(courseId: string, uid: Uid): DocumentReference<EnrollmentDoc> {
   return adminDb()

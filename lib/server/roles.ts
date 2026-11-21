@@ -41,7 +41,7 @@ export async function findUser(uidOrEmail: string): Promise<UserRecord | null> {
   return lookup.catch(() => null);
 }
 
-export function toAdminUserRow(user: UserRecord): AdminUserRow {
+function toAdminUserRow(user: UserRecord): AdminUserRow {
   const created = Date.parse(user.metadata.creationTime);
   return {
     uid: user.uid,

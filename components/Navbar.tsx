@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils';
 import useAuth from '@/lib/auth';
 import { useNavigation } from '@/lib/sanity/hooks';
 
-export interface NavLink {
+interface NavLink {
   href: string;
   label: string;
 }

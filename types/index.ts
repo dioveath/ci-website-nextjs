@@ -36,13 +36,6 @@ export interface UserContact {
   address: string;
 }
 
-/** The profile fields a user may change. Must match firestore.rules. */
-export const USER_EDITABLE_FIELDS = [
-  'first_name', 'last_name', 'profile_URL', 'cover_URL', 'medias', 'on_board',
-] as const satisfies readonly (keyof UserData)[];
-
-export type UserProfileUpdate = Partial<Pick<UserData, (typeof USER_EDITABLE_FIELDS)[number]>>;
-
 /** What the auth layer hands to UserService.addNewUser. */
 export interface NewUserInput {
   id: string;
@@ -64,14 +57,14 @@ export interface Media {
   fullPath?: string;
 }
 
-export interface Thumbnail {
+interface Thumbnail {
   id: string;
   downloadURL: string;
 }
 
 /* --------------------------------------------------------------- articles -- */
 
-export type ArticleState = 'pending' | 'published' | 'rejected';
+type ArticleState = 'pending' | 'published' | 'rejected';
 
 export interface Article {
   id: string;
@@ -88,7 +81,7 @@ export interface Article {
 
 /* ---------------------------------------------------------- editor bodies -- */
 
-export interface TiptapMark {
+interface TiptapMark {
   type: string;
   attrs?: Record<string, any>;
 }
@@ -110,4 +103,4 @@ export type ArticleBody = TiptapDoc | TiptapNode | null;
 /* ---------------------------------------------------------------- courses -- */
 
 export type * from './courses';
-export { COURSE_LEVELS, PAYMENT_PROVIDERS } from './courses';
+

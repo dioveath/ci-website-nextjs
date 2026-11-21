@@ -6,7 +6,7 @@ import AddArticleContainer from './AddArticleContainer';
 import ViewArticleContainer from './ViewArticleContainer';
 import type { Article } from '@/types';
 
-export interface ArticlePageContext {
+interface ArticlePageContext {
   page: number;
   setPage: (page: number) => void;
   setArticle: (article: Article | null) => void;

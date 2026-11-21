@@ -8,7 +8,7 @@ import { doc, getDoc, updateDoc, arrayUnion, arrayRemove, writeBatch } from "fir
 import { uploadBytesResumable, ref, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import { firebaseStore, firebaseStorage } from "./firebase";
-import type { Media, NewUserInput, UserContact, UserData, UserProfileUpdate } from '../types';
+import type { Media, NewUserInput, UserContact, UserData } from '../types';
 
 const USERS = "ci_users";
 const DEFAULT_AVATAR_LINK =
@@ -58,10 +58,6 @@ export async function createUser(input: NewUserInput): Promise<void> {
   await batch.commit();
 }
 
-/** Only the fields in USER_EDITABLE_FIELDS; firestore.rules rejects the rest. */
-export async function updateUser(userId: string, data: UserProfileUpdate): Promise<void> {
-  await updateDoc(userRef(userId), data);
-}
 
 function uploadImage(file: File, onProgress?: (percent: number) => void): Promise<Media> {
   if (!file.type.startsWith('image/')) return Promise.reject(new Error('Only images can be uploaded.'));

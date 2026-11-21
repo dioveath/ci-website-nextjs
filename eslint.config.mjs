@@ -109,8 +109,7 @@ const config = [
     rules: {
       "shadcn/no-restyle": "off",
       "shadcn/no-arbitrary-values": "off",
-      // `toaster` is a class the Sonner library owns, not one Tailwind generates.
-      "shadcn/no-unknown-classes": ["error", { allow: ["not-prose", "toaster"] }]
+      "shadcn/no-unknown-classes": ["error", { allow: ["not-prose"] }]
     }
   }
 ];

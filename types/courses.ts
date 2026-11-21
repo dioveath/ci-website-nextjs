@@ -24,20 +24,11 @@ export type OrderId = string;
 /** `${courseId}_${uid}`: one enrollment per student per course. */
 export type EnrollmentId = `${CourseId}_${Uid}`;
 export type CertificateId = string;
-export type EpochMs = number;
+type EpochMs = number;
 
 /** Satisfied by both the browser SDK's and the Admin SDK's Timestamp. */
-export interface FirestoreTime {
+interface FirestoreTime {
   toMillis(): number;
-}
-
-/* ----------------------------------------------------------------- roles -- */
-
-export type GlobalRole = 'admin';
-/** Custom claims on the Firebase ID token. A missing key means "not granted". */
-export type RoleClaims = Partial<Record<GlobalRole, true>>;
-export interface RoleFlags {
-  isAdmin: boolean;
 }
 
 /* ----------------------------------------------------- catalog (public) -- */
@@ -46,7 +37,7 @@ export interface RoleFlags {
 export type CourseLevel = 'Beginner' | 'Intermediate' | 'Advance';
 export const COURSE_LEVELS: readonly CourseLevel[] = ['Beginner', 'Intermediate', 'Advance'];
 
-export type LessonType = 'video' | 'article';
+type LessonType = 'video' | 'article';
 
 export interface Money {
   /** Smallest unit (paisa), so there is never a rounding error. */
@@ -166,14 +157,14 @@ export interface PaymentOption {
 
 /* ----------------------------------------------------------- enrollments -- */
 
-export type EnrollmentStatus = 'active' | 'refunded' | 'revoked';
+type EnrollmentStatus = 'active' | 'refunded' | 'revoked';
 
 export type EnrollmentSource =
   | { type: 'purchase'; orderId: OrderId }
   | { type: 'free' }
   | { type: 'grant'; grantedBy: Uid; reason?: string };
 
-export interface LessonProgress {
+interface LessonProgress {
   completedAt: FirestoreTime;
 }
 

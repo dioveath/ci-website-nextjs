@@ -66,10 +66,6 @@ function resolveCredential(): Credential | null | 'emulator' {
   return onGoogleCloud ? applicationDefault() : null;
 }
 
-export function isAdminConfigured(): boolean {
-  return resolveCredential() !== null;
-}
-
 function admin() {
   if (globalForAdmin.__ciAdmin) return globalForAdmin.__ciAdmin;
 

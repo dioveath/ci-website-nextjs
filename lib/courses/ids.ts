@@ -3,8 +3,8 @@ import type { CourseId, EnrollmentId, LessonId, Uid } from '../../types/courses'
 // Course ids may not contain "_" so that `${courseId}_${uid}` always splits
 // back unambiguously at the first underscore. The Studio enforces the same
 // patterns (studio/schemaTypes/documents/course.js).
-export const COURSE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
-export const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,95}$/;
+const COURSE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,95}$/;
 // Firebase Auth uids: up to 128 characters, never "/".
 const UID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 

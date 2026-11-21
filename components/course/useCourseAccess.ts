@@ -7,7 +7,7 @@ import { unwrap } from '@/lib/actions/result';
 import { getCourseAccess } from '@/app/courses/actions';
 import type { CourseId, LessonId } from '@/types/courses';
 
-export const courseAccessKey = (courseId: CourseId, uid: string | undefined) =>
+const courseAccessKey = (courseId: CourseId, uid: string | undefined) =>
   ['course_access', courseId, uid ?? 'anonymous'] as const;
 
 /**

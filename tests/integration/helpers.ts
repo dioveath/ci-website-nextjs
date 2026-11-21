@@ -4,7 +4,7 @@
  */
 import { adminAuth, adminDb } from '../../lib/server/firebaseAdmin';
 
-export const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT || 'demo-charicha-test';
+const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT || 'demo-charicha-test';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST) {
   throw new Error('Integration tests must run against the emulators: npm run test:integration');

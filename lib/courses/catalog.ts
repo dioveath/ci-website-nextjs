@@ -16,7 +16,7 @@ import { isCourseId, isLessonId } from './ids';
  * a half-filled document in the Studio can never crash a page.
  */
 
-export const DEFAULT_COVER_IMAGE = '/george.jpg';
+const DEFAULT_COVER_IMAGE = '/george.jpg';
 
 type Maybe<T> = T | null | undefined;
 
@@ -29,7 +29,7 @@ export interface RawLesson {
   video?: Maybe<{ provider?: Maybe<string>; videoUid?: Maybe<string> }>;
 }
 
-export interface RawSection {
+interface RawSection {
   key?: Maybe<string>;
   title?: Maybe<string>;
   lessons?: Maybe<RawLesson[]>;

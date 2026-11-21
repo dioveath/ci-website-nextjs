@@ -67,4 +67,4 @@ function firebaseAuth(): Auth | null {
   return authInstance;
 }
 
-export { firebaseApp, firebaseStore, firebaseStorage, firebaseAuth };
+export { firebaseStore, firebaseStorage, firebaseAuth };
