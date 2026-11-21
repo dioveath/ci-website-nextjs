@@ -10,7 +10,7 @@ export default function FinalCta() {
       <div aria-hidden className="brand-backdrop absolute inset-0 -z-10" />
 
       <div className="reveal flex flex-col items-center gap-6 text-center">
-        <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-on-brand md:text-5xl">
+        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-on-brand md:text-5xl">
           Ready to start learning?
         </h2>
         <p className="max-w-xl text-base text-on-brand-muted md:text-lg">

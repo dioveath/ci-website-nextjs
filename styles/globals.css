@@ -304,16 +304,21 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* Inter's recommended tracking at text sizes; headings tighten further. */
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings carry the display face; size and weight stay with the utility. */
+  /* Headings carry the display face, tight by default; size stays with the
+     utility, and font-semibold/tracking-tight utilities still win over these. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 

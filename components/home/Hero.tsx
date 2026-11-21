@@ -33,7 +33,7 @@ export default function Hero({
 
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12">
           <div className="flex flex-col items-start gap-6">
-            <h1 className="text-4xl font-bold tracking-tight text-on-brand sm:text-5xl xl:text-6xl">
+            <h1 className="text-4xl font-semibold tracking-tight text-on-brand sm:text-5xl xl:text-6xl">
               {hero.title}
             </h1>
 
@@ -80,7 +80,7 @@ export default function Hero({
               // the DOM, while the figure reads better above its label.
               <div key={stat.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-                <dd className="font-heading text-3xl font-bold tracking-tight text-primary md:text-4xl">
+                <dd className="font-heading text-3xl font-semibold tracking-tight text-primary md:text-4xl">
                   {stat.value}
                 </dd>
               </div>
