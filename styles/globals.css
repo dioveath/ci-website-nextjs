@@ -113,83 +113,82 @@
   --radius: 0.75rem;
 
   --background: #ffffff;
-  --foreground: #0f1e20;
+  --foreground: #131735;
 
   --card: #ffffff;
-  --card-foreground: #0f1e20;
+  --card-foreground: #131735;
 
-  --primary: #0a6457;
+  --primary: #4338ca;
   --primary-foreground: #ffffff;
 
-  --secondary: #e6f1ef;
-  --secondary-foreground: #09433a;
+  --secondary: #e9ebfb;
+  --secondary-foreground: #2b2f78;
 
-  --muted: #f3f8f7;
-  --muted-foreground: #46605f;
+  --muted: #f4f5fc;
+  --muted-foreground: #4c5370;
 
-  --accent: #e6f1ef;
-  --accent-foreground: #09433a;
+  --accent: #e9ebfb;
+  --accent-foreground: #2b2f78;
 
-  --highlight: #efb53a;
-  --highlight-foreground: #1e2c2d;
+  --highlight: #f3a712;
+  --highlight-foreground: #271c03;
 
-  --destructive: #ae1f1b;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
 
-  --border: #d7e4e2;
-  --input: #6b8785;
-  --ring: #0a6457;
+  --border: #dbdeef;
+  --input: #6e74a0;
+  --ring: #4338ca;
 
-  --brand-from: #0a5b4f;
-  --brand-to: #0c2326;
+  --brand-from: #4338ca;
+  --brand-to: #1e1b4b;
   --on-brand: #ffffff;
-  --on-brand-muted: #d6eae6;
+  --on-brand-muted: #c9cffa;
 
-  --shadow-tint-weak: rgb(15 30 32 / 0.06);
-  --shadow-tint: rgb(15 30 32 / 0.08);
-  --shadow-tint-strong: rgb(15 30 32 / 0.16);
+  --shadow-tint-weak: rgb(19 23 53 / 0.06);
+  --shadow-tint: rgb(19 23 53 / 0.08);
+  --shadow-tint-strong: rgb(19 23 53 / 0.16);
 }
 
 /* --------------------------------------------------------------- dark theme */
 
 .dark {
-  --background: #0c1819;
-  --foreground: #e7f3f1;
+  --background: #0b0e22;
+  --foreground: #e8eafb;
 
-  --card: #142728;
-  --card-foreground: #e7f3f1;
+  --card: #151936;
+  --card-foreground: #e8eafb;
 
   /* On a dark surface the primary has to be the light half of the pair, so
-     the teal that failed behind white text in the old palette finally has a
-     legitimate home -- paired with dark text. */
-  --primary: #19b7a6;
-  --primary-foreground: #04201c;
+     the indigo lightens to its 400 weight -- paired with dark text. */
+  --primary: #818cf8;
+  --primary-foreground: #0d1033;
 
-  --secondary: #1c3334;
-  --secondary-foreground: #cbe3e0;
+  --secondary: #1d2348;
+  --secondary-foreground: #ccd3f8;
 
-  --muted: #122324;
-  --muted-foreground: #9bbab9;
+  --muted: #141833;
+  --muted-foreground: #a6aedb;
 
-  --accent: #1c3334;
-  --accent-foreground: #cbe3e0;
+  --accent: #1d2348;
+  --accent-foreground: #ccd3f8;
 
-  --highlight: #f0bc4d;
-  --highlight-foreground: #231a05;
+  --highlight: #f6b93f;
+  --highlight-foreground: #271c03;
 
   /* Light enough to read as error text on the dark page, which forces the
      paired foreground dark -- white on this would only reach 3:1. */
   --destructive: #f0666b;
   --destructive-foreground: #1a0f0f;
 
-  --border: #294042;
-  --input: #7b9a9c;
-  --ring: #19b7a6;
+  --border: #2a3060;
+  --input: #7d86c0;
+  --ring: #818cf8;
 
-  --brand-from: #0a5b4f;
-  --brand-to: #081314;
+  --brand-from: #312e81;
+  --brand-to: #0a0c26;
   --on-brand: #ffffff;
-  --on-brand-muted: #d6eae6;
+  --on-brand-muted: #c9cffa;
 
   --shadow-tint-weak: rgb(0 0 0 / 0.3);
   --shadow-tint: rgb(0 0 0 / 0.4);
