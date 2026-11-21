@@ -16,7 +16,7 @@
      puts them back if one is ever installed.
 
   Fonts are self-hosted via next/font in app/layout.tsx, which supplies
-  --font-raleway and --font-montserrat-loaded. A remote
+  --font-inter and --font-space-grotesk. A remote
   @import url(fonts.googleapis.com) here was dropped by the CSS pipeline, so
   the fonts never loaded.
 */
@@ -90,8 +90,8 @@
   --color-on-brand: var(--on-brand);
   --color-on-brand-muted: var(--on-brand-muted);
 
-  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat-loaded), var(--font-raleway), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
 
   /* One radius, derived steps. */
   --radius-sm: calc(var(--radius) - 4px);
