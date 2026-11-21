@@ -206,6 +206,75 @@
   color: var(--on-brand);
 }
 
+/*
+  Depth for a brand band: two soft glows and a hairline grid, faded out
+  towards the bottom edge. Purely decorative, so it goes on an absolutely
+  positioned, aria-hidden layer behind the content -- never on the element
+  that holds the text.
+
+  Every stop is a token mixed with transparency, so it follows the theme and
+  there is no literal colour here. The glows stay weak on purpose: the
+  contrast gate verifies `on-brand` against the two gradient stops, and a
+  strong light glow behind text would quietly undercut that guarantee.
+*/
+@utility brand-backdrop {
+  background-image:
+    radial-gradient(
+      45% 55% at 88% 8%,
+      color-mix(in oklch, var(--highlight) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 50% at 0% 100%,
+      color-mix(in oklch, var(--on-brand) 8%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--on-brand) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--on-brand) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    3.5rem 3.5rem,
+    3.5rem 3.5rem;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/*
+  Scroll reveal, in CSS alone: the element fades and rises as it enters the
+  viewport, driven by its own position rather than by a script.
+
+  Both guards matter. Without scroll-driven animation support the rule never
+  applies, so the content is simply visible -- there is no hidden state to get
+  stuck in. And a visitor who asked for reduced motion gets no movement.
+
+  `animation-timeline` is declared after the shorthand because the shorthand
+  resets it.
+*/
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
 /* --------------------------------------------------------------- base layer
 
   Element defaults belong in @layer base. Tailwind v4 emits utilities inside

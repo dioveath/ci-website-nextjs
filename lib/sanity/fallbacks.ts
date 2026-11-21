@@ -30,11 +30,13 @@ export const siteSettingsFallback = {
 };
 
 export const homePageFallback = {
+  // The courses are digital and self-paced, so the default copy says so. It
+  // used to describe classrooms and facilities, which the site no longer sells.
   hero: {
-    title: 'Start your Tech Journey!',
+    title: 'Real tech skills, at your own pace',
     subtitle:
-      'Welcome to Charicha Institute, a premier computer training institute offering expert-led courses for all levels. Our team of qualified instructors and state-of-the-art facilities are dedicated to helping you succeed in the tech industry. Explore our course catalog and sign up for a class today.',
-    ctaLabel: 'Join Us',
+      'Self-paced online courses from Charicha Institute, from your first steps with a computer to programming and web development. Start today and learn whenever it suits you.',
+    ctaLabel: 'Get started',
     ctaLink: '/login',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
@@ -43,7 +45,7 @@ export const homePageFallback = {
     { value: '10+', label: 'Years teaching' },
     { value: '1,500+', label: 'Students trained' },
     { value: '20+', label: 'Courses offered' },
-    { value: '6', label: 'Days a week open' },
+    { value: '100%', label: 'Online and self-paced' },
   ],
   // The first three of the static course list, so the home page still shows a
   // courses section before an editor has picked any -- the same way every
@@ -62,12 +64,42 @@ export const homePageFallback = {
     },
   ],
   appPromo: {
-    title: 'Find us in PlayStore',
-    subtitle: 'Enter your email id for the download link',
-    ctaLabel: 'Send Link',
+    title: 'Take your lessons with you',
+    subtitle:
+      'Get the Charicha Institute app on Google Play and keep learning from your phone.',
+    ctaLabel: 'Get it on Google Play',
     badgeLink:
       'https://play.google.com/store/apps/dev?id=8427452924742673238&hl=en&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1',
   },
+  // Edited in the Studio under Home Page. Answers stay short and factual:
+  // nothing here should promise a feature the site does not have yet.
+  faqs: [
+    {
+      question: 'Are the courses online or in person?',
+      answer:
+        'Online. Every course is digital and self-paced, so there are no class times to attend and you can study from anywhere.',
+    },
+    {
+      question: 'Do I need any experience to start?',
+      answer:
+        'No. The beginner courses start from the very basics, and every course shows its level so you can pick the one that fits where you are now.',
+    },
+    {
+      question: 'How do I enrol?',
+      answer:
+        'Sign in with your Google account, open the course you want and enrol from its page.',
+    },
+    {
+      question: 'Can I learn on my phone?',
+      answer:
+        'Yes. The site works in any modern browser on a phone, tablet or computer.',
+    },
+    {
+      question: 'What if I get stuck or have a question?',
+      answer:
+        'Send us a message from the contact page, or call or email us. A real person from our team will get back to you.',
+    },
+  ],
 };
 
 // Header links for the global <Navbar>. Must match the previously hardcoded

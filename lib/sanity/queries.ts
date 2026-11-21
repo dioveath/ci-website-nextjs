@@ -12,6 +12,7 @@ export const coursesQuery = groq`
     "coverImg": coalesce(coverImage.asset->url, "/george.jpg"),
     lessons,
     description,
+    price,
     "time": durationDays
   }
 `;
@@ -56,6 +57,7 @@ export const homePageQuery = groq`
     featureVideoUrl,
     stories,
     stats,
+    faqs,
     appPromo,
     // Editor-picked featured courses, projected to the same shape as
     // coursesQuery so <CourseCard> needs no second variant. Falls back to the
@@ -68,6 +70,7 @@ export const homePageQuery = groq`
         "coverImg": coalesce(coverImage.asset->url, "/george.jpg"),
         lessons,
         description,
+        price,
         "time": durationDays
       },
       *[_type == "course"] | order(order asc) [0...3] {
@@ -77,6 +80,7 @@ export const homePageQuery = groq`
         "coverImg": coalesce(coverImage.asset->url, "/george.jpg"),
         lessons,
         description,
+        price,
         "time": durationDays
       }
     )

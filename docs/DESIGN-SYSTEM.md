@@ -71,7 +71,7 @@ twice. Use `text-4xl`.
 
 **Layout is the caller's, styling is the component's.** You may pass `h-full`
 or `mt-6` to a primitive. You may not pass `border-t` or `text-sm` — add a
-variant in `components/ui/` instead, which is how `Card`'s `interactive`,
+variant in `components/ui/` instead, which is how `Card`'s `interactive` and `flushTop`,
 `CardFooter`'s `meta`, `Button`'s `xl` / `highlight` / `on-brand`, and
 `Skeleton`'s `shape` came to exist.
 
@@ -90,6 +90,17 @@ PageShell            header + main landmark + footer + skip link
 `Section tone="brand"` is the only place the brand gradient belongs. It used
 to be the background of every page, behind white body text that measured
 2.65:1 against the gradient's light stop.
+
+### Decoration and motion
+
+Two utilities in `styles/globals.css`, both built from tokens:
+
+- `brand-backdrop` adds glows and a hairline grid to a brand band. It goes on
+  an absolutely positioned, `aria-hidden` layer behind the content, inside a
+  `relative isolate overflow-hidden` section. Never on the element holding text.
+- `reveal` fades an element up as it scrolls into view, using a CSS
+  scroll-driven animation. It needs no script, does nothing in browsers
+  without support, and is switched off for `prefers-reduced-motion`.
 
 ### Documented exceptions
 

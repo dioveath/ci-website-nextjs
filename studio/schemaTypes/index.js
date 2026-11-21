@@ -16,6 +16,7 @@ import appPromo from './objects/appPromo';
 import contactInfo from './objects/contactInfo';
 import navLink from './objects/navLink';
 import stat from './objects/stat';
+import faq from './objects/faq';
 
 export const schemaTypes = [
   // documents
@@ -34,4 +35,5 @@ export const schemaTypes = [
   contactInfo,
   navLink,
   stat,
+  faq,
 ];

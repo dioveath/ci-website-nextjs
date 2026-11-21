@@ -13,6 +13,14 @@ function durationLabel(time: Course['time']) {
   return `${months} ${months === 1 ? 'month' : 'months'}`;
 }
 
+/** Prices are in Nepalese rupees. Nothing is shown for a course without one. */
+function priceLabel(price: Course['price']) {
+  const amount = Number(price);
+  if (price === null || price === undefined || price === '') return null;
+  if (!Number.isFinite(amount) || amount < 0) return null;
+  return amount === 0 ? 'Free' : `Rs ${amount.toLocaleString('en-IN')}`;
+}
+
 export default function CourseCard({
   course,
   headingLevel = 3
@@ -22,17 +30,18 @@ export default function CourseCard({
 }) {
   const Heading = `h${headingLevel}` as 'h2' | 'h3';
   const lessons = course.lessons?.length ?? 0;
+  const price = priceLabel(course.price);
 
   return (
-    <Card interactive className="h-full">
-      <Link href={`/courses/${course.id}`} className="flex h-full flex-col">
+    <Card interactive flushTop className="h-full">
+      <Link href={`/courses/${course.id}`} className="flex h-full flex-col gap-4">
         <div className="relative aspect-video w-full overflow-hidden">
           <Image
             src={course.coverImg}
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 hover:scale-105"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover/card:scale-105"
           />
         </div>
 
@@ -59,6 +68,9 @@ export default function CourseCard({
             <CalendarDays className="size-4" aria-hidden />
             {durationLabel(course.time)}
           </span>
+          {price ? (
+            <span className="ml-auto font-semibold text-card-foreground">{price}</span>
+          ) : null}
         </CardFooter>
       </Link>
     </Card>
