@@ -19,15 +19,15 @@ export default function CourseCard({
   const duration = formatDuration(course.totalDurationSec);
 
   return (
-    <Card interactive className="h-full">
-      <Link href={`/courses/${course.id}`} className="flex h-full flex-col">
+    <Card interactive flushTop className="h-full">
+      <Link href={`/courses/${course.id}`} className="flex h-full flex-col gap-4">
         <div className="relative aspect-video w-full overflow-hidden">
           <Image
             src={course.coverImg}
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 hover:scale-105"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover/card:scale-105"
           />
         </div>
 

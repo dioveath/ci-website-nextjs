@@ -84,6 +84,7 @@ export const homePageQuery = groq`
     featureVideoUrl,
     stories,
     stats,
+    faqs,
     appPromo,
     // Editor-picked featured courses, in the same RawCourse shape as
     // coursesQuery (getHomePage normalises them), so <CourseCard> needs no

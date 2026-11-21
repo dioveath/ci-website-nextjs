@@ -18,6 +18,7 @@ import navLink from './objects/navLink';
 import stat from './objects/stat';
 import courseSection from './objects/courseSection';
 import courseLesson from './objects/courseLesson';
+import faq from './objects/faq';
 
 // Private "course content" workspace only (see sanity.config.js)
 import lessonContent from './content/lessonContent';
@@ -41,6 +42,7 @@ export const schemaTypes = [
   stat,
   courseSection,
   courseLesson,
+  faq,
 ];
 
 // Schema for the private dataset that holds paid lesson bodies.
