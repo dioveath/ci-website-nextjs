@@ -1,5 +1,7 @@
 // Document types (repeatable)
 import course from './documents/course';
+import courseCategory from './documents/courseCategory';
+import instructor from './documents/instructor';
 import service from './documents/service';
 import post from './documents/post';
 
@@ -26,6 +28,8 @@ import lessonContent from './content/lessonContent';
 export const schemaTypes = [
   // documents
   course,
+  courseCategory,
+  instructor,
   service,
   post,
   // singletons

@@ -72,13 +72,38 @@ export interface CourseSection {
   lessons: LessonSummary[];
 }
 
+export interface CourseCategory {
+  id: string;
+  title: string;
+  description: string | null;
+  order: number;
+}
+
+export interface Instructor {
+  name: string;
+  role: string | null;
+  photo: string | null;
+  bio: string | null;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
 export interface CatalogCourse {
   id: CourseId;
   slug: string | null;
   title: string;
   level: CourseLevel;
   coverImg: string;
+  tagline: string | null;
   description: string | null;
+  outcomes: string[];
+  audience: string[];
+  category: CourseCategory | null;
+  instructor: Instructor | null;
+  faqs: Faq[];
   sections: CourseSection[];
   totalLessons: number;
   totalDurationSec: number;

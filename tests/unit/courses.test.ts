@@ -11,6 +11,8 @@ import {
 } from '../../lib/courses/progress';
 import { formatDuration, formatMoney, toRupeeString } from '../../lib/courses/format';
 import { normalizeCourse, normalizeCourses } from '../../lib/courses/catalog';
+import { followUps, groupByCategory, inPrerequisiteOrder } from '../../lib/courses/paths';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 const course = normalizeCourse({
   id: 'web-dev',
@@ -135,5 +137,88 @@ describe('format', () => {
     assert.equal(formatDuration(45 * 60), '45m');
     assert.equal(formatDuration(2 * 3600 + 5 * 60), '2h 05m');
     assert.equal(formatDuration(3600), '1h');
+  });
+});
+
+describe('course page content', () => {
+  it('keeps only usable sales copy', () => {
+    const rich = normalizeCourse({
+      id: 'rich',
+      title: 'Rich',
+      tagline: '  Build a site.  ',
+      outcomes: [' Write HTML ', '', null, 'Style with CSS'],
+      audience: ['Beginners', '   '],
+      category: { id: 'programming', title: ' Programming ', description: '', order: 4 },
+      instructor: { name: ' Asha Rai ', role: '', photo: null, bio: 'Teaches the web.' },
+      faqs: [{ question: 'How long?', answer: 'For life.' }, { question: 'No answer', answer: ' ' }, null],
+    })!;
+    assert.equal(rich.tagline, 'Build a site.');
+    assert.deepEqual(rich.outcomes, ['Write HTML', 'Style with CSS']);
+    assert.deepEqual(rich.audience, ['Beginners']);
+    assert.deepEqual(rich.category, { id: 'programming', title: 'Programming', description: null, order: 4 });
+    assert.deepEqual(rich.instructor, { name: 'Asha Rai', role: null, photo: null, bio: 'Teaches the web.' });
+    assert.deepEqual(rich.faqs, [{ question: 'How long?', answer: 'For life.' }]);
+  });
+
+  it('leaves a bare course with nothing to show rather than placeholders', () => {
+    const bare = normalizeCourse({ id: 'bare', title: 'Bare', category: { title: 'No id' }, instructor: { role: 'Nameless' } })!;
+    assert.equal(bare.tagline, null);
+    assert.equal(bare.category, null);
+    assert.equal(bare.instructor, null);
+    assert.deepEqual([bare.outcomes, bare.audience, bare.faqs], [[], [], []]);
+  });
+});
+
+describe('learning paths', () => {
+  const category = (id: string, order: number) => ({ id, title: id, order });
+  const catalog = normalizeCourses([
+    { id: 'web', title: 'Web', category: category('programming', 2), prerequisiteIds: ['intro'] },
+    { id: 'office', title: 'Office', category: category('office', 1), prerequisiteIds: ['basics'] },
+    { id: 'intro', title: 'Intro', category: category('programming', 2) },
+    { id: 'apps', title: 'Apps', category: category('programming', 2), prerequisiteIds: ['web', 'intro'] },
+    { id: 'basics', title: 'Basics' },
+  ]);
+  const ids = (courses: Array<{ id: string }>) => courses.map((item) => item.id);
+
+  it('puts every course after the courses it builds on', () => {
+    assert.deepEqual(ids(inPrerequisiteOrder(catalog)), ['intro', 'web', 'basics', 'office', 'apps']);
+  });
+
+  it('survives courses that require each other', () => {
+    const loop = normalizeCourses([
+      { id: 'a', title: 'A', prerequisiteIds: ['b'] },
+      { id: 'b', title: 'B', prerequisiteIds: ['a'] },
+    ]);
+    assert.deepEqual(ids(inPrerequisiteOrder(loop)).sort(), ['a', 'b']);
+  });
+
+  it('finds what a course leads to', () => {
+    assert.deepEqual(ids(followUps(catalog[2], catalog)), ['web', 'apps']);
+    assert.deepEqual(followUps(catalog[3], catalog), []);
+  });
+
+  it('groups by category in display order, uncategorised last, each in path order', () => {
+    const groups = groupByCategory(catalog);
+    assert.deepEqual(groups.map((group) => group.category?.id ?? null), ['office', 'programming', null]);
+    assert.deepEqual(ids(groups[1].courses), ['intro', 'web', 'apps']);
+    assert.deepEqual(ids(groups[2].courses), ['basics']);
+  });
+});
+
+describe('sample catalog', () => {
+  const sample = normalizeCourses(sampleCourses);
+
+  it('is complete enough to demonstrate every part of the course page', () => {
+    assert.equal(sample.length, sampleCourses.length);
+    for (const item of sample) {
+      assert.ok(item.tagline && item.description && item.category && item.instructor, item.title);
+      assert.ok(item.outcomes.length >= 3 && item.audience.length >= 2 && item.faqs.length >= 3, item.title);
+      assert.ok(item.totalLessons >= 5 && item.sections[0].lessons[0].isPreview, item.title);
+    }
+  });
+
+  it('only points at courses that exist', () => {
+    const known = new Set(sample.map((item) => item.id));
+    for (const item of sample) for (const id of item.prerequisiteIds) assert.ok(known.has(id), `${item.id} -> ${id}`);
   });
 });

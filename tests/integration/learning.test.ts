@@ -12,11 +12,11 @@ import { listCertificatesFor } from '../../lib/server/enrollments';
 import { courseToResume, myCourses } from '../../lib/server/learner';
 import { normalizeCourse } from '../../lib/courses/catalog';
 import { allLessons } from '../../lib/courses/progress';
-import { coursesFallback } from '../../lib/sanity/fallbacks';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 // Sample catalog: course 1 is free, course 2 is paid.
-const FREE = normalizeCourse(coursesFallback.find((course) => course.id === '1'))!;
-const PAID = normalizeCourse(coursesFallback.find((course) => course.id === '2'))!;
+const FREE = normalizeCourse(sampleCourses.find((course) => course.id === '1'))!;
+const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!;
 const lessons = allLessons(FREE);
 const preview = lessons.find((lesson) => lesson.isPreview)!;
 const locked = lessons.find((lesson) => !lesson.isPreview && lesson.type === 'video')!;

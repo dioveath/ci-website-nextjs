@@ -8,14 +8,14 @@ import { listOrdersFor } from '../../lib/server/orders';
 import { settleOrder } from '../../lib/server/orders';
 import { esewaSignature } from '../../lib/server/payments/esewa';
 import { normalizeCourse } from '../../lib/courses/catalog';
-import { coursesFallback } from '../../lib/sanity/fallbacks';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 /*
  * Checkout -> provider -> settlement, with the providers' HTTP APIs replaced
  * by a fake `fetch`. Firestore and Auth are the real emulators.
  */
 
-const PAID = normalizeCourse(coursesFallback.find((course) => course.id === '2'))!; // Rs 1,500
+const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!; // Rs 1,500
 const FREE_ID = '1';
 
 process.env.KHALTI_SECRET_KEY = 'test-khalti-key';
