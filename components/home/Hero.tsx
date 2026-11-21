@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Play, ShieldCheck } from 'lucide-react';
 
 import Container from '../layout/Container';
 import HeroPreview from './HeroPreview';
@@ -75,16 +75,30 @@ export default function Hero({
 
       {stats.length ? (
         <Container className="relative z-10 -mt-12">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 rounded-2xl bg-card p-6 text-card-foreground shadow-pop ring-1 ring-foreground/10 md:grid-cols-4 md:p-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1">
-                <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-                <dd className="font-heading text-3xl font-semibold tracking-tight text-primary md:text-4xl">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="rounded-2xl bg-card text-card-foreground shadow-pop ring-1 ring-foreground/10">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 p-6 md:grid-cols-4 md:p-8">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse gap-1">
+                  <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+                  <dd className="font-heading text-3xl font-semibold tracking-tight text-primary md:text-4xl">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-6 py-4 text-sm text-muted-foreground md:px-8">
+              <span className="flex items-center gap-2">
+                <ShieldCheck className="size-4 text-primary" aria-hidden />
+                Pay securely with
+                <span className="rounded-full bg-muted px-3 py-0.5 font-semibold text-foreground">eSewa</span>
+                <span className="rounded-full bg-muted px-3 py-0.5 font-semibold text-foreground">Khalti</span>
+              </span>
+              <span className="flex items-center gap-2">
+                <BadgeCheck className="size-4 text-primary" aria-hidden />
+                Every certificate verifiable online
+              </span>
+            </div>
+          </div>
         </Container>
       ) : null}
     </>
