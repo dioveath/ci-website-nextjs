@@ -6,6 +6,8 @@ import {
   adjacentLessons,
   findLesson,
   isCourseComplete,
+  lessonToOpen,
+  previewLesson,
   resumeLessonId,
   summarizeProgress,
 } from '../../lib/courses/progress';
@@ -220,5 +222,19 @@ describe('sample catalog', () => {
   it('only points at courses that exist', () => {
     const known = new Set(sample.map((item) => item.id));
     for (const item of sample) for (const id of item.prerequisiteIds) assert.ok(known.has(id), `${item.id} -> ${id}`);
+  });
+});
+
+describe('entry points into a course', () => {
+  it('finds the free preview, if there is one', () => {
+    assert.equal(previewLesson(course)?.id, 'intro');
+    assert.equal(previewLesson(normalizeCourse({ id: 'closed', title: 'Closed', sections: [{ lessons: [{ id: 'a', title: 'A' }] }] })!), null);
+  });
+
+  it('opens the lesson to resume, else the first, else nothing', () => {
+    assert.equal(lessonToOpen(course, 'css')?.id, 'css');
+    assert.equal(lessonToOpen(course, null)?.id, 'intro');
+    assert.equal(lessonToOpen(course, 'removed-lesson')?.id, 'intro');
+    assert.equal(lessonToOpen(normalizeCourse({ id: 'empty', title: 'Empty' })!, null), null);
   });
 });

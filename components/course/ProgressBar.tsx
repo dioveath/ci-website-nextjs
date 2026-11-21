@@ -11,18 +11,16 @@ export default function ProgressBar({ progress, compact = false }: { progress: P
         aria-valuenow={progress.percent}
         aria-label="Course progress"
       >
-        {/* The dynamic width goes through a custom property, as on the media
-            upload bar, so the class list stays static. */}
         <div
           className="h-full w-(--course-progress) bg-primary transition-all"
           style={{ '--course-progress': `${progress.percent}%` } as React.CSSProperties}
         />
       </div>
-      {!compact ? (
+      {compact ? null : (
         <p className="text-sm text-muted-foreground">
           {progress.completed} of {progress.total} lessons complete
         </p>
-      ) : null}
+      )}
     </div>
   );
 }

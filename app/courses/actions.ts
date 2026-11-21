@@ -14,6 +14,7 @@ import {
   type CompletionResult,
   type Student,
 } from '../../lib/server/enrollments';
+import { myCourses } from '../../lib/server/learner';
 import { reconcilePendingOrders, startCheckout as startCheckoutFor } from '../../lib/server/orders';
 import { isPaymentProvider } from '../../lib/server/payments';
 import { isLessonId } from '../../lib/courses/ids';
@@ -26,6 +27,7 @@ import type {
   EnrollmentDTO,
   LessonContent,
   LessonId,
+  MyCourseView,
   OrderId,
   PaymentProvider,
 } from '../../types/courses';
@@ -122,5 +124,12 @@ export async function completeLesson(
     if (!isLessonId(input?.lessonId)) fail('invalid', 'Invalid lesson.');
     const course = await requireCourse(input.courseId);
     return completeLessonFor(course, asStudent(caller), input.lessonId);
+  });
+}
+
+export async function getMyCourses(idToken: string): Promise<ActionResult<MyCourseView[]>> {
+  return runAction('getMyCourses', async () => {
+    const caller = await requireCaller(idToken);
+    return myCourses(caller.uid);
   });
 }

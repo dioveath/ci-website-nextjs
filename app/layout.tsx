@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Inter, Space_Grotesk } from 'next/font/google';
 
 import '../styles/globals.css';
+import JsonLd from '../components/content/JsonLd';
 import Providers from './providers';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from '../lib/site';
 import { siteSettingsFallback } from '../lib/sanity/fallbacks';
@@ -77,14 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <Providers>{children}</Providers>
-        <script
-          type="application/ld+json"
-          // Escaping `<` is what keeps a stray tag in CMS copy from closing
-          // this script element early.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organisationJsonLd).replace(/</g, '\\u003c')
-          }}
-        />
+        <JsonLd data={organisationJsonLd} />
       </body>
     </html>
   );

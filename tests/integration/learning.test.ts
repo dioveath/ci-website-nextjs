@@ -7,6 +7,7 @@ import {
   enrollFree,
   getCourseAccess,
   getLesson,
+  getMyCourses,
 } from '../../app/courses/actions';
 import { listCertificatesFor } from '../../lib/server/enrollments';
 import { courseToResume, myCourses } from '../../lib/server/learner';
@@ -129,6 +130,10 @@ describe('progress and certificates', () => {
     assert.equal(mine[0].progress.percent, 100);
     assert.equal(mine[0].enrollment.certificateId, certificateId);
     assert.equal(courseToResume(mine), null, 'a finished course is not offered for resuming');
+
+    const viaAction = await getMyCourses(alice);
+    assert.ok(viaAction.ok && viaAction.data.length === 1 && viaAction.data[0].enrollment.courseId === FREE.id);
+    expectError(await getMyCourses(''), 'unauthenticated');
 
     const earned = await listCertificatesFor('alice');
     assert.equal(earned.length, 1);
