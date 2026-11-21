@@ -11,9 +11,10 @@
      WCAG 1.4.3 (text) and 1.4.11 (UI boundaries and focus rings). The gate
      parses this file, so changing a value re-checks it.
   3. A token earns its place by being used. The shadcn initialiser also writes
-     `--chart-1..5` and nine `--sidebar-*` tokens; they are removed here
-     because this site has no charts and no sidebar primitive. `shadcn add`
-     puts them back if one is ever installed.
+     `--chart-1..5`; they are removed here because this site has no chart
+     primitive. The sidebar primitive (the dashboards) gets its `sidebar-*`
+     roles as aliases of existing ones in the theme map below, so there are no
+     extra values to keep legible.
 
   Fonts are self-hosted via next/font in app/layout.tsx, which supplies
   --font-inter and --font-space-grotesk. A remote
@@ -72,6 +73,15 @@
      hovered dropdown row does not turn amber. */
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
+  /* The console sidebar is a card-surfaced panel: its roles alias the pairs
+     the contrast gate already checks instead of introducing new values. */
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--card-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
 
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);

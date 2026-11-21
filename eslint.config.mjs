@@ -109,7 +109,8 @@ const config = [
     rules: {
       "shadcn/no-restyle": "off",
       "shadcn/no-arbitrary-values": "off",
-      "shadcn/no-unknown-classes": ["error", { allow: ["not-prose"] }]
+      // `toaster` is the hook Sonner styles its container by.
+      "shadcn/no-unknown-classes": ["error", { allow: ["not-prose", "toaster"] }]
     }
   }
 ];
