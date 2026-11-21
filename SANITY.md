@@ -8,9 +8,8 @@ Every CMS-backed page falls back to the original hardcoded data until you set th
 Sanity env vars and seed a project. So you can merge this branch safely and turn
 the CMS on later.
 
-User accounts stay in **Firebase**. The blog is **hybrid**: user-written articles
-stay in Firebase, while the team can also publish editorial posts (`post` type) in
-Sanity — both are merged on `/blog`, newest first. See "Hybrid blog" below.
+User accounts stay in **Firebase**. The blog is **Sanity-only**: the team
+publishes editorial posts (`post` type) in the Studio. See "Blog" below.
 
 ---
 
@@ -42,27 +41,22 @@ Wired pages / components:
 
 ---
 
-## Hybrid blog
+## Blog
 
-`/blog` merges two sources, newest first:
-
-- **Firebase** — user-written articles (`ArticleService.listPublishedArticles()`),
-  authored in-app with the Tiptap editor (older articles may still be stored as EditorJS blocks; both render). Author resolved from the Firebase user record.
-- **Sanity** — editorial `post` documents authored by the team in the Studio.
-  Inline author (`authorName` / `authorImage`), Portable Text body.
+`/blog` shows the editorial `post` documents the team authors in the Studio:
+inline author (`authorName` / `authorImage`) and a Portable Text body. (Students
+used to be able to write articles in the dashboard; that feature was removed.)
 
 How it fits together:
 - [`getBlogPosts()`](lib/sanity/fetchers.ts) returns `[]` when Sanity is
-  unconfigured, so with no CMS the blog simply shows the Firebase articles —
-  nothing breaks (consistent with the rest of the integration).
-- [`lib/blog.ts`](lib/blog.ts) is the only code that knows there are two
-  sources. `listPosts()` normalises both into one `BlogPost` shape (authors
-  resolved on the server) and sorts by date; `getPost(id)` tries a Firebase
-  article id first, then a Sanity slug, and returns null if neither matches.
+  unconfigured, so with no CMS the blog shows its empty state — nothing breaks
+  (consistent with the rest of the integration).
+- [`lib/blog/normalize.ts`](lib/blog/normalize.ts) turns posts into the one
+  shape the pages render: `getBlogSummaries()` for the list, newest first, and
+  `getBlogDetail(slug)` for a single post.
 - [`app/blog/page.tsx`](app/blog/page.tsx) and [`app/blog/[id]/page.tsx`](app/blog/[id]/page.tsx)
-  render what those return; [`BlogCard`](components/blog/BlogCard.tsx) renders either source.
-  Sanity bodies render via [`PortableBody`](components/blog/PortableBody.tsx)
-  (`@portabletext/react`), Firebase bodies via [`ArticleRenderer`](components/ArticleRenderer/index.tsx).
+  render what those return, with [`BlogCard`](components/blog/BlogCard.tsx) and
+  [`PortableBody`](components/blog/PortableBody.tsx) (`@portabletext/react`).
 
 Posts are ordered by `publishedAt` — set it when publishing. The body uses
 Portable Text (`block` + inline `image`); embedded images resolve through

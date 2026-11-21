@@ -3,15 +3,13 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { PortableTextBlock } from '@portabletext/types';
 
-import ArticleRenderer from '../../../components/ArticleRenderer';
 import PortableBody from '../../../components/blog/PortableBody';
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
 import { Badge } from '../../../components/ui/badge';
 import { getBlogDetail } from '../../../lib/blog/normalize';
-import type { ArticleBody } from '../../../types';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
@@ -91,11 +89,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ id:
           />
         </div>
 
-        {post.source === 'sanity' ? (
-          <PortableBody value={post.body as PortableTextBlock[] | null} />
-        ) : (
-          <ArticleRenderer data={post.body as ArticleBody} />
-        )}
+        <PortableBody value={post.body as PortableTextBlock[] | null} />
       </Section>
     </PageShell>
   );

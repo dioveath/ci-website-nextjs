@@ -2,23 +2,13 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import {
-  BookOpen,
-  Files,
-  LayoutDashboard,
-  LogOut,
-  Newspaper,
-  Settings,
-  UserCog,
-  Users
-} from 'lucide-react';
+import { BookOpen, LogOut, UserCog, Users } from 'lucide-react';
 
-import ConsoleShell, { UnderConstruction } from '@/components/layout/ConsoleShell';
+import ConsoleShell from '@/components/layout/ConsoleShell';
 import LoadingScreen from '@/components/LoadingScreen';
 import type { ConsolePage } from '@/components/SideMenu';
 import useAuth from '@/lib/auth';
 
-import ArticleManagementContainer from './ArticleManagement';
 import CourseManagementContainer from './CourseManagement';
 import UserManagementContainer from './UserManagement';
 
@@ -39,12 +29,8 @@ function ToDashboard() {
 }
 
 const PAGES: ConsolePage[] = [
-  { label: 'Dashboard', icon: <LayoutDashboard className="size-4" />, element: <UnderConstruction pageName="Dashboard" /> },
   { label: 'Manage courses', icon: <BookOpen className="size-4" />, element: <CourseManagementContainer /> },
-  { label: 'Manage articles', icon: <Newspaper className="size-4" />, element: <ArticleManagementContainer /> },
-  { label: 'Manage resources', icon: <Files className="size-4" />, element: <UnderConstruction pageName="Manage resources" /> },
   { label: 'Manage users', icon: <Users className="size-4" />, element: <UserManagementContainer /> },
-  { label: 'Settings', icon: <Settings className="size-4" />, element: <UnderConstruction pageName="Settings" /> },
   { label: 'User dashboard', icon: <UserCog className="size-4" />, element: <ToDashboard /> },
   { label: 'Logout', icon: <LogOut className="size-4" />, element: <Logout /> }
 ];

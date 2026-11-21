@@ -51,7 +51,7 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
    firebase deploy --only firestore:rules --project <project-id>
    ```
    Run `npm run test:rules` first. These rules **replace** whatever is live.
-3. **Migrate existing users.** This moves contact details out of the public profile and turns `roles.manager` into the admin claim:
+3. **Migrate existing users.** This moves contact details out of the public profile, removes the old social fields (points, hearts, media) and turns `roles.manager` into the admin claim:
    ```bash
    npm run admin -- migrate-users          # dry run: review the output
    npm run admin -- migrate-users --apply
@@ -116,7 +116,7 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 - **Roles live only in the `admin` custom claim.** The `roles` field on a profile is a display copy written by the server.
 - **The server decides prices.** The amount comes from Sanity (bypassing the CDN) when the order is created. It is stored on the order, and payment confirmation checks the provider's amount against it.
 - **Paid content stays private.** It is never in the public Sanity dataset. Lesson content is returned only after the access check. Free previews are the exception, by design.
-- **Contact details are private.** Email, phone and address are in `ci_users/{uid}/private/contact`, readable by the user and admins only. Public profiles hold names, photos and points.
+- **Contact details are private.** Email, phone and address are in `ci_users/{uid}/private/contact`, readable by the user and admins only. Public profiles hold names and photos.
 - **No sample-catalog fallback once Sanity is configured.** Course lookups do not fall back to the bundled sample catalog, so a Sanity outage can never sell sample courses at sample prices.
 
 ---

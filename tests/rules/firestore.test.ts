@@ -26,26 +26,8 @@ const newUser = (uid: string) => ({
   first_name: 'Asha',
   last_name: 'Rai',
   profile_URL: '',
-  cover_URL: '',
-  exp_points: 0,
-  hearts: 0,
   roles: {},
-  profile_visits: 0,
-  medias: [],
   joined_at: Date.now(),
-  on_board: false,
-});
-
-const draft = (id: string, writtenBy: string) => ({
-  id,
-  title: 'Draft',
-  writtenBy,
-  body: '{}',
-  createdAt: new Date(),
-  heartsBy: {},
-  thumbnail: { id: 't', downloadURL: 'https://example.com/t.png' },
-  likes: 0,
-  state: 'pending',
 });
 
 const db = (uid?: string, claims: Record<string, unknown> = {}) =>
@@ -83,15 +65,16 @@ describe('ci_users', () => {
     await assertSucceeds(db('alice').doc('ci_users/alice').set(newUser('alice')));
     await assertFails(db('alice').doc('ci_users/bob').set(newUser('bob')));
     await assertFails(db('alice').doc('ci_users/alice').set({ ...newUser('alice'), roles: { admin: true } }));
-    await assertFails(db('alice').doc('ci_users/alice').set({ ...newUser('alice'), exp_points: 999 }));
+    await assertFails(db('alice').doc('ci_users/alice').set({ ...newUser('alice'), hearts: 0 }));
     await assertFails(db('alice').doc('ci_users/alice').set({ ...newUser('alice'), email: 'a@example.com' }));
   });
 
-  it('lets a user edit profile fields but not roles, points or courses', async () => {
+  it('lets a user edit their name and photo but nothing else', async () => {
     await seed('ci_users/alice', newUser('alice'));
     const alice = db('alice').doc('ci_users/alice');
-    await assertSucceeds(alice.update({ first_name: 'A', medias: [{ uid: 'm1' }] }));
+    await assertSucceeds(alice.update({ first_name: 'A', profile_URL: 'https://example.com/a.png' }));
     await assertFails(alice.update({ roles: { admin: true } }));
+    await assertFails(alice.update({ joined_at: 0 }));
     await assertFails(alice.update({ hearts: 10 }));
     await assertFails(alice.update({ 'courses.web-dev': '' }));
     await assertFails(db('bob').doc('ci_users/alice').update({ first_name: 'Hacked' }));
@@ -118,47 +101,6 @@ describe('ci_users', () => {
     await assertFails(db('bob').doc('ci_users/alice/private/contact').get());
     await assertSucceeds(db('alice').doc('ci_users/alice/private/contact').update({ address: 'Belbari' }));
     await assertFails(db('alice').doc('ci_users/alice/private/contact').update({ email: 'other@example.com' }));
-  });
-});
-
-describe('articles', () => {
-  it('creates only pending, self-authored articles', async () => {
-    await assertSucceeds(db('alice').doc('articles/a1').set(draft('a1', 'alice')));
-    await assertFails(db('alice').doc('articles/a2').set(draft('a2', 'bob')));
-    await assertFails(db('alice').doc('articles/a3').set({ ...draft('a3', 'alice'), state: 'published' }));
-    await assertFails(db('alice').doc('articles/a4').set({ ...draft('a4', 'alice'), likes: 50 }));
-    await assertFails(db().doc('articles/a5').set(draft('a5', 'alice')));
-  });
-
-  it('hides drafts from the public but not from the author or admins', async () => {
-    await seed('articles/d1', draft('d1', 'alice'));
-    await seed('articles/p1', { ...draft('p1', 'alice'), state: 'published' });
-    await assertFails(db().doc('articles/d1').get());
-    await assertSucceeds(db().doc('articles/p1').get());
-    await assertSucceeds(db('alice').doc('articles/d1').get());
-    await assertSucceeds(db('admin', { admin: true }).doc('articles/d1').get());
-    // /blog/<slug> probes Firebase before Sanity: a missing id must not throw.
-    await assertSucceeds(db().doc('articles/some-sanity-slug').get());
-  });
-
-  it('allows the queries the site makes', async () => {
-    await seed('articles/d1', draft('d1', 'alice'));
-    await seed('articles/p1', { ...draft('p1', 'bob'), state: 'published' });
-    await assertSucceeds(db().collection('articles').where('state', '==', 'published').get());
-    await assertSucceeds(db('alice').collection('articles').where('writtenBy', '==', 'alice').get());
-    await assertFails(db('bob').collection('articles').where('writtenBy', '==', 'alice').get());
-    await assertFails(db().collection('articles').get());
-    await assertSucceeds(db('admin', { admin: true }).collection('articles').get());
-  });
-
-  it('lets authors edit content, and only admins publish', async () => {
-    await seed('articles/d1', draft('d1', 'alice'));
-    await assertSucceeds(db('alice').doc('articles/d1').update({ title: 'Better', body: '{"x":1}' }));
-    await assertFails(db('alice').doc('articles/d1').update({ state: 'published' }));
-    await assertFails(db('bob').doc('articles/d1').update({ title: 'Mine now' }));
-    await assertSucceeds(db('admin', { admin: true }).doc('articles/d1').update({ state: 'published' }));
-    await assertFails(db('bob').doc('articles/d1').delete());
-    await assertSucceeds(db('alice').doc('articles/d1').delete());
   });
 });
 
@@ -193,6 +135,9 @@ describe('course records', () => {
 
   it('denies everything else', async () => {
     await assertFails(db('alice').doc('courses/1').get());
+    // User-written articles were removed; the collection is closed.
+    await assertFails(db().doc('articles/a1').get());
+    await assertFails(db('alice').doc('articles/a1').set({ id: 'a1', writtenBy: 'alice' }));
     await assertFails(db('admin', { admin: true }).doc('anything/x').set({ a: 1 }));
   });
 });

@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
-import { getStorage, connectStorageEmulator } from 'firebase/storage';
 
 // NEXT_PUBLIC_ values are inlined into the browser bundle at build time.
 const firebaseApp = initializeApp({
@@ -14,10 +13,9 @@ const firebaseApp = initializeApp({
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 });
 const firebaseStore = getFirestore(firebaseApp);
-const firebaseStorage = getStorage(firebaseApp);
 
 // Local development without Firebase credentials: `npm run dev:emulators`
-// sets NEXT_PUBLIC_FIREBASE_EMULATORS=1 and points Auth, Firestore and Storage at the
+// sets NEXT_PUBLIC_FIREBASE_EMULATORS=1 and points Auth and Firestore at the
 // Firebase Emulator Suite (ports match emulators/firebase.json). Never set in
 // production.
 //
@@ -41,10 +39,8 @@ if (process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1' && !connected.has(firebas
   connected.add(firebaseStore);
   const [authHost, authPort] = emulatorAddress(process.env.FIREBASE_AUTH_EMULATOR_HOST, 9099);
   const [storeHost, storePort] = emulatorAddress(process.env.FIRESTORE_EMULATOR_HOST, 8085);
-  const [storageHost, storagePort] = emulatorAddress(process.env.FIREBASE_STORAGE_EMULATOR_HOST, 9199);
   connectAuthEmulator(getAuth(firebaseApp), `http://${authHost}:${authPort}`, { disableWarnings: true });
   connectFirestoreEmulator(firebaseStore, storeHost, storePort);
-  connectStorageEmulator(firebaseStorage, storageHost, storagePort);
 }
 
 /**
@@ -67,4 +63,4 @@ function firebaseAuth(): Auth | null {
   return authInstance;
 }
 
-export { firebaseStore, firebaseStorage, firebaseAuth };
+export { firebaseStore, firebaseAuth };

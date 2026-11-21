@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Clock, Eye, Heart } from 'lucide-react';
 
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
 import { Badge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
-import { Card, CardContent } from '../../../components/ui/card';
 
 import { listCertificatesForUser } from '@/lib/certificates';
 import { getUser } from '@/lib/users';
@@ -44,30 +42,6 @@ function UserNotFound() {
         </Button>
       </div>
     </Section>
-  );
-}
-
-function StatCard({
-  Icon,
-  value,
-  label
-}: {
-  Icon: typeof Heart;
-  value: string | number;
-  label: string;
-}) {
-  return (
-    <Card>
-      <CardContent>
-        <div className="flex items-center gap-3">
-          <Icon className="size-5 shrink-0 text-primary" aria-hidden />
-          <span className="flex flex-col">
-            <span className="text-lg font-semibold text-card-foreground">{value}</span>
-            <span className="text-sm text-muted-foreground">{label}</span>
-          </span>
-        </div>
-      </CardContent>
-    </Card>
   );
 }
 
@@ -116,13 +90,7 @@ function ProfileView({ userData, certificates }: { userData: UserData; certifica
       </Section>
 
       <Section>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <StatCard Icon={Heart} value={userData.hearts ?? 0} label="Hearts" />
-          <StatCard Icon={Eye} value={userData.profile_visits ?? 0} label="Profile visits" />
-          <StatCard Icon={Clock} value={userData.exp_points ?? 0} label="Experience points" />
-        </div>
-
-        <h2 className="mt-12 text-2xl font-semibold tracking-tight text-foreground">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Courses completed
         </h2>
 

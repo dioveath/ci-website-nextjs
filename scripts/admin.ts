@@ -20,7 +20,11 @@ import { findUser, listAllUsers, setAdminRole } from '../lib/server/roles';
 
 const USERS = 'ci_users';
 const CONTACT_FIELDS = ['email', 'phone_number', 'address'] as const;
-const OBSOLETE_FIELDS = ['email_verified', 'phone_verified', 'courses'] as const;
+const OBSOLETE_FIELDS = [
+  'email_verified', 'phone_verified', 'courses',
+  // The old social profile: nothing reads these any more.
+  'exp_points', 'hearts', 'profile_visits', 'medias', 'cover_URL', 'on_board',
+] as const;
 // The old sign-up wrote this when the account had no phone number.
 const PLACEHOLDER_PHONE = '0000000000';
 
@@ -51,7 +55,8 @@ async function listAdmins() {
  *   - email / phone_number / address move to ci_users/{uid}/private/contact
  *     (an existing contact document is never overwritten);
  *   - email_verified, phone_verified and the old `courses` enroll markers are
- *     removed (paid access now lives in `enrollments`);
+ *     removed (paid access now lives in `enrollments`), along with the old
+ *     social fields (points, hearts, visits, media, cover, onboarding flag);
  *   - legacy `roles.manager` becomes the `admin` custom claim, and `roles` is
  *     reset to a copy of the claims.
  */

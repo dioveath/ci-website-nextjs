@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 
 import LoadingScreen from '../LoadingScreen';
 import SideMenu, { type ConsolePage } from '../SideMenu';
@@ -46,19 +46,6 @@ export default function ConsoleShell({
       <div className="h-screen w-full overflow-y-auto px-4 py-6 md:px-8">
         {pages[page]?.element}
       </div>
-    </div>
-  );
-}
-
-export function UnderConstruction({ pageName }: { pageName: string }): ReactNode {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground uppercase">
-        Under construction
-      </h1>
-      <p className="text-muted-foreground">
-        &lsquo;{pageName}&rsquo; is on the way — check back shortly.
-      </p>
     </div>
   );
 }

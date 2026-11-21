@@ -1,5 +1,5 @@
 ## Charicha Institute Official Website
-Charicha Institute Official Website. Students Profiles, Blogs system, etc.
+Charicha Institute Official Website. Paid digital courses, student dashboards, and a blog.
 
 - [Design system](docs/DESIGN-SYSTEM.md) — the tokens, the rules, and the three
   gates (`npm run verify`) that enforce them.
