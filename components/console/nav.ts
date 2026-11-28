@@ -10,7 +10,8 @@ export type ConsoleIcon =
   | 'orders'
   | 'settings'
   | 'enrollments'
-  | 'users';
+  | 'users'
+  | 'messages';
 
 export interface ConsoleNavItem {
   href: string;
@@ -39,6 +40,7 @@ export const CONSOLE_NAV: Record<ConsoleArea, { home: string; label: string; ite
       { href: `${ADMIN_HOME}/enrollments`, label: 'Enrollments', icon: 'enrollments' },
       { href: `${ADMIN_HOME}/courses`, label: 'Courses', icon: 'courses' },
       { href: `${ADMIN_HOME}/users`, label: 'Users', icon: 'users' },
+      { href: `${ADMIN_HOME}/messages`, label: 'Messages', icon: 'messages' },
     ],
   },
 };

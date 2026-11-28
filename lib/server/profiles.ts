@@ -69,11 +69,10 @@ export interface AccountInput {
   address: string;
 }
 
-const PHONE_PATTERN = /^[0-9+() -]{0,20}$/;
+export const PHONE_PATTERN = /^[0-9+() -]{0,20}$/;
 
-function clean(value: unknown, label: string, max: number): string {
+export function clean(value: unknown, label: string, max: number): string {
   if (typeof value !== 'string') fail('invalid', `${label} is missing.`);
-  // Collapse runs of whitespace: names are shown on certificates.
   const trimmed = value.replace(/\s+/g, ' ').trim();
   if (trimmed.length > max) fail('invalid', `${label} must be ${max} characters or fewer.`);
   return trimmed;

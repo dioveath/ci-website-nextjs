@@ -1,17 +1,13 @@
 import { sampleCourses } from '../courses/sampleCatalog';
 
-// Static fallbacks for the singleton documents. These mirror the original
-// hardcoded copy so the site renders identically when Sanity is unconfigured,
-// empty, or unreachable.
-
 export const siteSettingsFallback = {
   orgName: 'Charicha Institute',
   footerDescription:
-    'Charicha Institute helps interested students to learn and use their computer skills from basic courses to advanced courses like programming in real world. Come join us and grow.',
+    'Computer courses from Belbari, Morang since 2015. Learn at your own pace, from your very first click to building your own apps.',
   contact: {
     phone: '+977 981-7388966',
     email: 'charichainstitute@gmail.com',
-    address: 'Belbari - 11, Morang',
+    address: 'Laxmimarga, Belbari-11, Morang',
   },
   partners: [
     { label: 'Charicha Productions', href: '#' },
@@ -29,8 +25,6 @@ export const siteSettingsFallback = {
 };
 
 export const homePageFallback = {
-  // The courses are digital and self-paced, so the default copy says so. It
-  // used to describe classrooms and facilities, which the site no longer sells.
   hero: {
     title: 'From your first click to your first app',
     subtitle:
@@ -39,7 +33,6 @@ export const homePageFallback = {
     ctaLink: '/courses',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
-  // Shown in the hero's trust band. Edited in the Studio under Home Page.
   stats: [
     { value: '10+', label: 'Years teaching in Belbari' },
     { value: '1,500+', label: 'Students trained' },
@@ -67,8 +60,6 @@ export const homePageFallback = {
     badgeLink:
       'https://play.google.com/store/apps/dev?id=8427452924742673238&hl=en&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1',
   },
-  // Edited in the Studio under Home Page. Answers stay short and factual:
-  // nothing here should promise a feature the site does not have yet.
   faqs: [
     {
       question: 'Are the courses online or in person?',
@@ -98,9 +89,6 @@ export const homePageFallback = {
   ],
 };
 
-// Header links for the global <Navbar>. Must match the previously hardcoded
-// menu so the server / first client render is identical (no hydration mismatch)
-// before CMS data swaps in after mount.
 export const navigationFallback = {
   headerLinks: [
     { label: 'Home', href: '/' },
@@ -112,20 +100,13 @@ export const navigationFallback = {
 };
 
 export const contactPageFallback = {
-  title: 'Contact Us',
-  description:
-    "Thank you for visiting our website. If you have any questions about our courses, please don't hesitate to reach out to us.",
-  contact: {
-    phone: '+977 9817-388966',
-    email: 'charichainstitute@gmail.com',
-    address: 'Belbari - 11, Laxmimarga',
-  },
+  title: 'Contact us',
+  description: 'Send a message, call or visit us in Belbari. A real person from our team will get back to you.',
+  contact: siteSettingsFallback.contact,
   mapEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14263.539457521121!2d87.4492403!3d26.6521686!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xec11a5cb93e0fac1!2sCharicha%20Institute!5e0!3m2!1sen!2suk!4v1672662347634!5m2!1sen!2suk',
 };
 
-
-// Services, used when Sanity has none.
 export const servicesFallback = [
   {
     title: 'Computer training courses',

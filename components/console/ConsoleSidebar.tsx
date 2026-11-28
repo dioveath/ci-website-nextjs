@@ -7,6 +7,7 @@ import {
   BookOpen,
   ChevronsUpDown,
   GraduationCap,
+  Inbox,
   LayoutDashboard,
   LogOut,
   Receipt,
@@ -55,6 +56,7 @@ const ICONS: Record<ConsoleIcon, LucideIcon> = {
   settings: Settings,
   enrollments: UserCheck,
   users: Users,
+  messages: Inbox,
 };
 
 export interface ConsoleUser {
