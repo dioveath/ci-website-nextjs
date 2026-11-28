@@ -18,12 +18,12 @@ export default async function HomePage() {
   return (
     <PageShell>
       <Hero hero={home.hero} stats={home.stats} course={home.featuredCourses[0]} />
-      <ServicesTeaser services={services} />
       <FeaturedCourses courses={home.featuredCourses} />
       <HowItWorks />
       <Stories featureVideoUrl={home.featureVideoUrl} stories={home.stories} />
-      <AppPromo appPromo={home.appPromo} />
+      <ServicesTeaser services={services} />
       <Faq faqs={home.faqs} />
+      <AppPromo appPromo={home.appPromo} />
       <FinalCta />
     </PageShell>
   );

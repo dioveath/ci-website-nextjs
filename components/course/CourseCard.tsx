@@ -1,22 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Clock, Layers, Route } from 'lucide-react';
+import { Clock, FileText, Layers, MonitorPlay, Route } from 'lucide-react';
 
 import ProgressBar from './ProgressBar';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardFooter } from '../ui/card';
 import { formatDuration, formatMoney } from '../../lib/courses/format';
-import { previewLesson } from '../../lib/courses/progress';
+import { allLessons, previewLesson } from '../../lib/courses/progress';
+import { cn } from '../../lib/utils';
 import type { CatalogCourse, MyCourseView } from '../../types/courses';
 
 export default function CourseCard({
   course,
   headingLevel = 3,
+  featured = false,
   owned,
   buildsOn,
 }: {
   course: CatalogCourse;
   headingLevel?: 2 | 3;
+  featured?: boolean;
   owned?: MyCourseView;
   buildsOn?: string[];
 }) {
@@ -25,6 +28,7 @@ export default function CourseCard({
   const duration = formatDuration(course.totalDurationSec);
   const summary = course.tagline ?? course.description;
   const finished = Boolean(owned?.enrollment.certificateId);
+  const lessonPeek = featured ? allLessons(course).slice(0, 3) : [];
 
   return (
     <Card interactive flushTop className="h-full">
@@ -37,6 +41,24 @@ export default function CourseCard({
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 motion-safe:group-hover/card:scale-105"
           />
+          {lessonPeek.length ? (
+            <div className="absolute inset-x-0 bottom-0 hidden translate-y-full flex-col gap-2 bg-card/95 p-4 text-sm backdrop-blur motion-safe:transition-transform duration-300 group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 lg:flex">
+              {lessonPeek.map((lesson) => (
+                <span key={lesson.id} className="flex items-center gap-2 text-card-foreground">
+                  {lesson.type === 'video' ? (
+                    <MonitorPlay className="size-4 shrink-0 text-primary" aria-hidden />
+                  ) : (
+                    <FileText className="size-4 shrink-0 text-primary" aria-hidden />
+                  )}
+                  <span className="truncate">{lesson.title}</span>
+                  {lesson.isPreview ? <Badge variant="highlight">Free</Badge> : null}
+                </span>
+              ))}
+              {lessons > lessonPeek.length ? (
+                <span className="text-muted-foreground">+{lessons - lessonPeek.length} more lessons</span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <CardContent className="flex-1">
@@ -52,8 +74,9 @@ export default function CourseCard({
                 <span className="font-semibold text-card-foreground">{formatMoney(course.price)}</span>
               )}
             </div>
-
-            <Heading className="text-lg font-semibold text-card-foreground">{course.title}</Heading>
+            <Heading className={cn('text-lg font-semibold text-card-foreground', featured && 'lg:text-2xl')}>
+              {course.title}
+            </Heading>
             {summary ? <p className="line-clamp-2 text-sm text-muted-foreground">{summary}</p> : null}
 
             {buildsOn?.length ? (

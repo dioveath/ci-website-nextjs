@@ -3,11 +3,6 @@ import { BookOpen, MonitorPlay, UserPlus } from 'lucide-react';
 import Section from '../layout/Section';
 import SectionHeading from '../layout/SectionHeading';
 
-/*
- * Three steps, and each one describes something the site does today. Keep it
- * that way: a step that promises a feature still being built is worse than a
- * shorter list.
- */
 const STEPS = [
   {
     icon: BookOpen,
@@ -37,34 +32,47 @@ export default function HowItWorks() {
         className="reveal"
       />
 
-      <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-        {STEPS.map((step, index) => (
-          <li key={step.title} className="reveal relative flex flex-col gap-4">
-            {/* The connector to the next step; only where the steps sit in a row. */}
-            {index < STEPS.length - 1 ? (
-              <span
-                aria-hidden
-                className="absolute top-7 right-0 left-20 hidden border-t-2 border-dashed md:block"
-              />
-            ) : null}
+      <div className="relative mt-12">
+        <svg
+          aria-hidden
+          className="absolute inset-x-0 top-10 hidden h-10 w-full md:block"
+          viewBox="0 0 100 40"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <path
+            d="M2 30 C 25 5, 75 35, 98 10"
+            pathLength={1}
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+            className="draw stroke-primary/40"
+          />
+        </svg>
 
-            <div className="flex items-center gap-4">
+        <ol className="relative grid gap-6 md:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li
+              key={step.title}
+              className="reveal group relative flex flex-col gap-4 rounded-2xl bg-card p-6 shadow-card ring-1 ring-foreground/10 transition-transform duration-300 motion-safe:hover:-translate-y-1 md:p-8"
+            >
               <span
                 aria-hidden
-                className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-card"
+                className="absolute top-5 right-6 font-heading text-5xl font-semibold text-primary/15 transition-colors duration-300 group-hover:text-highlight"
+              >
+                0{index + 1}
+              </span>
+              <span
+                aria-hidden
+                className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-card transition-all duration-300 group-hover:rotate-6 group-hover:bg-highlight group-hover:text-highlight-foreground"
               >
                 <step.icon className="size-6" />
               </span>
-              <span className="bg-background pr-3 font-heading text-sm font-semibold tracking-widest text-primary uppercase md:relative">
-                Step {index + 1}
-              </span>
-            </div>
-
-            <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
-            <p className="text-base text-muted-foreground">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+              <h3 className="text-xl font-semibold text-card-foreground">{step.title}</h3>
+              <p className="text-base text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

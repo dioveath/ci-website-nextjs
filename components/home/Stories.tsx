@@ -1,4 +1,8 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+
 import Section from '../layout/Section';
+import { Button } from '../ui/button';
 import SectionHeading from '../layout/SectionHeading';
 import VideoEmbed from '../media/VideoEmbed';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
@@ -57,6 +61,15 @@ export default function Stories({
           ))}
         </ul>
       ) : null}
+
+      <div className="reveal mt-12 flex justify-center">
+        <Button asChild size="xl">
+          <Link href="/courses">
+            Find your course
+            <ArrowRight />
+          </Link>
+        </Button>
+      </div>
     </Section>
   );
 }
