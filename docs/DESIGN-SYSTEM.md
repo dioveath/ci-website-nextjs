@@ -109,14 +109,29 @@ to be the background of every page, behind white body text that measured
 
 ### Decoration and motion
 
-Two utilities in `styles/globals.css`, both built from tokens:
+Utilities in `styles/globals.css`, all built from tokens:
 
 - `brand-backdrop` adds glows and a hairline grid to a brand band. It goes on
   an absolutely positioned, `aria-hidden` layer behind the content, inside a
   `relative isolate overflow-hidden` section. Never on the element holding text.
+- `hero-veil` darkens a brand band into a night sky, deepest at the top and
+  behind the headline. It sits under the hero's three.js scene.
+- `aurora` lays soft primary and highlight glows over a light section.
+- `arc-bottom` curves a section's bottom edge so it flows into the next one.
 - `reveal` fades an element up as it scrolls into view, using a CSS
   scroll-driven animation. It needs no script, does nothing in browsers
   without support, and is switched off for `prefers-reduced-motion`.
+- `draw` strokes an SVG path in as it scrolls into view, with the same guards.
+
+Elevation has four steps: `shadow-card` and `shadow-pop` for the app,
+`shadow-deep` for layered marketing surfaces, and `shadow-glow` (built into the
+`highlight` button) for the one accent call to action.
+
+The home page hero (`components/home/HeroScene.tsx`) is a three.js point field:
+a ridged-noise mountain range, a star layer and a pointer ripple, coloured from
+the `on-brand`, `on-brand-muted` and `highlight` tokens at runtime. three.js is
+imported after hydration, the loop pauses off screen, and reduced motion gets a
+single still frame.
 
 ### Documented exceptions
 
