@@ -58,7 +58,7 @@ describe('normalizeCourse', () => {
     assert.equal(course.totalLessons, 3);
     assert.equal(course.totalDurationSec, 900);
     assert.equal(course.listed, true);
-    assert.equal(course.coverImg, '/george.jpg');
+    assert.equal(course.coverImg, '/courses/course.svg');
     assert.deepEqual(course.sections[0].lessons[0].video, { provider: 'placeholder' });
     assert.equal(course.sections[1].lessons[0].video, null, 'articles have no video');
   });

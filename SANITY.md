@@ -95,7 +95,7 @@ pnpm run import-seed
 This loads the 9 courses (sample sections, lessons, prices and course-page
 copy), their 4 categories and instructor, 6 services, the
 4 singleton documents, and one sample blog post. Cover images aren't in the seed:
-re-upload them per course in the Studio (the site falls back to `/george.jpg`
+re-upload them per course in the Studio (the site falls back to `/courses/course.svg`
 until you do).
 
 **Already have courses from before the switch to digital courses?** Convert

@@ -63,7 +63,6 @@ function sampleCourse(input: {
   level: string;
   priceNpr: number;
   category: keyof typeof CATEGORIES;
-  coverImg?: string;
   tagline: string;
   description: string;
   outcomes: string[];
@@ -82,13 +81,14 @@ function sampleCourse(input: {
       video: type === 'video' ? { provider: 'placeholder' } : null,
     };
   });
+  const slug = slugify(input.title);
 
   return {
     id: input.id,
-    slug: slugify(input.title),
+    slug,
     title: input.title,
     level: input.level,
-    coverImg: input.coverImg ?? '/george.jpg',
+    coverImg: `/courses/${slug}.svg`,
     tagline: input.tagline,
     description: input.description,
     outcomes: input.outcomes,
@@ -143,7 +143,6 @@ export const sampleCourses: RawCourse[] = [
     level: 'Beginner',
     priceNpr: 1500,
     category: 'foundations',
-    coverImg: '/computer_course_cover_2.jpg',
     tagline: 'Turn the basics into everyday skills you can rely on.',
     description:
       'The follow-on to Computer Basics. You will install and manage software, look after your computer, back up what matters and solve the common problems that stop people getting work done.',
@@ -202,7 +201,6 @@ export const sampleCourses: RawCourse[] = [
     level: 'Intermediate',
     priceNpr: 2500,
     category: 'exams',
-    coverImg: '/computer_course_cover_2.jpg',
     tagline: 'The complete syllabus for computer operator examinations.',
     description:
       'Covers the theory and the practical skills the computer operator examination tests, from computer fundamentals and operating systems to typing speed and office packages.',
@@ -261,7 +259,6 @@ export const sampleCourses: RawCourse[] = [
     level: 'Intermediate',
     priceNpr: 3500,
     category: 'office',
-    coverImg: '/computer_course_cover_2.jpg',
     tagline: 'Keep a business’s books on a computer.',
     description:
       'Learn computerised accounting from the first voucher to the final reports: setting up a company, recording transactions, managing stock and producing the statements an owner or auditor will ask for.',
@@ -319,7 +316,6 @@ export const sampleCourses: RawCourse[] = [
     level: 'Advanced',
     priceNpr: 5000,
     category: 'programming',
-    coverImg: '/computer_course_cover_2.jpg',
     tagline: 'Build and publish real websites from scratch.',
     description:
       'Go from an empty file to a published website. You will write HTML, style it with CSS, add behaviour with JavaScript and put your work online for anyone to visit.',
