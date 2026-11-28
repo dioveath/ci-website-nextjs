@@ -1,6 +1,6 @@
 import 'server-only';
 
-import type { Timestamp } from 'firebase-admin/firestore';
+import type { QueryDocumentSnapshot, Timestamp } from 'firebase-admin/firestore';
 
 import { adminDb } from './firebaseAdmin';
 import { allCourses } from './catalog';
@@ -14,16 +14,15 @@ import type { CatalogCourse, CourseId } from '../../types/courses';
  * (requireAdminUser in lib/server/session.ts).
  *
  * Counts use Firestore count() queries with a single equality filter, which
- * need no composite index. Revenue is summed here from a projection of the
- * paid orders rather than with a filtered sum() aggregation, which would need
- * an index the project does not define.
+ * need no composite index. Paid orders are streamed from one projected query
+ * into totals and daily/course buckets. There is no result cap, and memory
+ * usage grows with the number of courses, not the number of orders. This
+ * also preserves the createdAt fallback for older orders without paidAt.
  */
 
 const CERTIFICATES = 'certificates';
 const USERS = 'ci_users';
 const DAY_MS = 24 * 60 * 60 * 1000;
-/** A ceiling on how many paid orders one page view reads. */
-const PAID_ORDER_WINDOW = 5000;
 
 interface PaidOrder {
   courseId: CourseId;
@@ -38,26 +37,27 @@ async function count(collection: string, field?: string, value?: string): Promis
   return (await query.count().get()).data().count;
 }
 
-async function paidOrders(): Promise<PaidOrder[]> {
-  const snapshot = await adminDb()
+async function* paidOrders(): AsyncGenerator<PaidOrder> {
+  // Firestore emits document snapshots in object mode; its Node stream type
+  // otherwise describes the iterator's chunks as strings or buffers.
+  const stream = adminDb()
     .collection(ORDERS)
     .where('status', '==', 'paid')
     .select('courseId', 'amount', 'paidAt', 'createdAt')
-    .limit(PAID_ORDER_WINDOW)
-    .get();
-  return snapshot.docs.map((doc) => {
+    .stream() as unknown as AsyncIterable<QueryDocumentSnapshot>;
+  for await (const doc of stream) {
     const data = doc.data() as {
       courseId: CourseId;
       amount?: { amount?: number };
       paidAt?: Timestamp;
       createdAt?: Timestamp;
     };
-    return {
+    yield {
       courseId: data.courseId,
       amount: data.amount?.amount ?? 0,
       paidAt: (data.paidAt ?? data.createdAt)?.toMillis() ?? 0,
     };
-  });
+  }
 }
 
 export interface DailyRevenue {
@@ -84,6 +84,32 @@ export function revenueByDay(orders: Array<Pick<PaidOrder, 'amount' | 'paidAt'>>
   return [...buckets.values()];
 }
 
+async function paidOrderStats(now = Date.now()) {
+  const daily = revenueByDay([], 30, now);
+  const days = new Map(daily.map((day) => [day.day, day]));
+  const courses = new Map<CourseId, { paidOrders: number; revenue: number }>();
+  let revenue = 0;
+  let totalOrders = 0;
+
+  for await (const order of paidOrders()) {
+    revenue += order.amount;
+    totalOrders++;
+
+    const day = days.get(dayKey(order.paidAt));
+    if (day) {
+      day.amount += order.amount;
+      day.orders++;
+    }
+
+    const course = courses.get(order.courseId) ?? { paidOrders: 0, revenue: 0 };
+    course.paidOrders++;
+    course.revenue += order.amount;
+    courses.set(order.courseId, course);
+  }
+
+  return { revenue, paidOrders: totalOrders, daily, courses };
+}
+
 export interface AdminOverview {
   /** Paisa, across every paid order. Refunded orders are not counted. */
   revenue: number;
@@ -100,17 +126,17 @@ export interface AdminOverview {
 
 export async function adminOverview(now = Date.now()): Promise<AdminOverview> {
   const [paid, pendingOrders, activeEnrollments, certificates, students] = await Promise.all([
-    paidOrders(),
+    paidOrderStats(now),
     count(ORDERS, 'status', 'pending'),
     count(ENROLLMENTS, 'status', 'active'),
     count(CERTIFICATES),
     count(USERS),
   ]);
-  const daily = revenueByDay(paid, 30, now);
+  const { daily } = paid;
 
   return {
-    revenue: paid.reduce((sum, order) => sum + order.amount, 0),
-    paidOrders: paid.length,
+    revenue: paid.revenue,
+    paidOrders: paid.paidOrders,
     pendingOrders,
     activeEnrollments,
     certificates,
@@ -131,22 +157,14 @@ export interface CourseSales {
 
 /** Every course in the catalog, including unlisted ones, with what it has sold. */
 export async function courseSales(): Promise<CourseSales[]> {
-  const [courses, paid] = await Promise.all([allCourses(), paidOrders()]);
-
-  const sales = new Map<CourseId, { paidOrders: number; revenue: number }>();
-  for (const order of paid) {
-    const entry = sales.get(order.courseId) ?? { paidOrders: 0, revenue: 0 };
-    entry.paidOrders += 1;
-    entry.revenue += order.amount;
-    sales.set(order.courseId, entry);
-  }
+  const [courses, paid] = await Promise.all([allCourses(), paidOrderStats()]);
 
   const enrollments = await Promise.all(courses.map((course) => count(ENROLLMENTS, 'courseId', course.id)));
 
   return courses.map((course, index) => ({
     course,
     enrollments: enrollments[index],
-    paidOrders: sales.get(course.id)?.paidOrders ?? 0,
-    revenue: sales.get(course.id)?.revenue ?? 0,
+    paidOrders: paid.courses.get(course.id)?.paidOrders ?? 0,
+    revenue: paid.courses.get(course.id)?.revenue ?? 0,
   }));
 }
