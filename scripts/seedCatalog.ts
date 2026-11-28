@@ -1,0 +1,115 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+
+import { sampleCourses } from '../lib/courses/sampleCatalog';
+import type { RawCourse } from '../lib/courses/catalog';
+
+const SEED = 'seed/seed.ndjson';
+const CONTENT_SEED = 'seed/course-content.ndjson';
+const CATALOG_TYPES = new Set(['course', 'courseCategory', 'instructor']);
+const CONTENT_COURSE_ID = '1';
+
+type Doc = Record<string, unknown> & { _id: string; _type: string };
+
+const slug = (current: string) => ({ _type: 'slug', current });
+const reference = (_ref: string, _key?: string) => ({ _type: 'reference', _ref, ...(_key && { _key }) });
+const keyed = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function distinct<T extends { id?: string | null }>(items: Array<T | null | undefined>): T[] {
+  const byId = new Map<string, T>();
+  for (const item of items) if (item?.id) byId.set(item.id, item);
+  return [...byId.values()];
+}
+
+const instructorId = (name: string) => `instructor-${keyed(name)}`;
+
+function categoryDocs(): Doc[] {
+  return distinct(sampleCourses.map((course) => course.category)).map((category) => ({
+    _id: `courseCategory-${category.id}`,
+    _type: 'courseCategory',
+    title: category.title,
+    slug: slug(category.id!),
+    description: category.description,
+    order: category.order,
+  }));
+}
+
+function instructorDocs(): Doc[] {
+  const names = new Map(sampleCourses.flatMap((course) => (course.instructor?.name ? [[course.instructor.name, course.instructor]] : [])));
+  return [...names.values()].map((instructor) => ({
+    _id: instructorId(instructor.name!),
+    _type: 'instructor',
+    name: instructor.name,
+    role: instructor.role,
+    bio: instructor.bio,
+  }));
+}
+
+function courseDoc(course: RawCourse, index: number): Doc {
+  return {
+    _id: `course-${course.id}`,
+    _type: 'course',
+    courseId: course.id,
+    title: course.title,
+    slug: slug(course.slug!),
+    level: course.level,
+    order: index + 1,
+    category: course.category?.id ? reference(`courseCategory-${course.category.id}`) : undefined,
+    tagline: course.tagline,
+    description: course.description,
+    outcomes: course.outcomes,
+    audience: course.audience,
+    instructor: course.instructor?.name ? reference(instructorId(course.instructor.name)) : undefined,
+    faqs: (course.faqs ?? []).map((faq, faqIndex) => ({ _type: 'faq', _key: `q${faqIndex + 1}`, ...faq })),
+    prerequisites: (course.prerequisiteIds ?? []).map((id) => reference(`course-${id}`, `p${id}`)),
+    sections: (course.sections ?? []).map((section) => ({
+      _type: 'courseSection',
+      _key: section.key,
+      title: section.title,
+      lessons: (section.lessons ?? []).map((lesson) => ({
+        _type: 'courseLesson',
+        _key: lesson.id,
+        title: lesson.title,
+        lessonId: slug(lesson.id!),
+        type: lesson.type,
+        durationMinutes: Math.round((lesson.durationSec ?? 0) / 60),
+        isPreview: lesson.isPreview,
+      })),
+    })),
+    price: (course.price?.amount ?? 0) / 100,
+    listed: course.listed,
+  };
+}
+
+function contentDocs(): Doc[] {
+  const course = sampleCourses.find((candidate) => candidate.id === CONTENT_COURSE_ID);
+  return (course?.sections ?? [])
+    .flatMap((section) => section.lessons ?? [])
+    .map((lesson) => ({
+      _id: `lesson-${CONTENT_COURSE_ID}-${lesson.id}`,
+      _type: 'lessonContent',
+      courseId: CONTENT_COURSE_ID,
+      lessonId: lesson.id,
+      body: [
+        { _type: 'block', _key: 'b1', style: 'h2', markDefs: [], children: [{ _type: 'span', _key: 'b1s', text: lesson.title, marks: [] }] },
+        {
+          _type: 'block',
+          _key: 'b2',
+          style: 'normal',
+          markDefs: [],
+          children: [{ _type: 'span', _key: 'b2s', text: 'Sample lesson content. Replace it in the Course content workspace of the Studio.', marks: [] }],
+        },
+      ],
+    }));
+}
+
+const ndjson = (docs: Doc[]) => `${docs.map((doc) => JSON.stringify(doc)).join('\n')}\n`;
+
+const kept = readFileSync(SEED, 'utf8')
+  .split('\n')
+  .filter(Boolean)
+  .map((line) => JSON.parse(line) as Doc)
+  .filter((doc) => !CATALOG_TYPES.has(doc._type));
+
+writeFileSync(SEED, ndjson([...categoryDocs(), ...instructorDocs(), ...sampleCourses.map(courseDoc), ...kept]));
+writeFileSync(CONTENT_SEED, ndjson(contentDocs()));
+console.log(`Wrote ${SEED} and ${CONTENT_SEED} from lib/courses/sampleCatalog.ts`);
