@@ -13,7 +13,7 @@ import type { CourseId, LessonId, VideoPlayback, VideoSource } from '../../types
  */
 
 /** Served from /public until Cloudflare Stream is set up. */
-export const PLACEHOLDER_VIDEO_URL = '/videos/placeholder-lesson.mp4';
+const PLACEHOLDER_VIDEO_URL = '/videos/placeholder-lesson.mp4';
 
 const CONTENT_DATASET = process.env.SANITY_CONTENT_DATASET || 'course-content';
 const READ_TOKEN = process.env.SANITY_READ_TOKEN;

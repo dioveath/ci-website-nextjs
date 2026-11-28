@@ -34,34 +34,25 @@ service cloud.firestore {
     }
 
     // ------------------------------------------------------------- users --
-    // Public profile: name, photo, points. Shown on /profile/<uid> and as
-    // blog author, so anyone may fetch one by id; only admins may list them.
+    // Public profile: name and photo. Shown on /profile/<uid>, so anyone may
+    // fetch one by id; only admins may list them.
     match /ci_users/{uid} {
       allow get: if true;
       allow list: if isAdmin();
 
-      // Created by the browser on first sign-in (lib/hooks/Auth.tsx), with
-      // every privileged field at its starting value.
+      // Created by the browser on first sign-in (lib/auth.tsx), with every
+      // privileged field at its starting value.
       allow create: if isSelf(uid)
         && request.resource.data.keys().hasOnly([
-          'id', 'first_name', 'last_name', 'profile_URL', 'cover_URL',
-          'exp_points', 'hearts', 'roles', 'profile_visits', 'medias',
-          'joined_at', 'on_board'
+          'id', 'first_name', 'last_name', 'profile_URL', 'roles', 'joined_at'
         ])
         && request.resource.data.id == uid
         && isShortString(request.resource.data.first_name, 100)
         && isShortString(request.resource.data.last_name, 100)
-        && request.resource.data.exp_points == 0
-        && request.resource.data.hearts == 0
-        && request.resource.data.profile_visits == 0
-        && request.resource.data.roles == {}
-        && request.resource.data.medias == [];
+        && request.resource.data.roles == {};
 
-      // Keep in sync with USER_EDITABLE_FIELDS in types/index.ts.
       allow update: if isSelf(uid)
-        && changedKeys().hasOnly([
-          'first_name', 'last_name', 'profile_URL', 'cover_URL', 'medias', 'on_board'
-        ]);
+        && changedKeys().hasOnly(['first_name', 'last_name', 'profile_URL']);
 
       // Contact details: only the user and admins.
       match /private/{docId} {
@@ -73,38 +64,6 @@ service cloud.firestore {
         allow update: if isSelf(uid)
           && changedKeys().hasOnly(['phone_number', 'address']);
       }
-    }
-
-    // ---------------------------------------------------------- articles --
-    // Published articles are public. Drafts ('pending') are visible to their
-    // author and admins. A get of a missing id must not be denied: /blog/<slug>
-    // looks up Firebase first and falls through to Sanity.
-    match /articles/{articleId} {
-      allow get: if resource == null
-        || resource.data.state == 'published'
-        || isSelf(resource.data.writtenBy)
-        || isAdmin();
-      allow list: if resource.data.state == 'published'
-        || isSelf(resource.data.writtenBy)
-        || isAdmin();
-
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly([
-          'id', 'title', 'writtenBy', 'body', 'createdAt', 'heartsBy',
-          'thumbnail', 'likes', 'state'
-        ])
-        && request.resource.data.id == articleId
-        && request.resource.data.writtenBy == request.auth.uid
-        && request.resource.data.state == 'pending'
-        && request.resource.data.likes == 0
-        && request.resource.data.heartsBy == {};
-
-      // Authors edit their writing; publishing is an admin decision.
-      allow update: if isAdmin()
-        || (isSelf(resource.data.writtenBy)
-            && changedKeys().hasOnly(['title', 'body', 'thumbnail']));
-
-      allow delete: if isAdmin() || isSelf(resource.data.writtenBy);
     }
 
     // ----------------------------------------------------------- courses --

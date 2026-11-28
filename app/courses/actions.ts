@@ -2,7 +2,7 @@
 
 import { fail, runAction } from '../../lib/server/actions';
 import { optionalCaller, requireCaller, type Caller } from '../../lib/server/authz';
-import { coursesById, requireCourse } from '../../lib/server/catalog';
+import { requireCourse } from '../../lib/server/catalog';
 import { getLessonBody, resolvePlayback } from '../../lib/server/content';
 import {
   completeLesson as completeLessonFor,
@@ -10,16 +10,15 @@ import {
   enrollInFreeCourse,
   getEnrollment,
   hasActiveAccess,
-  listEnrollmentsFor,
   rememberLesson,
-  toEnrollmentDTO,
   type CompletionResult,
   type Student,
 } from '../../lib/server/enrollments';
+import { myCourses } from '../../lib/server/learner';
 import { reconcilePendingOrders, startCheckout as startCheckoutFor } from '../../lib/server/orders';
 import { isPaymentProvider } from '../../lib/server/payments';
 import { isLessonId } from '../../lib/courses/ids';
-import { findLesson, resumeLessonId, summarizeProgress } from '../../lib/courses/progress';
+import { findLesson } from '../../lib/courses/progress';
 import type {
   ActionResult,
   CheckoutRedirect,
@@ -128,24 +127,9 @@ export async function completeLesson(
   });
 }
 
-/** The caller's courses with active access, most recently enrolled first. */
 export async function getMyCourses(idToken: string): Promise<ActionResult<MyCourseView[]>> {
   return runAction('getMyCourses', async () => {
     const caller = await requireCaller(idToken);
-    await reconcilePendingOrders(caller.uid);
-    const enrollments = (await listEnrollmentsFor(caller.uid)).filter(({ enrollment }) =>
-      hasActiveAccess(enrollment)
-    );
-    const courses = await coursesById(enrollments.map(({ enrollment }) => enrollment.courseId));
-
-    return enrollments.map(({ id, enrollment }) => {
-      const course = courses.get(enrollment.courseId) ?? null;
-      return {
-        course,
-        enrollment: toEnrollmentDTO(id, enrollment),
-        progress: course ? summarizeProgress(course, enrollment.progress) : { completed: 0, total: 0, percent: 0 },
-        resumeLessonId: course ? resumeLessonId(course, enrollment.progress, enrollment.lastLessonId) : null,
-      };
-    });
+    return myCourses(caller.uid);
   });
 }

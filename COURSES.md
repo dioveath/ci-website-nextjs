@@ -25,7 +25,7 @@ There are no in-person classes, batches, schedules or attendance.
 | `orders/{orderId}` | Firestore | The buyer and admins | Server only |
 | `enrollments/{courseId}_{uid}`: access plus per-lesson progress | Firestore | The student and admins | Server only |
 | `certificates/{id}` | Firestore | Anyone (verifiable links) | Server only |
-| Admin role | Firebase Auth custom claim `admin` | Read from the ID token | Server only (`npm run admin`, admin panel) |
+| Admin role | Firebase Auth custom claim `admin` | Read from the ID token | Server only (`npm run admin`, `/admin/users`) |
 
 A student's journey:
 
@@ -37,7 +37,7 @@ A student's journey:
 6. **Learn.** `/courses/<id>/learn/<lessonId>` plays the video or shows the article. "Mark as complete" (or reaching the end of a video) records progress.
 7. **Certificate.** Completing the last lesson issues a certificate at `/certificates/<id>`, linked from the dashboard and the student's public profile.
 
-Students find their courses on the dashboard's **My Courses** tab.
+Students find their courses at `/dashboard/courses`, with their certificates, orders and account settings beside them.
 
 ---
 
@@ -51,7 +51,7 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
    firebase deploy --only firestore:rules --project <project-id>
    ```
    Run `npm run test:rules` first. These rules **replace** whatever is live.
-3. **Migrate existing users.** This moves contact details out of the public profile and turns `roles.manager` into the admin claim:
+3. **Migrate existing users.** This moves contact details out of the public profile, removes the old social fields (points, hearts, media) and turns `roles.manager` into the admin claim:
    ```bash
    npm run admin -- migrate-users          # dry run: review the output
    npm run admin -- migrate-users --apply
@@ -79,7 +79,7 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
 npm run dev:emulators     # site on :3000, Emulator UI on :4000, no credentials needed
 ```
 
-Sign in with the emulator's fake Google screen. To make that account an admin, use the same emulator ports:
+Sign in with the emulator's fake Google screen. To make that account an admin, use the same emulator ports, then sign out and in again:
 
 ```bash
 npm run admin:emulators -- set-admin you@example.com
@@ -91,17 +91,22 @@ Without Sanity configured, the bundled sample catalog is used: course 1 is free 
 
 ## Day-to-day operations
 
-All of this is in **Admin panel → Manage Courses**:
+All of this is under `/admin`, which opens for administrators only. **Overview** shows revenue, paid and pending orders, active enrollments and the last 30 days of sales.
 
-- **Orders.** Every checkout with its status. A `pending` order that the student says they paid for can be re-checked with the provider ("Re-check"). Pending orders are also re-checked automatically whenever the student opens the course page or My Courses.
-- **Enrollments.** Who has which course and how they got it (purchased, free, or granted). "Revoke" ends access. "Refunded" ends access and marks the order refunded.
+- **Orders** (`/admin/orders`). Every checkout with its status, filterable by status. A `pending` order that the student says they paid for can be re-checked with the provider ("Re-check"). Pending orders are also re-checked automatically whenever the student opens the course page or their dashboard.
+- **Enrollments** (`/admin/enrollments`). Who has which course and how they got it (purchased, free, or granted), filterable by course. "End access" asks whether to revoke it or, for a purchase, mark it refunded, which also marks the order refunded.
   - **Refunds move no money.** Return the money from the eSewa or Khalti merchant dashboard.
-- **Grant access.** Gives a course to a student by email, for example after a bank transfer or as a scholarship. The student must have signed in once.
+- **Grant access** (on the Enrollments page). Gives a course to a student by email, for example after a bank transfer or as a scholarship. The student must have signed in once.
+- **Courses** (`/admin/courses`). The catalog, including unlisted courses, with each course's enrollments, paid orders and revenue.
 
-**Manage Users** lists every account and toggles the admin role. Admins cannot remove their own role.
+**Users** (`/admin/users`) lists every account and grants or removes the admin role. Admins cannot remove their own role. A new admin gets access the next time they sign in; removing the role signs that person out everywhere.
 
 Course content, prices and visibility are edited in the **Sanity Studio**:
 
+- **Course page** tab: the promise shown under the title, "What you will learn", "Who this course is for", the instructor and the course's questions and answers. Each is optional; the page leaves out whatever is empty.
+- **Category** groups courses by goal on `/courses`. Create categories and instructors once (their own document types) and pick them on each course.
+- **Recommended before this course** builds the learning path: the catalog orders courses by it and each course page links what comes before and after.
+- **Free preview** on a lesson lets anyone open it; the first preview video plays in the course page's hero.
 - **Price** is in rupees. Leave it empty for a free course. Khalti's minimum is Rs 10.
 - **Listed** off: the course stops being sold and disappears from `/courses`. Existing students keep access.
 - **Course ID and Lesson ID** are permanent keys for purchases and progress. Never change them once a course has sold.
@@ -113,10 +118,11 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 
 - **The browser never writes anything that grants access or records money.** Enrollments, orders, certificates and roles are written only by the server (Firebase Admin SDK). `firestore.rules` denies those writes to every client, admins included.
 - **Every server action is a public endpoint and checks for itself.** It verifies the caller's Firebase ID token (`lib/server/authz.ts`). Admin actions also reject revoked sessions.
+- **Signed-in pages are decided on the server.** Signing in with Google in the browser is traded for an httpOnly session cookie (`POST /api/session`, `lib/server/sessionCookie.ts`), minted only for someone who signed in within the last five minutes. `proxy.ts` redirects a visitor without a valid one before anything renders, and every `/dashboard` and `/admin` page checks again for itself (`lib/server/session.ts`); admin pages also check that the session has not been revoked. The cookie is only for rendering pages: actions still verify the ID token they are handed.
 - **Roles live only in the `admin` custom claim.** The `roles` field on a profile is a display copy written by the server.
 - **The server decides prices.** The amount comes from Sanity (bypassing the CDN) when the order is created. It is stored on the order, and payment confirmation checks the provider's amount against it.
 - **Paid content stays private.** It is never in the public Sanity dataset. Lesson content is returned only after the access check. Free previews are the exception, by design.
-- **Contact details are private.** Email, phone and address are in `ci_users/{uid}/private/contact`, readable by the user and admins only. Public profiles hold names, photos and points.
+- **Contact details are private.** Email, phone and address are in `ci_users/{uid}/private/contact`, readable by the user and admins only. Public profiles hold names and photos.
 - **No sample-catalog fallback once Sanity is configured.** Course lookups do not fall back to the bundled sample catalog, so a Sanity outage can never sell sample courses at sample prices.
 
 ---
@@ -178,10 +184,18 @@ app/courses/actions.ts              student server actions
 app/admin/actions.ts                admin: users and roles
 app/admin/courseActions.ts          admin: orders, enrollments, grants
 app/api/payments/[provider]/return/[orderId]/route.ts   provider redirect target
-app/courses/[id]/learn/[lessonId]/  lesson player
+app/courses/                        catalog, course page, lesson page
+components/lesson/                  the lesson player: header, outline, navigation, completion
+lib/courses/paths.ts, sampleCatalog.ts   learning paths; the bundled sample catalog
 app/certificates/[id]/              public certificate
-components/course/                  course card, curriculum, enroll/buy box, progress
-app/dashboard/_my-courses, app/admin/{Course,User}Management.tsx   dashboard and admin tabs
+components/course/                  course card, hero, curriculum, enroll card, queries
+lib/server/sessionCookie.ts, session.ts   the server session: cookie, requireUser, requireAdminUser
+lib/server/learner.ts, profiles.ts, adminStats.ts   what the dashboards read
+app/api/session/route.ts, proxy.ts   opening and closing the session; redirects for the signed-in areas
+app/login/                          the one sign-in page (students land on /dashboard, admins on /admin)
+app/dashboard/                      student: overview, courses, certificates, orders, settings
+app/admin/                          admin: overview, orders, enrollments, courses, users
+components/console/                 the shell and pieces both dashboards are built from
 scripts/admin.ts                    admin CLI (roles, user migration)
 firestore.rules                     production rules (tested)
 studio/                             Sanity schemas, migration, two workspaces

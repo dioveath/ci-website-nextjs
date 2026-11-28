@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { LayoutDashboard, LogOut, Menu, User as UserIcon } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, ShieldCheck, User as UserIcon } from 'lucide-react';
 
 import Logo from './brand/Logo';
 import ThemeToggle from './theme/ThemeToggle';
@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils';
 import useAuth from '@/lib/auth';
 import { useNavigation } from '@/lib/sanity/hooks';
 
-export interface NavLink {
+interface NavLink {
   href: string;
   label: string;
 }
@@ -82,7 +82,7 @@ function NavLinks({
 }
 
 function AccountMenu() {
-  const { user, userData, logout } = useAuth();
+  const { user, userData, isAdmin, logout } = useAuth();
 
   if (!user) {
     return (
@@ -124,6 +124,14 @@ function AccountMenu() {
             Dashboard
           </Link>
         </DropdownMenuItem>
+        {isAdmin ? (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck />
+              Admin
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => logout()}>
           <LogOut />

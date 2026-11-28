@@ -33,6 +33,13 @@ export default defineType({
       of: [{ type: 'reference', to: [{ type: 'course' }] }],
       validation: (Rule) => Rule.max(3),
     }),
+    defineField({
+      name: 'faqs',
+      title: 'Frequently asked questions',
+      description: 'Shown near the foot of the home page. Leave empty to use the built-in set.',
+      type: 'array',
+      of: [{ type: 'faq' }],
+    }),
     defineField({ name: 'appPromo', title: 'App promotion', type: 'appPromo' }),
   ],
   preview: {

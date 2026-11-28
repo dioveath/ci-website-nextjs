@@ -4,7 +4,7 @@ import { Timestamp, type DocumentReference } from 'firebase-admin/firestore';
 
 import { adminDb } from './firebaseAdmin';
 import { fail } from './errors';
-import { serialize } from './serialize';
+import { serialize } from './serialization';
 import { activateEnrollment, enrollmentRef, getEnrollment, hasActiveAccess, type Student } from './enrollments';
 import { isSampleCatalog } from './catalog';
 import { gatewayFor } from './payments';
@@ -197,4 +197,12 @@ export async function reconcilePendingOrders(uid: Uid, courseId?: CourseId): Pro
     if (result?.status === 'pending') stillPending = id;
   }
   return stillPending;
+}
+
+/** Every order the user has placed, newest first. */
+export async function listOrdersFor(uid: Uid): Promise<OrderDTO[]> {
+  const snapshot = await adminDb().collection(ORDERS).where('uid', '==', uid).get();
+  return snapshot.docs
+    .map((doc) => toOrderDTO(doc.id, doc.data() as OrderDoc))
+    .sort((a, b) => b.createdAt - a.createdAt);
 }

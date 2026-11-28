@@ -2,9 +2,10 @@ import PageShell from '../components/layout/PageShell';
 import Hero from '../components/home/Hero';
 import ServicesTeaser from '../components/home/ServicesTeaser';
 import FeaturedCourses from '../components/home/FeaturedCourses';
-import VideoFeature from '../components/home/VideoFeature';
+import HowItWorks from '../components/home/HowItWorks';
 import Stories from '../components/home/Stories';
 import AppPromo from '../components/home/AppPromo';
+import Faq from '../components/home/Faq';
 import FinalCta from '../components/home/FinalCta';
 
 import { getHomePage, getServices } from '../lib/sanity/fetchers';
@@ -16,12 +17,13 @@ export default async function HomePage() {
 
   return (
     <PageShell>
-      <Hero hero={home.hero} stats={home.stats} />
+      <Hero hero={home.hero} stats={home.stats} course={home.featuredCourses[0]} />
       <ServicesTeaser services={services} />
       <FeaturedCourses courses={home.featuredCourses} />
-      <VideoFeature url={home.featureVideoUrl} />
-      <Stories stories={home.stories} />
+      <HowItWorks />
+      <Stories featureVideoUrl={home.featureVideoUrl} stories={home.stories} />
       <AppPromo appPromo={home.appPromo} />
+      <Faq faqs={home.faqs} />
       <FinalCta />
     </PageShell>
   );

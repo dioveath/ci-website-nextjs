@@ -5,19 +5,29 @@ function Card({
   className,
   size = "default",
   interactive = false,
+  flushTop = false,
   ...props
 }: React.ComponentProps<"div"> & {
   size?: "default" | "sm"
   /** Raises the card on hover. For cards that are themselves a link. */
   interactive?: boolean
+  /**
+   * Drops the top padding so a cover image meets the card's top edge. The
+   * card already does this for an <img> that is its first child; this is for
+   * a cover wrapped in something else, such as a link.
+   */
+  flushTop?: boolean
 }) {
   return (
     <div
       data-slot="card"
       data-size={size}
       className={cn(
-        interactive && "transition-shadow hover:shadow-card",
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        flushTop && "pt-0",
+        // Lift and shadow together; the lift is dropped for reduced motion.
+        interactive &&
+          "transition-[translate,box-shadow] duration-300 hover:shadow-card motion-safe:hover:-translate-y-1",
         className
       )}
       {...props}

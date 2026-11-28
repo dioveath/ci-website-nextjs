@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Raleway, Montserrat } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 
 import '../styles/globals.css';
+import JsonLd from '../components/content/JsonLd';
 import Providers from './providers';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from '../lib/site';
 import { siteSettingsFallback } from '../lib/sanity/fallbacks';
@@ -10,16 +11,16 @@ import { siteSettingsFallback } from '../lib/sanity/fallbacks';
 // Self-hosted at build time, so the visitor's browser makes no request to
 // Google. Exposed as CSS variables that styles/globals.css maps onto the
 // --font-sans / --font-heading tokens.
-const raleway = Raleway({
+const inter = Inter({
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  variable: '--font-raleway',
+  variable: '--font-inter',
   display: 'swap'
 });
 
-const montserrat = Montserrat({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-montserrat-loaded',
+  variable: '--font-space-grotesk',
   display: 'swap'
 });
 
@@ -72,19 +73,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // markup and the browser's deliberately differ on this one element.
     <html
       lang="en"
-      className={`${raleway.variable} ${montserrat.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <body>
         <Providers>{children}</Providers>
-        <script
-          type="application/ld+json"
-          // Escaping `<` is what keeps a stray tag in CMS copy from closing
-          // this script element early.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organisationJsonLd).replace(/</g, '\\u003c')
-          }}
-        />
+        <JsonLd data={organisationJsonLd} />
       </body>
     </html>
   );

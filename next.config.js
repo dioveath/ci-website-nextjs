@@ -15,16 +15,13 @@ const nextConfig = {
     return [{ source: '/register', destination: '/login', permanent: true }];
   },
   images: {
-    // Emulator mode serves uploads from the local Storage emulator
-    // (http://127.0.0.1:9199), which Next 16 refuses to optimise as a local
-    // IP. Serving images as-is avoids that without dangerouslyAllowLocalIP.
-    unoptimized: useEmulators,
     // `images.domains` was removed in Next 16 in favour of remotePatterns.
     remotePatterns: [
       { protocol: "https", hostname: "i.ibb.co" },
       { protocol: "https", hostname: "assets-api.kathmandupost.com" },
       { protocol: "https", hostname: "scontent.fbir5-1.fna.fbcdn.net" },
       { protocol: "https", hostname: "images.saymedia-content.com" },
+      // Profiles created before uploads were removed may still point here.
       { protocol: "https", hostname: "firebasestorage.googleapis.com" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
       { protocol: "https", hostname: "cdn.sanity.io" },
@@ -38,8 +35,7 @@ const nextConfig = {
   // browser SDK at the same emulators. Empty outside emulator mode.
   env: {
     FIREBASE_AUTH_EMULATOR_HOST: useEmulators ? process.env.FIREBASE_AUTH_EMULATOR_HOST ?? '' : '',
-    FIRESTORE_EMULATOR_HOST: useEmulators ? process.env.FIRESTORE_EMULATOR_HOST ?? '' : '',
-    FIREBASE_STORAGE_EMULATOR_HOST: useEmulators ? process.env.FIREBASE_STORAGE_EMULATOR_HOST ?? '' : ''
+    FIRESTORE_EMULATOR_HOST: useEmulators ? process.env.FIRESTORE_EMULATOR_HOST ?? '' : ''
   }
 };
 

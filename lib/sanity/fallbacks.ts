@@ -1,4 +1,4 @@
-import type { RawCourse, RawLesson } from '../courses/catalog';
+import { sampleCourses } from '../courses/sampleCatalog';
 
 // Static fallbacks for the singleton documents. These mirror the original
 // hardcoded copy so the site renders identically when Sanity is unconfigured,
@@ -28,145 +28,14 @@ export const siteSettingsFallback = {
   copyright: 'Charicha Institute © All Rights Reserved',
 };
 
-// Courses: the bundled catalog used when Sanity is not configured (see
-// SANITY.md), defined before homePageFallback, which features its first three. It
-// mirrors the courses in seed/seed.ndjson, in the shape the GROQ projection in
-// lib/sanity/queries.ts returns. Titles, lessons and prices are samples:
-// replace them in the Studio.
-
-function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');
-}
-
-// Same outline as the seed: the first three lessons are 'Getting started',
-// the first lesson is a free preview, and the last one is an article.
-function course(input: {
-  id: string;
-  slug: string;
-  title: string;
-  level: string;
-  priceNpr: number;
-  description: string;
-  lessons: string[];
-}): RawCourse {
-  const lessons: RawLesson[] = input.lessons.map((title, index) => {
-    const type = index === input.lessons.length - 1 ? 'article' : 'video';
-    return {
-      id: slugify(title),
-      title,
-      type,
-      durationSec: (6 + ((index * 7) % 12)) * 60,
-      isPreview: index === 0,
-      video: type === 'video' ? { provider: 'placeholder' } : null,
-    };
-  });
-  return {
-    id: input.id,
-    slug: input.slug,
-    title: input.title,
-    level: input.level,
-    coverImg: '/george.jpg',
-    description: input.description,
-    price: input.priceNpr > 0 ? { amount: input.priceNpr * 100, currency: 'NPR' } : null,
-    listed: true,
-    prerequisiteIds: [],
-    sections: [
-      { key: 's1', title: 'Getting started', lessons: lessons.slice(0, 3) },
-      { key: 's2', title: 'Core lessons', lessons: lessons.slice(3) },
-    ],
-  };
-}
-
-export const coursesFallback: RawCourse[] = [
-  course({
-    id: '1',
-    slug: 'computer-basics',
-    title: 'Computer Basics',
-    level: 'Beginner',
-    priceNpr: 0,
-    description: 'Pellentesque id nibh tortor, id aliquet! Lacinia at quis risus sed vulputate odio ut enim blandit volutpat maecenas volutpat blandit aliquam etiam erat velit, scelerisque in dictum non, consectetur a.',
-    lessons: ['Diam quis', 'Enim lobortis', 'Scelerisque', 'Fermentum', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula'],
-  }),
-  course({
-    id: '2',
-    slug: 'advance-basics',
-    title: 'Advance Basics',
-    level: 'Beginner',
-    priceNpr: 1500,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '3',
-    slug: 'office-basics',
-    title: 'Office Basics',
-    level: 'Beginner',
-    priceNpr: 1500,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '4',
-    slug: 'computer-operator',
-    title: 'Computer Operator',
-    level: 'Intermediate',
-    priceNpr: 2500,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '5',
-    slug: 'lok-shewa-preparation',
-    title: 'Lok Shewa Preparation',
-    level: 'Intermediate',
-    priceNpr: 3000,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '6',
-    slug: 'accounting-package',
-    title: 'Accounting Package',
-    level: 'Intermediate',
-    priceNpr: 3500,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '7',
-    slug: 'introduction-to-programming',
-    title: 'Introduction to Programming',
-    level: 'Advance',
-    priceNpr: 4000,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '8',
-    slug: 'web-development',
-    title: 'Web Development',
-    level: 'Advance',
-    priceNpr: 5000,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-  course({
-    id: '9',
-    slug: 'flutter-mobile-development',
-    title: 'Flutter Mobile Development',
-    level: 'Advance',
-    priceNpr: 5000,
-    description: 'Bibendum enim, facilisis gravida neque convallis a cras? Commodo quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero nunc, consequat interdum varius sit amet, mattis vulputate.',
-    lessons: ['Fermentum', 'Scelerisque', 'Diam quis', 'Volutpat maecenas', 'Enim lobortis', 'Dui faucibus', 'Nulla facilisi', 'Nullam vehicula', 'Pellentesque id'],
-  }),
-];
-
 export const homePageFallback = {
+  // The courses are digital and self-paced, so the default copy says so. It
+  // used to describe classrooms and facilities, which the site no longer sells.
   hero: {
-    title: 'Start your Tech Journey!',
+    title: 'Real tech skills, at your own pace',
     subtitle:
-      'Welcome to Charicha Institute, a premier computer training institute offering expert-led courses for all levels. Our team of qualified instructors and state-of-the-art facilities are dedicated to helping you succeed in the tech industry. Explore our course catalog and sign up for a class today.',
-    ctaLabel: 'Join Us',
+      'Self-paced online courses from Charicha Institute, from your first steps with a computer to programming and web development. Start today and learn whenever it suits you.',
+    ctaLabel: 'Get started',
     ctaLink: '/login',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
@@ -175,12 +44,12 @@ export const homePageFallback = {
     { value: '10+', label: 'Years teaching' },
     { value: '1,500+', label: 'Students trained' },
     { value: '20+', label: 'Courses offered' },
-    { value: '6', label: 'Days a week open' },
+    { value: '100%', label: 'Online and self-paced' },
   ],
   // The first three of the static course list, so the home page still shows a
   // courses section before an editor has picked any -- the same way every
   // other CMS-backed section falls back rather than disappearing.
-  featuredCourses: coursesFallback.slice(0, 3),
+  featuredCourses: sampleCourses.slice(0, 3),
   stories: [
     {
       title: 'How it all started?',
@@ -194,12 +63,42 @@ export const homePageFallback = {
     },
   ],
   appPromo: {
-    title: 'Find us in PlayStore',
-    subtitle: 'Enter your email id for the download link',
-    ctaLabel: 'Send Link',
+    title: 'Take your lessons with you',
+    subtitle:
+      'Get the Charicha Institute app on Google Play and keep learning from your phone.',
+    ctaLabel: 'Get it on Google Play',
     badgeLink:
       'https://play.google.com/store/apps/dev?id=8427452924742673238&hl=en&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1',
   },
+  // Edited in the Studio under Home Page. Answers stay short and factual:
+  // nothing here should promise a feature the site does not have yet.
+  faqs: [
+    {
+      question: 'Are the courses online or in person?',
+      answer:
+        'Online. Every course is digital and self-paced, so there are no class times to attend and you can study from anywhere.',
+    },
+    {
+      question: 'Do I need any experience to start?',
+      answer:
+        'No. The beginner courses start from the very basics, and every course shows its level so you can pick the one that fits where you are now.',
+    },
+    {
+      question: 'How do I enrol?',
+      answer:
+        'Sign in with your Google account, open the course you want and enrol from its page.',
+    },
+    {
+      question: 'Can I learn on my phone?',
+      answer:
+        'Yes. The site works in any modern browser on a phone, tablet or computer.',
+    },
+    {
+      question: 'What if I get stuck or have a question?',
+      answer:
+        'Send us a message from the contact page, or call or email us. A real person from our team will get back to you.',
+    },
+  ],
 };
 
 // Header links for the global <Navbar>. Must match the previously hardcoded

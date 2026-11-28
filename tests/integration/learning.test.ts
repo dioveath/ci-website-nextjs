@@ -9,13 +9,15 @@ import {
   getLesson,
   getMyCourses,
 } from '../../app/courses/actions';
+import { listCertificatesFor } from '../../lib/server/enrollments';
+import { courseToResume, myCourses } from '../../lib/server/learner';
 import { normalizeCourse } from '../../lib/courses/catalog';
 import { allLessons } from '../../lib/courses/progress';
-import { coursesFallback } from '../../lib/sanity/fallbacks';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 // Sample catalog: course 1 is free, course 2 is paid.
-const FREE = normalizeCourse(coursesFallback.find((course) => course.id === '1'))!;
-const PAID = normalizeCourse(coursesFallback.find((course) => course.id === '2'))!;
+const FREE = normalizeCourse(sampleCourses.find((course) => course.id === '1'))!;
+const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!;
 const lessons = allLessons(FREE);
 const preview = lessons.find((lesson) => lesson.isPreview)!;
 const locked = lessons.find((lesson) => !lesson.isPreview && lesson.type === 'video')!;
@@ -123,11 +125,21 @@ describe('progress and certificates', () => {
     assert.equal(certificates.docs[0].data().courseTitle, FREE.title);
     assert.equal(certificates.docs[0].data().studentName, 'User alice');
 
-    const mine = await getMyCourses(alice);
-    assert.ok(mine.ok);
-    assert.equal(mine.data.length, 1);
-    assert.equal(mine.data[0].progress.percent, 100);
-    assert.equal(mine.data[0].enrollment.certificateId, certificateId);
+    const mine = await myCourses('alice');
+    assert.equal(mine.length, 1);
+    assert.equal(mine[0].progress.percent, 100);
+    assert.equal(mine[0].enrollment.certificateId, certificateId);
+    assert.equal(courseToResume(mine), null, 'a finished course is not offered for resuming');
+
+    const viaAction = await getMyCourses(alice);
+    assert.ok(viaAction.ok && viaAction.data.length === 1 && viaAction.data[0].enrollment.courseId === FREE.id);
+    expectError(await getMyCourses(''), 'unauthenticated');
+
+    const earned = await listCertificatesFor('alice');
+    assert.equal(earned.length, 1);
+    assert.equal(earned[0].id, certificateId);
+    assert.equal(typeof earned[0].issuedAt, 'number');
+    assert.equal((await listCertificatesFor('bob')).length, 0);
 
     expectError(await completeLesson(alice, { courseId: FREE.id, lessonId: 'nope' }), 'not_found');
   });
@@ -139,8 +151,7 @@ describe('progress and certificates', () => {
     expectError(await getLesson(alice, { courseId: FREE.id, lessonId: locked.id }), 'not_enrolled');
     const access = await getCourseAccess(alice, FREE.id);
     assert.ok(access.ok && !access.data.hasAccess && access.data.enrollment?.status === 'revoked');
-    const mine = await getMyCourses(alice);
-    assert.ok(mine.ok && mine.data.length === 0);
+    assert.equal((await myCourses('alice')).length, 0);
 
     // Enrolling again restores access and keeps earlier progress.
     await adminDb().doc(`enrollments/${FREE.id}_alice`).update({ [`progress.${lessons[0].id}`]: { completedAt: new Date() } });

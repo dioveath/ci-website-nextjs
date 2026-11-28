@@ -4,7 +4,7 @@ import { sanityClient } from '../sanity/client';
 import { allCoursesQuery, courseByIdQuery, coursesByIdsQuery } from '../sanity/queries';
 import { normalizeCourse, normalizeCourses, type RawCourse } from '../courses/catalog';
 import { isCourseId } from '../courses/ids';
-import { coursesFallback } from '../sanity/fallbacks';
+import { sampleCourses } from '../courses/sampleCatalog';
 import { fail } from './errors';
 import type { CatalogCourse, CourseId } from '../../types/courses';
 
@@ -27,7 +27,7 @@ export async function requireCourse(courseId: unknown): Promise<CatalogCourse> {
   try {
     course = liveClient
       ? normalizeCourse(await liveClient.fetch<RawCourse | null>(courseByIdQuery, { id: courseId }))
-      : normalizeCourse(coursesFallback.find((raw) => raw.id === courseId));
+      : normalizeCourse(sampleCourses.find((raw) => raw.id === courseId));
   } catch (error) {
     console.error('[catalog] course lookup failed:', error);
     fail('unavailable', 'Courses are temporarily unavailable. Please try again shortly.');
@@ -44,7 +44,7 @@ export async function coursesById(ids: CourseId[]): Promise<Map<CourseId, Catalo
   try {
     courses = liveClient
       ? normalizeCourses(await liveClient.fetch<RawCourse[]>(coursesByIdsQuery, { ids: unique }))
-      : normalizeCourses(coursesFallback.filter((raw) => raw.id && unique.includes(raw.id)));
+      : normalizeCourses(sampleCourses.filter((raw) => raw.id && unique.includes(raw.id)));
   } catch (error) {
     console.error('[catalog] courses lookup failed:', error);
     fail('unavailable', 'Courses are temporarily unavailable. Please try again shortly.');
@@ -57,7 +57,7 @@ export async function allCourses(): Promise<CatalogCourse[]> {
   try {
     return liveClient
       ? normalizeCourses(await liveClient.fetch<RawCourse[]>(allCoursesQuery))
-      : normalizeCourses(coursesFallback);
+      : normalizeCourses(sampleCourses);
   } catch (error) {
     console.error('[catalog] listing courses failed:', error);
     fail('unavailable', 'Courses are temporarily unavailable. Please try again shortly.');

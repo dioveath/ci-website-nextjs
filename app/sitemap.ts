@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { getCourseIds } from '../lib/sanity/fetchers';
-import { getBlogSummaries } from '../lib/blog/normalize';
+import { getBlogSummaries } from '../lib/blog/posts';
 import { SITE_URL, STATIC_ROUTES } from '../lib/site';
 
 export const revalidate = 3600;
@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  // Either source failing should cost us that source's URLs, not the sitemap.
+  // Courses or posts failing should cost us those URLs, not the sitemap.
   const [courseIds, posts] = await Promise.all([
     getCourseIds().catch(() => [] as string[]),
     getBlogSummaries().catch(() => [])

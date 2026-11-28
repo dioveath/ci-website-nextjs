@@ -82,3 +82,14 @@ export function resumeLessonId(
   const last = lastLessonId && lessons.find((lesson) => lesson.id === lastLessonId);
   return last ? last.id : lessons[0].id;
 }
+
+export function previewLesson(course: Pick<CatalogCourse, 'sections'>): LessonSummary | null {
+  return allLessons(course).find((lesson) => lesson.isPreview) ?? null;
+}
+
+export function lessonToOpen(
+  course: Pick<CatalogCourse, 'sections'>,
+  resumeId: LessonId | null | undefined
+): LessonSummary | null {
+  return (resumeId ? findLesson(course, resumeId)?.lesson : null) ?? allLessons(course)[0] ?? null;
+}

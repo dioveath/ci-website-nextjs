@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardFooter } from '../ui/card';
-import type { BlogSummary } from '../../lib/blog/normalize';
+import type { BlogSummary } from '../../lib/blog/posts';
 
 export default function BlogCard({
   post,

@@ -15,7 +15,8 @@ import {
 // and populated (courses excepted; see below).
 import { normalizeCourse, normalizeCourses, type RawCourse } from '../courses/catalog';
 import type { CatalogCourse, CourseId } from '../../types/courses';
-import { coursesFallback, servicesFallback, homePageFallback, contactPageFallback } from './fallbacks';
+import { sampleCourses } from '../courses/sampleCatalog';
+import { servicesFallback, homePageFallback, contactPageFallback } from './fallbacks';
 
 function messageOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
@@ -48,7 +49,7 @@ export function getServices() {
 
 /** The public catalog for /courses: listed courses only. */
 export async function getCourses(): Promise<CatalogCourse[]> {
-  if (!sanityClient) return normalizeCourses(coursesFallback).filter((course) => course.listed);
+  if (!sanityClient) return normalizeCourses(sampleCourses).filter((course) => course.listed);
   try {
     return normalizeCourses(await sanityClient.fetch<RawCourse[]>(coursesQuery));
   } catch (err) {
@@ -63,7 +64,7 @@ export async function getCourses(): Promise<CatalogCourse[]> {
  */
 export async function getCourseById(id: string | number): Promise<CatalogCourse | null> {
   if (!sanityClient) {
-    return normalizeCourse(coursesFallback.find((course) => course.id === String(id)));
+    return normalizeCourse(sampleCourses.find((course) => course.id === String(id)));
   }
   return normalizeCourse(await sanityClient.fetch<RawCourse | null>(courseByIdQuery, { id: String(id) }));
 }
@@ -71,13 +72,13 @@ export async function getCourseById(id: string | number): Promise<CatalogCourse 
 export async function getCoursesByIds(ids: CourseId[]): Promise<CatalogCourse[]> {
   if (ids.length === 0) return [];
   if (!sanityClient) {
-    return normalizeCourses(coursesFallback.filter((course) => course.id && ids.includes(course.id)));
+    return normalizeCourses(sampleCourses.filter((course) => course.id && ids.includes(course.id)));
   }
   return normalizeCourses(await sanityClient.fetch<RawCourse[]>(coursesByIdsQuery, { ids }));
 }
 
 export async function getCourseIds(): Promise<string[]> {
-  if (!sanityClient) return normalizeCourses(coursesFallback).map((course) => course.id);
+  if (!sanityClient) return normalizeCourses(sampleCourses).map((course) => course.id);
   try {
     const ids = await sanityClient.fetch<unknown[]>(courseIdsQuery);
     return (ids ?? []).map(String);

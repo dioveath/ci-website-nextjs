@@ -58,7 +58,7 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex max-w-sm flex-col gap-4">
-            <Logo className="h-9" />
+            <Logo className="h-9 self-start" />
             <p className="text-sm text-muted-foreground">{settings.footerDescription}</p>
           </div>
 

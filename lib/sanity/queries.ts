@@ -9,8 +9,14 @@ const courseProjection = `{
   "slug": slug.current,
   title,
   level,
-  "coverImg": coalesce(coverImage.asset->url, "/george.jpg"),
+  "coverImg": coverImage.asset->url,
+  tagline,
   description,
+  "outcomes": coalesce(outcomes, []),
+  "audience": coalesce(audience, []),
+  "category": category->{ "id": slug.current, title, description, "order": coalesce(order, 0) },
+  "instructor": instructor->{ name, role, bio, "photo": photo.asset->url },
+  "faqs": coalesce(faqs[]{ question, answer }, []),
   "price": select(price > 0 => { "amount": price * 100, "currency": "NPR" }, null),
   "listed": coalesce(listed, true),
   "prerequisiteIds": coalesce(prerequisites[]->courseId, []),
@@ -84,6 +90,7 @@ export const homePageQuery = groq`
     featureVideoUrl,
     stories,
     stats,
+    faqs,
     appPromo,
     // Editor-picked featured courses, in the same RawCourse shape as
     // coursesQuery (getHomePage normalises them), so <CourseCard> needs no

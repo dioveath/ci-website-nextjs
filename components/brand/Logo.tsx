@@ -23,8 +23,8 @@ export default function Logo({ className }: { className?: string }) {
         src="/ci_logo_light_blue.png"
         alt=""
         aria-hidden
-        width={1669}
-        height={553}
+        width={1670}
+        height={558}
         priority
         className={cn('hidden w-auto dark:block', className)}
       />

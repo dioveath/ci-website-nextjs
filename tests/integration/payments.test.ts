@@ -2,18 +2,20 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { adminDb, resetFirestore, signIn } from './helpers';
-import { getCourseAccess, getMyCourses, startCheckout } from '../../app/courses/actions';
+import { getCourseAccess, startCheckout } from '../../app/courses/actions';
+import { myCourses } from '../../lib/server/learner';
+import { listOrdersFor } from '../../lib/server/orders';
 import { settleOrder } from '../../lib/server/orders';
 import { esewaSignature } from '../../lib/server/payments/esewa';
 import { normalizeCourse } from '../../lib/courses/catalog';
-import { coursesFallback } from '../../lib/sanity/fallbacks';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 /*
  * Checkout -> provider -> settlement, with the providers' HTTP APIs replaced
  * by a fake `fetch`. Firestore and Auth are the real emulators.
  */
 
-const PAID = normalizeCourse(coursesFallback.find((course) => course.id === '2'))!; // Rs 1,500
+const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!; // Rs 1,500
 const FREE_ID = '1';
 
 process.env.KHALTI_SECRET_KEY = 'test-khalti-key';
@@ -198,10 +200,15 @@ describe('settlement', () => {
     assert.equal(waiting.data.hasAccess, false);
 
     answers['transaction/status'] = { status: 200, body: { status: 'COMPLETE', ref_id: 'R', total_amount: 1500 } };
-    const mine = await getMyCourses(alice);
-    assert.ok(mine.ok);
-    assert.equal(mine.data.length, 1);
-    assert.equal(mine.data[0].course?.id, PAID.id);
+    const mine = await myCourses('alice');
+    assert.equal(mine.length, 1);
+    assert.equal(mine[0].course?.id, PAID.id);
+
+    const orders = await listOrdersFor('alice');
+    assert.equal(orders.length, 1);
+    assert.equal(orders[0].id, orderId);
+    assert.equal(orders[0].status, 'paid');
+    assert.equal((await listOrdersFor('bob')).length, 0);
     const access = await getCourseAccess(alice, PAID.id);
     assert.ok(access.ok && access.data.hasAccess && access.data.pendingOrderId === null);
   });

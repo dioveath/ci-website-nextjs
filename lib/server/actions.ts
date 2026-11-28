@@ -3,7 +3,7 @@ import 'server-only';
 import { ActionFailure } from './errors';
 import type { ActionResult } from '../../types/courses';
 
-export { ActionFailure, fail } from './errors';
+export { fail } from './errors';
 
 /**
  * Next.js signals redirect(), notFound() and dynamic-rendering bailouts by

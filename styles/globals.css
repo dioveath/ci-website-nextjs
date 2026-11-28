@@ -11,12 +11,13 @@
      WCAG 1.4.3 (text) and 1.4.11 (UI boundaries and focus rings). The gate
      parses this file, so changing a value re-checks it.
   3. A token earns its place by being used. The shadcn initialiser also writes
-     `--chart-1..5` and nine `--sidebar-*` tokens; they are removed here
-     because this site has no charts and no sidebar primitive. `shadcn add`
-     puts them back if one is ever installed.
+     `--chart-1..5`; they are removed here because this site has no chart
+     primitive. The sidebar primitive (the dashboards) gets its `sidebar-*`
+     roles as aliases of existing ones in the theme map below, so there are no
+     extra values to keep legible.
 
   Fonts are self-hosted via next/font in app/layout.tsx, which supplies
-  --font-raleway and --font-montserrat-loaded. A remote
+  --font-inter and --font-space-grotesk. A remote
   @import url(fonts.googleapis.com) here was dropped by the CSS pipeline, so
   the fonts never loaded.
 */
@@ -73,6 +74,15 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
+  /* The console sidebar is a card-surfaced panel: its roles alias the pairs
+     the contrast gate already checks instead of introducing new values. */
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--card-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
 
@@ -90,8 +100,8 @@
   --color-on-brand: var(--on-brand);
   --color-on-brand-muted: var(--on-brand-muted);
 
-  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat-loaded), var(--font-raleway), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
 
   /* One radius, derived steps. */
   --radius-sm: calc(var(--radius) - 4px);
@@ -113,83 +123,82 @@
   --radius: 0.75rem;
 
   --background: #ffffff;
-  --foreground: #0f1e20;
+  --foreground: #0f172a;
 
   --card: #ffffff;
-  --card-foreground: #0f1e20;
+  --card-foreground: #0f172a;
 
-  --primary: #0a6457;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
 
-  --secondary: #e6f1ef;
-  --secondary-foreground: #09433a;
+  --secondary: #dbeafe;
+  --secondary-foreground: #1e40af;
 
-  --muted: #f3f8f7;
-  --muted-foreground: #46605f;
+  --muted: #f4f6fb;
+  --muted-foreground: #475569;
 
-  --accent: #e6f1ef;
-  --accent-foreground: #09433a;
+  --accent: #dbeafe;
+  --accent-foreground: #1e40af;
 
-  --highlight: #efb53a;
-  --highlight-foreground: #1e2c2d;
+  --highlight: #f3a712;
+  --highlight-foreground: #271c03;
 
-  --destructive: #ae1f1b;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
 
-  --border: #d7e4e2;
-  --input: #6b8785;
-  --ring: #0a6457;
+  --border: #dfe5f0;
+  --input: #64748b;
+  --ring: #2563eb;
 
-  --brand-from: #0a5b4f;
-  --brand-to: #0c2326;
+  --brand-from: #1d4ed8;
+  --brand-to: #172554;
   --on-brand: #ffffff;
-  --on-brand-muted: #d6eae6;
+  --on-brand-muted: #cfe0fd;
 
-  --shadow-tint-weak: rgb(15 30 32 / 0.06);
-  --shadow-tint: rgb(15 30 32 / 0.08);
-  --shadow-tint-strong: rgb(15 30 32 / 0.16);
+  --shadow-tint-weak: rgb(15 23 42 / 0.06);
+  --shadow-tint: rgb(15 23 42 / 0.08);
+  --shadow-tint-strong: rgb(15 23 42 / 0.16);
 }
 
 /* --------------------------------------------------------------- dark theme */
 
 .dark {
-  --background: #0c1819;
-  --foreground: #e7f3f1;
+  --background: #0a0f1e;
+  --foreground: #e8edf8;
 
-  --card: #142728;
-  --card-foreground: #e7f3f1;
+  --card: #141c33;
+  --card-foreground: #e8edf8;
 
   /* On a dark surface the primary has to be the light half of the pair, so
-     the teal that failed behind white text in the old palette finally has a
-     legitimate home -- paired with dark text. */
-  --primary: #19b7a6;
-  --primary-foreground: #04201c;
+     the blue lightens to blue-400 -- paired with dark text. */
+  --primary: #60a5fa;
+  --primary-foreground: #172554;
 
-  --secondary: #1c3334;
-  --secondary-foreground: #cbe3e0;
+  --secondary: #1b2742;
+  --secondary-foreground: #c9d8f6;
 
-  --muted: #122324;
-  --muted-foreground: #9bbab9;
+  --muted: #101729;
+  --muted-foreground: #9fb0d0;
 
-  --accent: #1c3334;
-  --accent-foreground: #cbe3e0;
+  --accent: #1b2742;
+  --accent-foreground: #c9d8f6;
 
-  --highlight: #f0bc4d;
-  --highlight-foreground: #231a05;
+  --highlight: #f6b93f;
+  --highlight-foreground: #271c03;
 
   /* Light enough to read as error text on the dark page, which forces the
      paired foreground dark -- white on this would only reach 3:1. */
   --destructive: #f0666b;
   --destructive-foreground: #1a0f0f;
 
-  --border: #294042;
-  --input: #7b9a9c;
-  --ring: #19b7a6;
+  --border: #263453;
+  --input: #7a8cb0;
+  --ring: #60a5fa;
 
-  --brand-from: #0a5b4f;
-  --brand-to: #081314;
+  --brand-from: #1e40af;
+  --brand-to: #0a102b;
   --on-brand: #ffffff;
-  --on-brand-muted: #d6eae6;
+  --on-brand-muted: #cfe0fd;
 
   --shadow-tint-weak: rgb(0 0 0 / 0.3);
   --shadow-tint: rgb(0 0 0 / 0.4);
@@ -204,6 +213,75 @@
 @utility brand-band {
   background-image: linear-gradient(-45deg, var(--brand-from), var(--brand-to));
   color: var(--on-brand);
+}
+
+/*
+  Depth for a brand band: two soft glows and a hairline grid, faded out
+  towards the bottom edge. Purely decorative, so it goes on an absolutely
+  positioned, aria-hidden layer behind the content -- never on the element
+  that holds the text.
+
+  Every stop is a token mixed with transparency, so it follows the theme and
+  there is no literal colour here. The glows stay weak on purpose: the
+  contrast gate verifies `on-brand` against the two gradient stops, and a
+  strong light glow behind text would quietly undercut that guarantee.
+*/
+@utility brand-backdrop {
+  background-image:
+    radial-gradient(
+      45% 55% at 88% 8%,
+      color-mix(in oklch, var(--highlight) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 50% at 0% 100%,
+      color-mix(in oklch, var(--on-brand) 8%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--on-brand) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--on-brand) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    3.5rem 3.5rem,
+    3.5rem 3.5rem;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/*
+  Scroll reveal, in CSS alone: the element fades and rises as it enters the
+  viewport, driven by its own position rather than by a script.
+
+  Both guards matter. Without scroll-driven animation support the rule never
+  applies, so the content is simply visible -- there is no hidden state to get
+  stuck in. And a visitor who asked for reduced motion gets no movement.
+
+  `animation-timeline` is declared after the shorthand because the shorthand
+  resets it.
+*/
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
 }
 
 /* --------------------------------------------------------------- base layer
@@ -235,16 +313,21 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* Inter's recommended tracking at text sizes; headings tighten further. */
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings carry the display face; size and weight stay with the utility. */
+  /* Headings carry the display face, tight by default; size stays with the
+     utility, and font-semibold/tracking-tight utilities still win over these. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
