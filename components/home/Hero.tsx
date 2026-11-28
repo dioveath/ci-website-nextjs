@@ -1,107 +1,75 @@
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 
 import Container from '../layout/Container';
-import HeroPreview from './HeroPreview';
+import HeroScene from './HeroScene';
 import StatFigure from './StatFigure';
-import Section from '../layout/Section';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
 import { previewLesson } from '../../lib/courses/progress';
-import type { CatalogCourse } from '../../types';
-
-type Hero = typeof homePageFallback.hero;
-type Stat = (typeof homePageFallback.stats)[number];
+import type { CatalogCourse } from '../../types/courses';
 
 export default function Hero({
-  hero = homePageFallback.hero,
-  stats = homePageFallback.stats,
+  hero,
+  stats,
   course
 }: {
-  hero?: Hero;
-  stats?: Stat[];
+  hero: typeof homePageFallback.hero;
+  stats: typeof homePageFallback.stats;
   course?: CatalogCourse;
 }) {
   const preview = course ? previewLesson(course) : null;
 
   return (
-    <>
-      <Section
-        tone="brand"
-        space="lg"
-        as="div"
-        className="relative isolate overflow-hidden"
-      >
-        <div aria-hidden className="brand-backdrop absolute inset-0 -z-10" />
+    <section className="brand-band relative isolate flex min-h-svh flex-col overflow-hidden arc-bottom">
+      <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
+      <HeroScene className="absolute inset-0 -z-10 size-full" />
 
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12">
-          <div className="flex flex-col items-start gap-6">
-            <h1 className="text-4xl font-semibold tracking-tight text-on-brand sm:text-5xl xl:text-6xl">
-              {hero.title}
-            </h1>
+      <Container className="flex flex-1 flex-col justify-center gap-7 pt-20 pb-16 md:pt-28">
+        <p className="flex w-fit items-center gap-2.5 rounded-full bg-on-brand/10 px-4 py-1.5 text-sm font-medium text-on-brand ring-1 ring-on-brand/20 backdrop-blur-md motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700">
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 rounded-full bg-highlight motion-safe:animate-ping" />
+            <span className="relative size-2 rounded-full bg-highlight" />
+          </span>
+          Free courses · Self-paced · Since 2015
+        </p>
 
-            <p className="max-w-xl text-base text-on-brand-muted md:text-lg">
-              {hero.subtitle}
-            </p>
+        <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl xl:text-8xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
+          {hero.title}
+        </h1>
 
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="xl" variant="highlight">
-                <Link href={hero.ctaLink || '/login'}>
-                  {hero.ctaLabel}
-                  <ArrowRight />
-                </Link>
-              </Button>
-              {course && preview ? (
-                <Button asChild size="xl" variant="on-brand">
-                  <Link href={`/courses/${course.id}/learn/${preview.id}`}>
-                    <Play />
-                    Watch a free lesson
-                  </Link>
-                </Button>
-              ) : (
-                <Button asChild size="xl" variant="on-brand">
-                  <Link href="/courses">Browse courses</Link>
-                </Button>
-              )}
-            </div>
-          </div>
+        <p className="max-w-xl text-lg text-on-brand-muted md:text-xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-150 motion-safe:duration-1000 motion-safe:fill-mode-both">
+          {hero.subtitle}
+        </p>
 
-          {course ? (
-            <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700">
-              <HeroPreview course={course} preview={preview} />
-            </div>
-          ) : null}
+        <div className="flex flex-wrap gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
+          <Button asChild size="xl" variant="highlight">
+            <Link href={hero.ctaLink || '/login'}>
+              {hero.ctaLabel}
+              <ArrowRight />
+            </Link>
+          </Button>
+          <Button asChild size="xl" variant="on-brand">
+            <Link href={course && preview ? `/courses/${course.id}/learn/${preview.id}` : '/courses'}>
+              <Play />
+              Watch a free lesson
+            </Link>
+          </Button>
         </div>
-      </Section>
+      </Container>
 
-      {stats.length ? (
-        <Container className="relative z-10 -mt-12">
-          <div className="rounded-2xl bg-card text-card-foreground shadow-pop ring-1 ring-foreground/10">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 p-6 md:grid-cols-4 md:p-8">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse gap-1">
-                  <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-                  <dd className="font-heading text-3xl font-semibold tracking-tight text-primary md:text-4xl">
-                    <StatFigure value={stat.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-6 py-4 text-sm text-muted-foreground md:px-8">
-              <span className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" aria-hidden />
-                Pay securely with
-                <span className="rounded-full bg-muted px-3 py-0.5 font-semibold text-foreground">eSewa</span>
-                <span className="rounded-full bg-muted px-3 py-0.5 font-semibold text-foreground">Khalti</span>
-              </span>
-              <span className="flex items-center gap-2">
-                <BadgeCheck className="size-4 text-primary" aria-hidden />
-                Every certificate verifiable online
-              </span>
+      <Container className="pb-24 md:pb-32">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-on-brand/10 ring-1 ring-on-brand/15 backdrop-blur-md md:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse gap-1 bg-brand-to/40 px-5 py-5 md:px-7">
+              <dt className="text-sm text-on-brand-muted">{stat.label}</dt>
+              <dd className="font-heading text-3xl font-semibold tracking-tight text-on-brand md:text-4xl">
+                <StatFigure value={stat.value} />
+              </dd>
             </div>
-          </div>
-        </Container>
-      ) : null}
-    </>
+          ))}
+        </dl>
+      </Container>
+    </section>
   );
 }

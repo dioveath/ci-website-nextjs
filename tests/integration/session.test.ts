@@ -157,7 +157,7 @@ describe('admin figures', () => {
     const now = new Date();
     const order = (id: string, status: string, amount: number, courseId = '2') =>
       adminDb().doc(`orders/${id}`).set({
-        uid: 'alice', courseId, courseTitle: 'Advance Basics', student: { name: 'Alice', email: 'alice@example.com' },
+        uid: 'alice', courseId, courseTitle: 'Advanced Basics', student: { name: 'Alice', email: 'alice@example.com' },
         amount: { amount, currency: 'NPR' }, status, payment: { provider: 'khalti' }, createdAt: now,
         ...(status === 'paid' && { paidAt: now }),
       });

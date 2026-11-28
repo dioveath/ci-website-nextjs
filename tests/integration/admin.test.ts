@@ -70,11 +70,11 @@ describe('course access management', () => {
   it('marks the order refunded when a purchase is refunded', async () => {
     const now = new Date();
     await adminDb().doc('orders/order0000001').set({
-      uid: 'alice', courseId: PAID_ID, courseTitle: 'Advance Basics', student: { name: 'Alice', email: 'alice@example.com' },
+      uid: 'alice', courseId: PAID_ID, courseTitle: 'Advanced Basics', student: { name: 'Alice', email: 'alice@example.com' },
       amount: { amount: 150000, currency: 'NPR' }, status: 'paid', payment: { provider: 'esewa' }, createdAt: now, paidAt: now,
     });
     await adminDb().doc(`enrollments/${PAID_ID}_alice`).set({
-      uid: 'alice', courseId: PAID_ID, courseTitle: 'Advance Basics', student: { name: 'Alice', email: 'alice@example.com' },
+      uid: 'alice', courseId: PAID_ID, courseTitle: 'Advanced Basics', student: { name: 'Alice', email: 'alice@example.com' },
       source: { type: 'purchase', orderId: 'order0000001' }, status: 'active', enrolledAt: now, progress: {},
     });
 

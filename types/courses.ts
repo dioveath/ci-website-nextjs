@@ -34,8 +34,8 @@ interface FirestoreTime {
 /* ----------------------------------------------------- catalog (public) -- */
 
 /** Matches the values stored in Sanity. */
-export type CourseLevel = 'Beginner' | 'Intermediate' | 'Advance';
-export const COURSE_LEVELS: readonly CourseLevel[] = ['Beginner', 'Intermediate', 'Advance'];
+export type CourseLevel = 'Beginner' | 'Intermediate' | 'Advanced';
+export const COURSE_LEVELS: readonly CourseLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
 
 type LessonType = 'video' | 'article';
 

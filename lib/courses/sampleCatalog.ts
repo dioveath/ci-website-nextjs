@@ -139,7 +139,7 @@ export const sampleCourses: RawCourse[] = [
   }),
   sampleCourse({
     id: '2',
-    title: 'Advance Basics',
+    title: 'Advanced Basics',
     level: 'Beginner',
     priceNpr: 1500,
     category: 'foundations',
@@ -228,7 +228,7 @@ export const sampleCourses: RawCourse[] = [
   }),
   sampleCourse({
     id: '5',
-    title: 'Lok Shewa Preparation',
+    title: 'Lok Sewa Preparation',
     level: 'Intermediate',
     priceNpr: 3000,
     category: 'exams',
@@ -288,7 +288,7 @@ export const sampleCourses: RawCourse[] = [
   sampleCourse({
     id: '7',
     title: 'Introduction to Programming',
-    level: 'Advance',
+    level: 'Advanced',
     priceNpr: 4000,
     category: 'programming',
     tagline: 'Write your first programs and learn to think like a programmer.',
@@ -316,7 +316,7 @@ export const sampleCourses: RawCourse[] = [
   sampleCourse({
     id: '8',
     title: 'Web Development',
-    level: 'Advance',
+    level: 'Advanced',
     priceNpr: 5000,
     category: 'programming',
     coverImg: '/computer_course_cover_2.jpg',
@@ -346,7 +346,7 @@ export const sampleCourses: RawCourse[] = [
   sampleCourse({
     id: '9',
     title: 'Flutter Mobile Development',
-    level: 'Advance',
+    level: 'Advanced',
     priceNpr: 5000,
     category: 'programming',
     tagline: 'Build Android and iPhone apps from one codebase.',

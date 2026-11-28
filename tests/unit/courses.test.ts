@@ -19,7 +19,7 @@ import { sampleCourses } from '../../lib/courses/sampleCatalog';
 const course = normalizeCourse({
   id: 'web-dev',
   title: 'Web Development',
-  level: 'Advance',
+  level: 'Advanced',
   sections: [
     {
       key: 's1',

@@ -54,7 +54,7 @@ export default defineType({
       type: 'string',
       group: 'details',
       options: {
-        list: ['Beginner', 'Intermediate', 'Advance'],
+        list: ['Beginner', 'Intermediate', 'Advanced'],
         layout: 'radio',
       },
       validation: (rule) => rule.required(),

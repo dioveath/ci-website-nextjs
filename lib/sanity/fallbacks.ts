@@ -32,33 +32,30 @@ export const homePageFallback = {
   // The courses are digital and self-paced, so the default copy says so. It
   // used to describe classrooms and facilities, which the site no longer sells.
   hero: {
-    title: 'Real tech skills, at your own pace',
+    title: 'From your first click to your first app',
     subtitle:
-      'Self-paced online courses from Charicha Institute, from your first steps with a computer to programming and web development. Start today and learn whenever it suits you.',
-    ctaLabel: 'Get started',
-    ctaLink: '/login',
+      'Free, self-paced computer courses from Charicha Institute. Start with the very basics and climb all the way to programming, on any device, whenever it suits you.',
+    ctaLabel: 'Browse free courses',
+    ctaLink: '/courses',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
   // Shown in the hero's trust band. Edited in the Studio under Home Page.
   stats: [
-    { value: '10+', label: 'Years teaching' },
+    { value: '10+', label: 'Years teaching in Belbari' },
     { value: '1,500+', label: 'Students trained' },
-    { value: '20+', label: 'Courses offered' },
-    { value: '100%', label: 'Online and self-paced' },
+    { value: '100%', label: 'Free to learn' },
+    { value: '24/7', label: 'Online and self-paced' },
   ],
-  // The first three of the static course list, so the home page still shows a
-  // courses section before an editor has picked any -- the same way every
-  // other CMS-backed section falls back rather than disappearing.
   featuredCourses: sampleCourses.slice(0, 3),
   stories: [
     {
-      title: 'How it all started?',
-      body: 'Initially, Charicha Institute was established in a garage with bunch of friends taking over computer parts. Charicha Institute has now paved its path through hardships & efforts to a great Company. Now, Charicha Institute is turning over thousands in a year. This is our success story.',
+      title: 'How it all started',
+      body: 'Charicha Institute began in a garage, with a group of friends and a pile of computer parts. Years of hard work later, this is the story of how it grew.',
       videoUrl: 'https://www.youtube.com/watch?v=ymth0TSHuvU&t=1s',
     },
     {
-      title: 'Moments in Charicha Institute',
-      body: "You many also get great experiences, including celebrating festivals and spending enjoyable evenings together. Our company's success is a result of the hard work, dedication, and perseverance of everyone involved. We continue to work towards continued success and growth in the future. We thank Madan Gurung for this great evening.",
+      title: 'Moments at Charicha Institute',
+      body: 'Learning here is more than lessons. We celebrate festivals and spend evenings together as one team. Thank you to Madan Gurung for a wonderful evening.',
       videoUrl: 'https://www.youtube.com/watch?v=32mWaj4o6Z4',
     },
   ],

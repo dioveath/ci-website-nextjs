@@ -18,14 +18,10 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        // Solid brand highlight, for the one accent call to action per page.
         highlight:
-          "bg-highlight text-highlight-foreground hover:bg-highlight/85",
-        // For use inside a `Section tone="brand"`, where the surface is the
-        // gradient rather than `background`, so `outline` would punch a white
-        // hole in the band.
+          "bg-highlight text-highlight-foreground shadow-glow hover:bg-highlight/85",
         "on-brand":
-          "border-on-brand/40 text-on-brand hover:bg-on-brand/10 focus-visible:border-on-brand focus-visible:ring-on-brand/40",
+          "border-on-brand/40 text-on-brand backdrop-blur-md hover:bg-on-brand/10 focus-visible:border-on-brand focus-visible:ring-on-brand/40",
       },
       size: {
         default:
@@ -33,12 +29,7 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        // The preset's scale tops out at h-9, which is an application
-        // density. Marketing calls to action need a touch target you can hit
-        // on a phone, so `xl` clears the 44px WCAG 2.5.5 target size.
         xl: "h-12 gap-2 rounded-xl px-6 text-base [&_svg:not([class*='size-'])]:size-5",
-        // No box at all: for a `link` variant button that must sit flush with
-        // the text around it.
         inline: "h-auto gap-1 p-0",
         icon: "size-8",
         "icon-xs":
