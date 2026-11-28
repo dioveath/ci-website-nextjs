@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 const WIDTH = 64;
 const DEPTH = 46;
 
-const NOISE = /* glsl */ `
+const NOISE = `
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
     p += dot(p, p + 45.32);
@@ -38,7 +38,7 @@ const NOISE = /* glsl */ `
   }
 `;
 
-const TERRAIN = /* glsl */ `
+const TERRAIN = `
   uniform float uTime;
   uniform float uPixelRatio;
   uniform vec3 uPointer;
@@ -78,7 +78,7 @@ const TERRAIN = /* glsl */ `
   }
 `;
 
-const STARS = /* glsl */ `
+const STARS = `
   uniform float uTime;
   uniform float uPixelRatio;
   uniform vec3 uPeak;
@@ -95,7 +95,7 @@ const STARS = /* glsl */ `
   }
 `;
 
-const GLOW = /* glsl */ `
+const GLOW = `
   varying vec3 vColor;
   varying float vAlpha;
 

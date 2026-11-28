@@ -11,29 +11,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import useAuth from '@/lib/auth';
 import { homeFor } from '@/lib/session/shared';
 
-/**
- * The sign-in card. Google is the only method, and there is no separate
- * sign-up: the first sign-in creates the account.
- *
- * The server only renders this page for a visitor it has no valid session
- * for. So if the browser arrives believing someone is signed in, the two
- * disagree (the session expired or was revoked) and the browser is signed out
- * to match, rather than being bounced between here and the dashboard.
- */
 export default function LoginForm({ next }: { next: string | null }) {
   const { user, isLoggedIn, isAdmin, error, fetching, loading, loginWithGoogle, logout } = useAuth();
-  // Only a sign-in made on this page is followed by a redirect.
   const [attempted, setAttempted] = useState(false);
 
   const settled = !loading && !fetching;
   const signedIn = settled && attempted && isLoggedIn;
   const leftover = settled && !attempted && user !== null;
-  // Signed in with Google, but the server could not start a session.
   const unavailable = settled && attempted && user !== null && !isLoggedIn;
 
   useEffect(() => {
-    // A full navigation, so the destination is rendered for the new session
-    // and nothing cached from before the sign-in is reused.
     if (signedIn) window.location.replace(next ?? homeFor(isAdmin));
   }, [signedIn, next, isAdmin]);
 

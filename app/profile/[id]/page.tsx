@@ -14,12 +14,9 @@ import type { CertificateDTO, UserData } from '../../../types';
 export const metadata: Metadata = {
   title: 'Profile',
   description: 'A Charicha Institute student profile.',
-  // Per-visitor personal data; robots.ts disallows the path as well.
   robots: { index: false, follow: false }
 };
 
-// getStaticPaths returned no paths with fallback:"blocking"; the App Router
-// equivalent is an empty generateStaticParams with dynamicParams left on.
 export async function generateStaticParams() {
   return [];
 }
@@ -45,11 +42,8 @@ function UserNotFound() {
   );
 }
 
-// Completed courses come from certificates, which are public. What a student
-// is currently taking is private (enrollments are readable only by them).
 function ProfileView({ userData, certificates }: { userData: UserData; certificates: CertificateDTO[] }) {
   const joined = userData.joined_at ? new Date(userData.joined_at) : null;
-  // `roles` is a read-only { roleName: boolean } copy of the user's claims.
   const activeRoles = Object.keys(userData.roles ?? {}).filter((role) => userData.roles[role]);
   const name = [userData.first_name, userData.last_name].filter(Boolean).join(' ');
 

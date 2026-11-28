@@ -1,8 +1,3 @@
-/*
- * User profiles (the `ci_users` Firestore collection): the public profile and
- * the private contact document beside it.
- */
-
 import { doc, getDoc, writeBatch } from "firebase/firestore";
 
 import { firebaseStore } from "./firebase";
@@ -17,12 +12,6 @@ export async function getUser(userId: string): Promise<UserData | null> {
   return snap.exists() ? (snap.data() as UserData) : null;
 }
 
-/*
- * Creates the public profile and the private contact document together.
- * Every privileged field starts at the value firestore.rules requires, and
- * contact details never go on the publicly readable profile. (Admins list
- * users through the listUsers server action in app/admin/actions.ts.)
- */
 export async function createUser(input: NewUserInput): Promise<void> {
   const { id, firstName, lastName, photoURL, email, phoneNumber } = input;
   if (!id) throw new Error("id is required!");

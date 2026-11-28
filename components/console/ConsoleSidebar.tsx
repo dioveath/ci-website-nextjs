@@ -115,13 +115,11 @@ function AccountMenu({ user }: { user: ConsoleUser }) {
   );
 }
 
-/** The console's navigation: the area's pages, a way out, and the account. */
 export default function ConsoleSidebar({ area, user }: { area: ConsoleArea; user: ConsoleUser }) {
   const pathname = usePathname() ?? '';
   const { setOpenMobile } = useSidebar();
   const nav = CONSOLE_NAV[area];
   const active = activeNavItem(area, pathname);
-  // On a phone the sidebar is a sheet over the page; following a link closes it.
   const close = () => setOpenMobile(false);
 
   return (

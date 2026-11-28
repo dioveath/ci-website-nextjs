@@ -2,7 +2,6 @@ import { ADMIN_HOME, STUDENT_HOME } from '@/lib/session/shared';
 
 export type ConsoleArea = 'student' | 'admin';
 
-/** Icons are named, not passed: this list is shared by server and client code. */
 export type ConsoleIcon =
   | 'overview'
   | 'courses'
@@ -45,7 +44,6 @@ export const CONSOLE_NAV: Record<ConsoleArea, { home: string; label: string; ite
   },
 };
 
-/** The nav item a path belongs to: the area's home only matches exactly. */
 export function activeNavItem(area: ConsoleArea, pathname: string): ConsoleNavItem | null {
   const { home, items } = CONSOLE_NAV[area];
   const nested = items.find((item) => item.href !== home && (pathname === item.href || pathname.startsWith(`${item.href}/`)));

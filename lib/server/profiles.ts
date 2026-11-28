@@ -6,25 +6,17 @@ import type { Caller } from './authz';
 import type { Uid } from '../../types/courses';
 import type { UserContact, UserData } from '../../types';
 
-/*
- * A student's own account: the public profile (`ci_users/{uid}`) and the
- * private contact document beside it. Callers must already know who the
- * student is.
- */
-
 const USERS = 'ci_users';
 
 export interface Account {
   uid: Uid;
   firstName: string;
   lastName: string;
-  /** First and last name, falling back to the Google account's name. */
   displayName: string;
   photoURL: string;
   email: string | null;
   phoneNumber: string;
   address: string;
-  /** Epoch ms, or null for an account with no profile yet. */
   joinedAt: number | null;
 }
 
@@ -35,11 +27,6 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
 
-/**
- * The signed-in student's account. The profile is created by the browser on
- * first sign-in (lib/auth.tsx), so for a moment it may not exist yet; the
- * session's own name and email stand in until it does.
- */
 export async function getAccount(caller: Pick<Caller, 'uid' | 'name' | 'email'>): Promise<Account> {
   const [profileSnap, contactSnap] = await Promise.all([profileRef(caller.uid).get(), contactRef(caller.uid).get()]);
   const profile = (profileSnap.data() ?? {}) as Partial<UserData>;
@@ -77,7 +64,6 @@ export function clean(value: unknown, label: string, max: number): string {
   return trimmed;
 }
 
-/** Validates what the account form sent. Exported for the unit tests. */
 export function parseAccountInput(input: unknown): AccountInput {
   const raw = (input ?? {}) as Record<string, unknown>;
   const firstName = clean(raw.firstName, 'First name', 100);
@@ -92,11 +78,6 @@ export function parseAccountInput(input: unknown): AccountInput {
   return { firstName, lastName, phoneNumber, address };
 }
 
-/**
- * Saves the student's name and contact details. The name is also written to
- * their Firebase Auth record, because that is the name future certificates
- * are issued in (lib/server/authz.ts reads it from the ID token).
- */
 export async function updateAccount(caller: Pick<Caller, 'uid' | 'email'>, input: unknown): Promise<void> {
   const { firstName, lastName, phoneNumber, address } = parseAccountInput(input);
   const profile = profileRef(caller.uid);
@@ -116,7 +97,6 @@ export async function updateAccount(caller: Pick<Caller, 'uid' | 'email'>, input
     };
     batch.set(profile, created);
   }
-  // merge: the email on the contact document is set at sign-up and kept.
   batch.set(contactRef(caller.uid), { email: caller.email, phone_number: phoneNumber, address }, { merge: true });
   await batch.commit();
 
