@@ -1,4 +1,4 @@
-// Set by `npm run dev:emulators` (scripts/dev-emulators.sh) only.
+// Set by `pnpm run dev:emulators` (scripts/dev-emulators.sh) only.
 const useEmulators = process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1';
 
 /** @type {import('next').NextConfig} */

@@ -2,13 +2,13 @@
 # Run the site against the Firebase Emulator Suite: no Firebase credentials
 # needed, and nothing touches a real Firebase project.
 #
-#   npm run dev:emulators
+#   pnpm run dev:emulators
 #
 # Site: http://localhost:3000   Emulator UI (browse/edit data): http://127.0.0.1:4000
 # Data persists between runs in emulators/data/ (gitignored); delete it to reset.
 # Firestore enforces the production rules (emulators/firestore.rules links to
 # ../firestore.rules). Make your test account an admin with:
-#   npm run admin:emulators -- set-admin you@example.com
+#   pnpm run admin:emulators set-admin you@example.com
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,4 +35,4 @@ exec firebase emulators:exec \
   --ui \
   --import emulators/data \
   --export-on-exit emulators/data \
-  "npx next dev"
+  "pnpm exec next dev"

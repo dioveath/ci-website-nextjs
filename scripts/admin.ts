@@ -3,33 +3,54 @@
  * .env.local (FIREBASE_SERVICE_ACCOUNT, see .env.example), or the emulators
  * when FIRESTORE_EMULATOR_HOST / FIREBASE_AUTH_EMULATOR_HOST are set.
  *
- *   npm run admin -- set-admin <email|uid>      grant the admin role
- *   npm run admin -- remove-admin <email|uid>   remove it (and sign them out)
- *   npm run admin -- list-admins
- *   npm run admin -- migrate-users              dry run: show what would change
- *   npm run admin -- migrate-users --apply      apply it
+ *   pnpm run admin set-admin <email|uid>      grant the admin role
+ *   pnpm run admin remove-admin <email|uid>   remove it (and sign them out)
+ *   pnpm run admin list-admins
+ *   pnpm run admin migrate-users              dry run: show what would change
+ *   pnpm run admin migrate-users --apply      apply it
  *
  * The first admin has to be created here: the admin panel can only be opened
  * by someone who is already an admin.
  */
 import { existsSync } from 'node:fs';
-import { FieldValue } from 'firebase-admin/firestore';
+import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 
 import { adminAuth, adminDb } from '../lib/server/firebaseAdmin';
 import { findUser, listAllUsers, setAdminRole } from '../lib/server/roles';
 
 const USERS = 'ci_users';
-const CONTACT_FIELDS = ['email', 'phone_number', 'address'] as const;
+// `phoneNumber` is the camelCase name older sign-ups used.
+const CONTACT_FIELDS = ['email', 'phone_number', 'phoneNumber', 'address'] as const;
 const OBSOLETE_FIELDS = [
-  'email_verified', 'phone_verified', 'courses',
+  'email_verified', 'phone_verified', 'phoneVerified', 'courses',
   // The old social profile: nothing reads these any more.
-  'exp_points', 'hearts', 'profile_visits', 'medias', 'cover_URL', 'on_board',
+  'exp_points', 'expPoints', 'hearts', 'profile_visits', 'profileVisits', 'level', 'rank',
+  'medias', 'cover_URL', 'coverURL', 'cover_url', 'on_board',
 ] as const;
+// Older names for fields the site still reads. Each value moves to the current
+// name when that is empty, and the old name is removed either way.
+const LEGACY_FIELDS: Record<string, string> = {
+  firstName: 'first_name',
+  lastName: 'last_name',
+  photoURL: 'profile_URL',
+  photo_url: 'profile_URL',
+  joinedAt: 'joined_at',
+};
 // The old sign-up wrote this when the account had no phone number.
 const PLACEHOLDER_PHONE = '0000000000';
 
+function isEmpty(value: unknown): boolean {
+  return value === undefined || value === null || value === '';
+}
+
+/** joined_at is epoch milliseconds; old profiles stored a Timestamp or a number. */
+function toMillis(value: unknown): number | null {
+  if (value instanceof Timestamp) return value.toMillis();
+  return typeof value === 'number' ? value : null;
+}
+
 function usage(): never {
-  console.error('Usage: npm run admin -- <set-admin|remove-admin> <email|uid> | list-admins | migrate-users [--apply]');
+  console.error('Usage: pnpm run admin <set-admin|remove-admin> <email|uid> | list-admins | migrate-users [--apply]');
   process.exit(1);
 }
 
@@ -46,31 +67,41 @@ async function setRole(target: string | undefined, grant: boolean) {
 
 async function listAdmins() {
   const admins = (await listAllUsers()).filter((user) => user.isAdmin);
-  if (admins.length === 0) console.log('No admins yet. Create one with: npm run admin -- set-admin <email>');
+  if (admins.length === 0) console.log('No admins yet. Create one with: pnpm run admin set-admin <email>');
   for (const admin of admins) console.log(`${admin.email ?? '(no email)'}\t${admin.uid}`);
 }
 
 /*
  * Brings every existing profile in line with firestore.rules:
- *   - email / phone_number / address move to ci_users/{uid}/private/contact
- *     (an existing contact document is never overwritten);
+ *   - email / phone_number (or phoneNumber) / address move to
+ *     ci_users/{uid}/private/contact (an existing contact document is never
+ *     overwritten, only given a phone number it lacks);
  *   - email_verified, phone_verified and the old `courses` enroll markers are
  *     removed (paid access now lives in `enrollments`), along with the old
- *     social fields (points, hearts, visits, media, cover, onboarding flag);
+ *     social fields (points, hearts, visits, level, rank, media, cover,
+ *     onboarding flag);
+ *   - older field names (firstName, photoURL, joinedAt, ...) move to the
+ *     current ones, and a profile with no join date takes its Auth account's
+ *     creation time;
  *   - legacy `roles.manager` becomes the `admin` custom claim, and `roles` is
  *     reset to a copy of the claims.
+ * Safe to re-run: a profile that is already current is left alone.
  */
 async function migrateUsers(apply: boolean) {
   const auth = adminAuth();
   const db = adminDb();
   const snapshot = await db.collection(USERS).get();
-  const stats = { profiles: snapshot.size, contactsMoved: 0, cleaned: 0, coursesDropped: 0, adminsGranted: 0, rolesReset: 0 };
+  const stats = {
+    profiles: snapshot.size, contactsMoved: 0, cleaned: 0, coursesDropped: 0, fieldsRenamed: 0,
+    joinDatesFilled: 0, adminsGranted: 0, rolesReset: 0,
+  };
 
   for (const doc of snapshot.docs) {
     const data = doc.data();
     const uid = doc.id;
     const updates: Record<string, unknown> = {};
     const notes: string[] = [];
+    const authUser = await auth.getUser(uid).catch(() => null);
 
     const hasContact = CONTACT_FIELDS.some((field) => field in data);
     if (hasContact) {
@@ -86,7 +117,25 @@ async function migrateUsers(apply: boolean) {
       stats.coursesDropped++;
     }
 
-    const authUser = await auth.getUser(uid).catch(() => null);
+    for (const [legacy, current] of Object.entries(LEGACY_FIELDS)) {
+      if (!(legacy in data)) continue;
+      updates[legacy] = FieldValue.delete();
+      const value = current === 'joined_at' ? toMillis(data[legacy]) : data[legacy];
+      if (isEmpty(data[current]) && isEmpty(updates[current]) && !isEmpty(value)) {
+        updates[current] = value;
+        notes.push(`${legacy} -> ${current}`);
+        stats.fieldsRenamed++;
+      } else {
+        notes.push(`drop ${legacy}`);
+      }
+    }
+    const creationTime = authUser ? Date.parse(authUser.metadata.creationTime) : NaN;
+    if (isEmpty(data.joined_at) && isEmpty(updates.joined_at) && Number.isFinite(creationTime)) {
+      updates.joined_at = creationTime;
+      notes.push('joined_at from the Auth account');
+      stats.joinDatesFilled++;
+    }
+
     const wasManager = data.roles?.manager === true;
     const grantAdmin = wasManager && authUser !== null && authUser.customClaims?.admin !== true;
     const isAdmin = authUser?.customClaims?.admin === true || (wasManager && authUser !== null);
@@ -113,15 +162,18 @@ async function migrateUsers(apply: boolean) {
     const batch = db.batch();
     if (hasContact) {
       const contactRef = doc.ref.collection('private').doc('contact');
-      if (!(await contactRef.get()).exists) {
-        const phone = typeof data.phone_number === 'string' || typeof data.phone_number === 'number'
-          ? String(data.phone_number)
-          : '';
+      const rawPhone = data.phone_number ?? data.phoneNumber;
+      const phone = typeof rawPhone === 'string' || typeof rawPhone === 'number' ? String(rawPhone) : '';
+      const phoneNumber = phone === PLACEHOLDER_PHONE ? '' : phone;
+      const contact = await contactRef.get();
+      if (!contact.exists) {
         batch.set(contactRef, {
           email: data.email ?? authUser?.email ?? null,
-          phone_number: phone === PLACEHOLDER_PHONE ? '' : phone,
+          phone_number: phoneNumber,
           address: typeof data.address === 'string' ? data.address : '',
         });
+      } else if (phoneNumber && !contact.get('phone_number')) {
+        batch.update(contactRef, { phone_number: phoneNumber });
       }
     }
     batch.update(doc.ref, updates);

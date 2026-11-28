@@ -15,33 +15,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Installs the pnpm version pinned by `packageManager` in package.json.
+      # It must run before setup-node so that `cache: pnpm` can find it.
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v4
         with:
           # Matches .nvmrc and the `engines.node` floor in package.json.
           node-version-file: .nvmrc
-          cache: npm
+          cache: pnpm
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
       # Types, the design-system rules, and the WCAG contrast gate.
-      - run: npm run verify
+      - run: pnpm run verify
 
-      - run: npm test
+      - run: pnpm test
 
       # Keep the emulator CLI separate from application dependencies. Pin the
       # version used locally (README.md); fork PRs need no Firebase secrets.
+      # A plain global npm install, so it needs no pnpm build approvals.
       - run: npm install --global firebase-tools@15.7.0
 
       # Both suites use a demo project and run sequentially because they
       # share emulator test ports.
-      - run: npm run test:integration
-      - run: npm run test:rules
+      - run: pnpm run test:integration
+      - run: pnpm run test:rules
 
       # The build is its own gate: prerendering catches server/client boundary
       # mistakes that neither tsc nor eslint can see.
-      - run: npm run build
+      - run: pnpm run build

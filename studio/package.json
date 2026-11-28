@@ -4,6 +4,7 @@
   "private": true,
   "description": "Sanity Studio CMS for the Charicha Institute website",
   "license": "UNLICENSED",
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "sanity dev",
     "start": "sanity start",
@@ -17,19 +18,10 @@
     "@sanity/vision": "^6.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.23.0",
+    "sanity": "^6.25.0",
     "styled-components": "^6.6.0"
   },
   "engines": {
     "node": ">=22.12"
-  },
-  "overrides": {
-    "@vercel/frameworks": {
-      "js-yaml": "^3.15.2",
-      "smol-toml": "^1.9.1"
-    },
-    "@oclif/core": {
-      "minimatch": "^11.0.8"
-    }
   }
 }

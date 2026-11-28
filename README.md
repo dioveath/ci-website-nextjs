@@ -5,13 +5,15 @@ and an editorial blog. Built with Next.js, Firebase and optional Sanity CMS.
 
 ## Get started
 
-Use Node.js 24.12 or newer (the Node 24 line is recorded in `.nvmrc`).
+Use Node.js 24.12 or newer (the Node 24 line is recorded in `.nvmrc`) and pnpm,
+whose version is pinned by `packageManager` in `package.json`. If `pnpm` isn't
+installed, run `corepack enable` once.
 
 ```bash
 nvm use                 # if you use nvm
-npm ci
+pnpm install
 cp .env.example .env.local
-npm run dev
+pnpm run dev
 ```
 
 Open the local URL printed by Next.js (normally http://localhost:3000).
@@ -25,7 +27,7 @@ install Java 21 and the same Firebase CLI version used by CI:
 
 ```bash
 npm install --global firebase-tools@15.7.0
-npm run dev:emulators
+pnpm run dev:emulators
 ```
 
 Use the fake Google sign-in screen, then follow [local admin setup](COURSES.md#running-it-locally).
@@ -35,15 +37,15 @@ The Emulator UI is at http://127.0.0.1:4000. Local emulator data persists in
 ## Checks and production build
 
 ```bash
-npm run verify           # generate route types, typecheck, lint, contrast
-npm test                 # unit tests
-npm run test:integration  # requires Java 21 and Firebase CLI
-npm run test:rules        # requires Java 21 and Firebase CLI
-npm run build
-npm start                # serve the production build
+pnpm run verify           # generate route types, typecheck, lint, contrast
+pnpm test                 # unit tests
+pnpm run test:integration  # requires Java 21 and Firebase CLI
+pnpm run test:rules        # requires Java 21 and Firebase CLI
+pnpm run build
+pnpm start                # serve the production build
 ```
 
-CI runs all of these checks except `npm start`. The emulator suites use an
+CI runs all of these checks except `pnpm start`. The emulator suites use an
 isolated demo project, need no credentials, and must run sequentially because
 they share test ports. Their ports differ from the development emulators.
 `next-env.d.ts` and `.next/` are generated locally and are not committed.

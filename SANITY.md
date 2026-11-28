@@ -20,7 +20,7 @@ publishes editorial posts (`post` type) in the Studio. See "Blog" below.
 | **Sanity Studio** (editing UI) | [`studio/`](studio/) | Separate project on Sanity 6 / React 19, needs Node >=22.12. Not embedded in the Next site (both are React 19 now, so embedding is possible, but it is deliberately kept separate). Deploy free to `*.sanity.studio`. |
 | **Schemas** | [`studio/schemaTypes/`](studio/schemaTypes/) | `course` (with `courseSection` / `courseLesson`), `courseCategory`, `instructor`, `service`, `post` (documents) + `homePage`, `siteSettings`, `contactPage`, `navigation` (singletons). `lessonContent` belongs to the private "Course content" workspace. |
 | **Workspaces** | [`studio/sanity.config.js`](studio/sanity.config.js) | **Website** (public dataset) and **Course content** (private dataset `course-content`, paid lesson bodies). See "Course content" below. |
-| **Seed data** | [`seed/seed.ndjson`](seed/seed.ndjson) | Sample content, ready to import. Its courses, categories and instructor are generated from [`lib/courses/sampleCatalog.ts`](lib/courses/sampleCatalog.ts) by `npm run seed:catalog`; edit the sample and re-run rather than editing the seed by hand. |
+| **Seed data** | [`seed/seed.ndjson`](seed/seed.ndjson) | Sample content, ready to import. Its courses, categories and instructor are generated from [`lib/courses/sampleCatalog.ts`](lib/courses/sampleCatalog.ts) by `pnpm run seed:catalog`; edit the sample and re-run rather than editing the seed by hand. |
 | **Read client** | [`lib/sanity/`](lib/sanity/) | `@sanity/client` + GROQ. Called from the Next app's server components (App Router). |
 
 Wired pages / components:
@@ -72,9 +72,9 @@ All copy fallbacks live in [`lib/sanity/fallbacks.ts`](lib/sanity/fallbacks.ts).
 
 ```bash
 cd studio
-npm install
-npx sanity login                 # opens browser; sign in / create a Sanity account
-npx sanity init --reconfigure    # creates a project + dataset, writes the project id
+pnpm install
+pnpm exec sanity login                # opens browser; sign in / create a Sanity account
+pnpm exec sanity init --reconfigure   # creates a project + dataset, writes the project id
 ```
 
 Note the **project ID** it prints. Put it in `studio/.env` (copy `.env.example`):
@@ -88,8 +88,8 @@ SANITY_STUDIO_DATASET=production
 
 ```bash
 # from studio/
-npm run import-seed
-# (equivalent to: npx sanity dataset import ../seed/seed.ndjson production)
+pnpm run import-seed
+# (equivalent to: pnpm exec sanity dataset import ../seed/seed.ndjson production)
 ```
 
 This loads the 9 courses (sample sections, lessons, prices and course-page
@@ -103,16 +103,16 @@ them (flat lesson list -> sections with stable lesson ids; `durationDays`
 removed) instead of re-importing:
 
 ```bash
-npm run migrate:digital-courses                 # dry run
-npm run migrate:digital-courses -- --no-dry-run
+pnpm run migrate:digital-courses                 # dry run
+pnpm run migrate:digital-courses --no-dry-run
 ```
 
 ### 3. Run the Studio
 
 ```bash
-npm run dev          # http://localhost:3333
+pnpm run dev          # http://localhost:3333
 # when ready to give the team a hosted URL:
-npm run deploy       # publishes to https://<name>.sanity.studio
+pnpm run deploy       # publishes to https://<name>.sanity.studio
 ```
 
 ### 4. Point the website at Sanity
@@ -125,7 +125,7 @@ NEXT_PUBLIC_SANITY_DATASET=production
 # optional: NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
 ```
 
-Then in the project root: `nvm use && npm run dev` (Node >=24.12, pinned in `.nvmrc`). The wired pages now read
+Then in the project root: `nvm use && pnpm run dev` (Node >=24.12, pinned in `.nvmrc`). The wired pages now read
 from Sanity. Edit a course in the Studio → it shows on `/courses` (ISR
 revalidates every 60s).
 
@@ -165,8 +165,8 @@ One-time setup:
 
 ```bash
 # from studio/
-npx sanity dataset create course-content --visibility private
-npm run import-content-seed        # optional: sample bodies for course 1
+pnpm exec sanity dataset create course-content --visibility private
+pnpm run import-content-seed        # optional: sample bodies for course 1
 ```
 
 Then create an API token with **Viewer** access (sanity.io/manage -> API ->

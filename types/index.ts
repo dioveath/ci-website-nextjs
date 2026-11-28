@@ -7,7 +7,7 @@
  *
  * Profiles created before the dashboard rebuild may still carry fields from
  * the old social design (hearts, exp_points, profile_visits, medias, cover_URL,
- * on_board). Nothing reads them; `npm run admin -- migrate-users` removes them.
+ * on_board). Nothing reads them; `pnpm run admin migrate-users` removes them.
  */
 export interface UserData {
   id: string;

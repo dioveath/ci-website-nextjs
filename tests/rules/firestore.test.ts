@@ -1,5 +1,5 @@
 /*
- * Firestore security rules tests. Run with `npm run test:rules`, which starts
+ * Firestore security rules tests. Run with `pnpm run test:rules`, which starts
  * the Firestore emulator and loads ../../firestore.rules.
  */
 import { after, before, beforeEach, describe, it } from 'node:test';

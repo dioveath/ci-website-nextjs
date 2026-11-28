@@ -13,7 +13,7 @@ import { ActionFailure } from './errors';
  *
  * Credentials, first match wins:
  *   1. Emulators: FIRESTORE_EMULATOR_HOST / FIREBASE_AUTH_EMULATOR_HOST, set
- *      automatically by `npm run dev:emulators`. No credentials needed.
+ *      automatically by `pnpm run dev:emulators`. No credentials needed.
  *   2. FIREBASE_SERVICE_ACCOUNT: the service account JSON, on one line.
  *   3. FIREBASE_ADMIN_CLIENT_EMAIL + FIREBASE_ADMIN_PRIVATE_KEY.
  *   4. Application Default Credentials, when running on Google Cloud

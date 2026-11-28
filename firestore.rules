@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Production Firestore rules. Tested by `npm run test:rules` (tests/rules) and
+// Production Firestore rules. Tested by `pnpm run test:rules` (tests/rules) and
 // used by the local emulators (emulators/firebase.json), so what runs locally
 // is what ships. Deploy with: firebase deploy --only firestore:rules
 //

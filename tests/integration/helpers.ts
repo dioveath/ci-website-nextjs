@@ -1,13 +1,13 @@
 /*
  * Shared setup for integration tests: they call the real server actions
- * against the Auth and Firestore emulators (npm run test:integration).
+ * against the Auth and Firestore emulators (pnpm run test:integration).
  */
 import { adminAuth, adminDb } from '../../lib/server/firebaseAdmin';
 
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT || 'demo-charicha-test';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST) {
-  throw new Error('Integration tests must run against the emulators: npm run test:integration');
+  throw new Error('Integration tests must run against the emulators: pnpm run test:integration');
 }
 if (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) {
   throw new Error('Unset NEXT_PUBLIC_SANITY_PROJECT_ID: integration tests use the bundled sample catalog.');

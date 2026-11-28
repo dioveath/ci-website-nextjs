@@ -10,8 +10,8 @@ import { at, defineMigration, set, setIfMissing, unset } from 'sanity/migrate';
  *   - `listed` defaults to true.
  *
  * Dry run (default), then apply:
- *   npx sanity migration run digital-courses
- *   npx sanity migration run digital-courses --no-dry-run
+ *   pnpm exec sanity migration run digital-courses
+ *   pnpm exec sanity migration run digital-courses --no-dry-run
  *
  * Safe to re-run: courses that already have sections keep them.
  */

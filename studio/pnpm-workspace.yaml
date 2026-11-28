@@ -1,0 +1,11 @@
+minimumReleaseAgeExclude:
+  - '@sanity/cli-setup@0.1.1'
+# pnpm settings for the Studio. pnpm 11 reads these from this file, not from
+# package.json. This file also keeps pnpm from treating studio/ as part of
+# the website project in the parent directory.
+
+# Pin vulnerable transitive dependencies of the Sanity CLI to patched versions.
+overrides:
+  '@vercel/frameworks>js-yaml': ^3.15.2
+  '@vercel/frameworks>smol-toml': ^1.9.1
+  '@oclif/core>minimatch': ^11.0.8

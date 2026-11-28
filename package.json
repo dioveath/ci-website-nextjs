@@ -2,6 +2,7 @@
   "name": "ci-website",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "next dev",
     "dev:emulators": "bash scripts/dev-emulators.sh",
@@ -10,7 +11,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "contrast": "node scripts/contrast.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run contrast",
+    "verify": "pnpm run typecheck && pnpm run lint && pnpm run contrast",
     "admin": "tsx --conditions=react-server scripts/admin.ts",
     "seed:catalog": "tsx scripts/seedCatalog.ts",
     "admin:emulators": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_PROJECT_ID=demo-charicha tsx --conditions=react-server scripts/admin.ts",
@@ -59,18 +60,5 @@
   },
   "engines": {
     "node": ">=24.12.0"
-  },
-  "overrides": {
-    "@grpc/grpc-js": "~1.13.7",
-    "postcss-selector-parser": "^6.1.6",
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.8"
-    }
-  },
-  "allowScripts": {
-    "@firebase/util": false,
-    "@tsparticles/engine": false,
-    "esbuild": false,
-    "protobufjs": false
   }
 }

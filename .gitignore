@@ -33,6 +33,10 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# local secrets kept outside env files
+token.txt
+firebaseConfig.js
+
 # vercel
 .vercel
 
@@ -49,6 +53,6 @@ emacs_backtrace.txt
 # typescript incremental build cache
 *.tsbuildinfo
 
-# firebase emulator data (npm run dev:emulators)
+# firebase emulator data (pnpm run dev:emulators)
 /emulators/data/
 *-debug.log

@@ -14,7 +14,7 @@ const firebaseApp = initializeApp({
 });
 const firebaseStore = getFirestore(firebaseApp);
 
-// Local development without Firebase credentials: `npm run dev:emulators`
+// Local development without Firebase credentials: `pnpm run dev:emulators`
 // sets NEXT_PUBLIC_FIREBASE_EMULATORS=1 and points Auth and Firestore at the
 // Firebase Emulator Suite (ports match emulators/firebase.json). Never set in
 // production.

@@ -7,7 +7,7 @@
      A component asks for `bg-primary text-primary-foreground`; it never asks
      for teal. Rebranding is then a change here and nowhere else.
   2. Every pair this file puts next to each other is verified by
-     `npm run contrast`, which reads the values below and asserts them against
+     `pnpm run contrast`, which reads the values below and asserts them against
      WCAG 1.4.3 (text) and 1.4.11 (UI boundaries and focus rings). The gate
      parses this file, so changing a value re-checks it.
   3. A token earns its place by being used. The shadcn initialiser also writes

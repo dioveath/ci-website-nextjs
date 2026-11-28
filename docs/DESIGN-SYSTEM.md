@@ -3,13 +3,13 @@
 The site has one source of styling truth: the tokens in
 [`styles/globals.css`](../styles/globals.css). Everything else consumes them.
 
-Three gates keep it that way. Run all three with `npm run verify`.
+Three gates keep it that way. Run all three with `pnpm run verify`.
 
 | Gate | Command | What it enforces |
 |---|---|---|
-| Types | `npm run typecheck` | `tsc --noEmit` |
-| Design system | `npm run lint` | `@shadcn/lint` — no raw colours, no arbitrary values, no inline styles, no unknown classes, no restyling a primitive |
-| Contrast | `npm run contrast` | Every token pair against WCAG 1.4.3 and 1.4.11, in both themes |
+| Types | `pnpm run typecheck` | `tsc --noEmit` |
+| Design system | `pnpm run lint` | `@shadcn/lint` — no raw colours, no arbitrary values, no inline styles, no unknown classes, no restyling a primitive |
+| Contrast | `pnpm run contrast` | Every token pair against WCAG 1.4.3 and 1.4.11, in both themes |
 
 ---
 
@@ -48,7 +48,7 @@ every hover amber. The brand accent is `highlight`, which is why both exist.
 They are the same value in stock shadcn. They cannot be here: a field border is
 often the only thing indicating a control, which makes it a UI component
 boundary owing **3:1** under WCAG 1.4.11. The decorative hairline is far
-lighter than that. `npm run contrast` checks `input` against both `background`
+lighter than that. `pnpm run contrast` checks `input` against both `background`
 and `card`, and the card is the binding constraint in dark mode.
 
 ### Why dark `destructive-foreground` is dark
@@ -140,7 +140,7 @@ Four, each scoped in `eslint.config.mjs` with its reason:
 1. Add it to **both** `:root` and `.dark` in `styles/globals.css`.
 2. Map it in the `@theme inline` block so Tailwind generates utilities.
 3. Add the pairs it participates in to `PAIRS` in `scripts/contrast.mjs`.
-4. `npm run contrast`.
+4. `pnpm run contrast`.
 
 Step 3 is the one worth insisting on. A token with no pair in that list is a
 colour nobody has checked.

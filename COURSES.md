@@ -26,7 +26,7 @@ There are no in-person classes, batches, schedules or attendance.
 | `orders/{orderId}` | Firestore | The buyer and admins | Server only |
 | `enrollments/{courseId}_{uid}`: access plus per-lesson progress | Firestore | The student and admins | Server only |
 | `certificates/{id}` | Firestore | Anyone (verifiable links) | Server only |
-| Admin role | Firebase Auth custom claim `admin` | Read from the ID token | Server only (`npm run admin`, `/admin/users`) |
+| Admin role | Firebase Auth custom claim `admin` | Read from the ID token | Server only (`pnpm run admin`, `/admin/users`) |
 
 A student's journey:
 
@@ -51,23 +51,23 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
    ```bash
    firebase deploy --only firestore:rules --project <project-id>
    ```
-   Run `npm run test:rules` first. These rules **replace** whatever is live.
+   Run `pnpm run test:rules` first. These rules **replace** whatever is live.
 3. **Migrate existing users.** This moves contact details out of the public profile, removes the old social fields (points, hearts, media) and turns `roles.manager` into the admin claim:
    ```bash
-   npm run admin -- migrate-users          # dry run: review the output
-   npm run admin -- migrate-users --apply
+   pnpm run admin migrate-users          # dry run: review the output
+   pnpm run admin migrate-users --apply
    ```
 4. **Make sure at least one admin exists.**
    ```bash
-   npm run admin -- list-admins
-   npm run admin -- set-admin you@example.com
+   pnpm run admin list-admins
+   pnpm run admin set-admin you@example.com
    ```
    Admins must sign out and back in once to pick up the role.
 5. **Sanity.**
-   - Run the course migration: `cd studio && npm run migrate:digital-courses`, then the same with `-- --no-dry-run`.
-   - Create the private dataset: `npx sanity dataset create course-content --visibility private`.
+   - Run the course migration: `cd studio && pnpm run migrate:digital-courses`, then the same with `--no-dry-run`.
+   - Create the private dataset: `pnpm exec sanity dataset create course-content --visibility private`.
    - Create a **Viewer** API token and set it as `SANITY_READ_TOKEN`.
-   - Deploy the Studio (`npm run deploy`). It now has two workspaces.
+   - Deploy the Studio (`pnpm run deploy`). It now has two workspaces.
    - Review each course: sections, lesson IDs, free previews and price.
 6. **Payments, still in sandbox.** Set `SITE_URL` to the public origin and add `KHALTI_SECRET_KEY` (sandbox key from test-admin.khalti.com). eSewa's sandbox works with its public test merchant. Buy a course end to end with each provider's test accounts.
 7. **Go live.** Set `PAYMENTS_ENV=live`, `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY` and the live `KHALTI_SECRET_KEY`. Redeploy and make one small real purchase per provider.
@@ -76,17 +76,17 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
 
 ## Running it locally
 
-First run `npm ci`, install Java 21, and install the Firebase CLI version used
+First run `pnpm install`, install Java 21, and install the Firebase CLI version used
 by CI: `npm install --global firebase-tools@15.7.0`.
 
 ```bash
-npm run dev:emulators     # site on :3000, Emulator UI on :4000, no credentials needed
+pnpm run dev:emulators     # site on :3000, Emulator UI on :4000, no credentials needed
 ```
 
 Sign in with the emulator's fake Google screen. To make that account an admin, use the same emulator ports, then sign out and in again:
 
 ```bash
-npm run admin:emulators -- set-admin you@example.com
+pnpm run admin:emulators set-admin you@example.com
 ```
 
 Without Sanity configured, the bundled sample catalog is used: course 1 is free and the others are paid. eSewa checkout works against eSewa's real sandbox. eSewa test logins are in eSewa's developer docs; Khalti needs `KHALTI_SECRET_KEY` in `.env.local`.
@@ -114,7 +114,7 @@ This refresh replaces the old dashboard and social publishing tools:
   enrollments before removing those markers.
 
 Back up existing profiles and article/media data before applying a migration.
-Run `npm run admin -- migrate-users` to inspect the dry run before adding
+Run `pnpm run admin migrate-users` to inspect the dry run before adding
 `--apply`. The migration does not delete article documents or Storage objects;
 their retention is a separate decision. The updated Firestore rules deny
 client access to the old article/media collections, so export required data
@@ -244,11 +244,11 @@ studio/                             Sanity schemas, migration, two workspaces
 ## Tests
 
 ```bash
-npm test                  # unit: helpers, eSewa signature, status mapping
-npm run test:rules        # Firestore rules on the emulator
-npm run test:integration  # real server actions on the Auth/Firestore emulators,
+pnpm test                  # unit: helpers, eSewa signature, status mapping
+pnpm run test:rules        # Firestore rules on the emulator
+pnpm run test:integration  # real server actions on the Auth/Firestore emulators,
                           # with eSewa/Khalti HTTP faked
-npm run typecheck && npm run lint
+pnpm run typecheck && pnpm run lint
 ```
 
-`test:rules` and `test:integration` start their own emulators on separate ports (`emulators/firebase.test.json`), so they can run while `npm run dev:emulators` is up.
+`test:rules` and `test:integration` start their own emulators on separate ports (`emulators/firebase.test.json`), so they can run while `pnpm run dev:emulators` is up.

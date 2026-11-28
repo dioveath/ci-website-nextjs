@@ -6,7 +6,7 @@ import { schemaTypes, contentSchemaTypes } from './schemaTypes';
 import { structure } from './structure';
 
 // projectId comes from the SANITY_STUDIO_PROJECT_ID env var (see .env.example).
-// Run `npx sanity init` once to create/link a project and populate it.
+// Run `pnpm exec sanity init` once to create/link a project and populate it.
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'replace-with-project-id';
 
 // Two workspaces, one per dataset:
@@ -15,7 +15,7 @@ const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'replace-with-project-
 //                   catalog (outlines, prices). Anyone can read it.
 //   Course content  PRIVATE dataset: paid lesson bodies. Only the website's
 //                   server reads it, with SANITY_READ_TOKEN. Create it once
-//                   with `npx sanity dataset create course-content --visibility private`.
+//                   with `pnpm exec sanity dataset create course-content --visibility private`.
 export default defineConfig([
   {
     name: 'charicha',
