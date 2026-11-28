@@ -24,14 +24,13 @@ export interface BlogSummary {
   coverImg: string;
   category: string;
   authorName: string;
-  authorImg: string;
+  authorImg: string | null;
   /** ISO string, or null when the post has no usable date. */
   publishedAt: string | null;
   sortTime: number;
 }
 
 const FALLBACK_COVER = '/charichatower.jpg';
-const FALLBACK_AVATAR = '/profile.jpg';
 
 function trim(text: string, max = 180) {
   const clean = text.trim();
@@ -56,7 +55,7 @@ function fromPost(post: SanityPost): BlogSummary {
     coverImg: post.coverImg || FALLBACK_COVER,
     category: post.category || 'Tech',
     authorName: post.authorName || 'Charicha Institute',
-    authorImg: post.authorImg || FALLBACK_AVATAR,
+    authorImg: post.authorImg || null,
     publishedAt: sortTime > 0 ? new Date(sortTime).toISOString() : null,
     sortTime
   };

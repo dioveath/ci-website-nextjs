@@ -196,6 +196,48 @@ describe('admin figures', () => {
     assert.equal(row('4').enrollments + row('4').paidOrders + row('4').revenue, 0);
   });
 
+  it('includes every paid order beyond 5,000 in totals, courses and recent revenue', async () => {
+    const now = Date.UTC(2026, 10, 28, 12);
+    const db = adminDb();
+    // Recent orders sort after the old cap, so a truncated query also loses
+    // the entire recent-revenue chart and the second course's sales.
+    for (let offset = 0; offset < 5000; offset += 500) {
+      const batch = db.batch();
+      for (let index = offset; index < offset + 500; index++) {
+        batch.set(db.doc(`orders/old-${String(index).padStart(5, '0')}`), {
+          courseId: '2', status: 'paid', amount: { amount: 100, currency: 'NPR' },
+          createdAt: new Date(now - 45 * DAY), paidAt: new Date(now - 40 * DAY),
+        });
+      }
+      await batch.commit();
+    }
+    await Promise.all([
+      db.doc('orders/recent').set({
+        courseId: '3', status: 'paid', amount: { amount: 250000, currency: 'NPR' },
+        createdAt: new Date(now - DAY), paidAt: new Date(now),
+      }),
+      // Historical paid orders without paidAt still use their creation date.
+      db.doc('orders/recent-legacy').set({
+        courseId: '3', status: 'paid', amount: { amount: 50000, currency: 'NPR' },
+        createdAt: new Date(now - DAY),
+      }),
+    ]);
+
+    const overview = await adminOverview(now);
+    assert.equal(overview.paidOrders, 5002);
+    assert.equal(overview.revenue, 800000);
+    assert.equal(overview.recentRevenue, 300000);
+    assert.deepEqual(overview.daily[29], { day: '2026-11-28', amount: 250000, orders: 1 });
+    assert.deepEqual(overview.daily[28], { day: '2026-11-27', amount: 50000, orders: 1 });
+    assert.ok(overview.daily.slice(0, 28).every((day) => day.amount === 0 && day.orders === 0));
+
+    const sales = await courseSales();
+    const first = sales.find((row) => row.course.id === '2')!;
+    const second = sales.find((row) => row.course.id === '3')!;
+    assert.deepEqual([first.paidOrders, first.revenue], [5000, 500000]);
+    assert.deepEqual([second.paidOrders, second.revenue], [2, 300000]);
+  });
+
   it('reads as zero on an empty site', async () => {
     const overview = await adminOverview();
     assert.equal(overview.revenue + overview.paidOrders + overview.pendingOrders + overview.activeEnrollments, 0);

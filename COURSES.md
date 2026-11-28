@@ -5,6 +5,7 @@ There are no in-person classes, batches, schedules or attendance.
 
 - [How it fits together](#how-it-fits-together)
 - [Going live: checklist](#going-live-checklist)
+- [Upgrading the existing site](#upgrading-the-existing-site)
 - [Running it locally](#running-it-locally)
 - [Day-to-day operations](#day-to-day-operations)
 - [Security model](#security-model)
@@ -75,6 +76,9 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
 
 ## Running it locally
 
+First run `npm ci`, install Java 21, and install the Firebase CLI version used
+by CI: `npm install --global firebase-tools@15.7.0`.
+
 ```bash
 npm run dev:emulators     # site on :3000, Emulator UI on :4000, no credentials needed
 ```
@@ -88,6 +92,40 @@ npm run admin:emulators -- set-admin you@example.com
 Without Sanity configured, the bundled sample catalog is used: course 1 is free and the others are paid. eSewa checkout works against eSewa's real sandbox. eSewa test logins are in eSewa's developer docs; Khalti needs `KHALTI_SECRET_KEY` in `.env.local`.
 
 ---
+
+## Upgrading the existing site
+
+This refresh replaces the old dashboard and social publishing tools:
+
+- **Articles:** user-authored Firebase articles and their editor are removed.
+  `/blog` now reads editorial posts from Sanity only. Export any articles that
+  should survive and republish them in Sanity, retaining their old URL slugs
+  where possible. Check existing article links before release.
+- **Uploads and social profiles:** the media library, upload UI, points,
+  hearts and cover images are removed. Public profiles show names, photos and
+  certificates. Existing remote profile photos can still be displayed.
+- **Accounts:** sign-in is Google-only. `/register` redirects to `/login`.
+  The server needs Firebase Admin credentials to create the session used by
+  dashboards; browser Firebase configuration alone is insufficient.
+- **Roles and private data:** `migrate-users` moves contact details into
+  `private/contact`, converts legacy managers to admin claims, and removes old
+  profile fields. It also removes old `courses` markers; it does **not** convert
+  them into enrollments. Review existing access and grant any required course
+  enrollments before removing those markers.
+
+Back up existing profiles and article/media data before applying a migration.
+Run `npm run admin -- migrate-users` to inspect the dry run before adding
+`--apply`. The migration does not delete article documents or Storage objects;
+their retention is a separate decision. The updated Firestore rules deny
+client access to the old article/media collections, so export required data
+before deploying the rules. Follow the [going-live checklist](#going-live-checklist)
+for credentials, rules, admin access and Sanity changes. Sign out and back in
+after role changes, and smoke-test student and admin access after deployment.
+
+The dashboard totals include every paid order, including historical orders
+without `paidAt` (which use `createdAt`). The query streams projected records
+and retains only totals and daily/course buckets; it needs no new index or
+data migration. It still reads every paid order when those statistics load.
 
 ## Day-to-day operations
 

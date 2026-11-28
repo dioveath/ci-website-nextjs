@@ -119,9 +119,8 @@ export const navigationQuery = groq`
   }
 `;
 
-// Editorial blog posts (merged with Firebase user articles on /blog). The list
-// projection is flattened so the blog page can normalise it alongside Firebase
-// articles; `coverImg`/`authorImg` coalesce to local /public assets.
+// Editorial blog posts from Sanity. An absent author image is rendered with
+// the Charicha logo mark by the blog components.
 export const postsQuery = groq`
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
     "slug": slug.current,
@@ -129,7 +128,7 @@ export const postsQuery = groq`
     excerpt,
     "coverImg": coalesce(coverImage.asset->url, "/charichatower.jpg"),
     "authorName": coalesce(authorName, "Charicha Institute"),
-    "authorImg": coalesce(authorImage.asset->url, "/ci_logo_light_blue.png"),
+    "authorImg": authorImage.asset->url,
     "category": coalesce(category, "Tech"),
     publishedAt
   }
@@ -142,7 +141,7 @@ export const postBySlugQuery = groq`
     excerpt,
     "coverImg": coalesce(coverImage.asset->url, null),
     "authorName": coalesce(authorName, "Charicha Institute"),
-    "authorImg": coalesce(authorImage.asset->url, "/ci_logo_light_blue.png"),
+    "authorImg": authorImage.asset->url,
     "category": coalesce(category, "Tech"),
     publishedAt,
     body

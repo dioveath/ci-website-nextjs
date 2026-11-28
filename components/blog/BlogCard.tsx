@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import LogoMark from '../brand/LogoMark';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardFooter } from '../ui/card';
 import type { BlogSummary } from '../../lib/blog/posts';
@@ -53,13 +54,17 @@ export default function BlogCard({
         </CardContent>
 
         <CardFooter variant="meta">
-          <Image
-            src={post.authorImg}
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-full object-cover"
-          />
+          {post.authorImg ? (
+            <Image
+              src={post.authorImg}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-full object-cover"
+            />
+          ) : (
+            <LogoMark className="size-8" />
+          )}
           <span className="text-sm text-muted-foreground">{post.authorName}</span>
         </CardFooter>
       </Link>

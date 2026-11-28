@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { PortableTextBlock } from '@portabletext/types';
 
 import PortableBody from '../../../components/blog/PortableBody';
+import LogoMark from '../../../components/brand/LogoMark';
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
 import { Badge } from '../../../components/ui/badge';
@@ -65,13 +66,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ id:
           </h1>
 
           <div className="flex items-center gap-3">
-            <Image
-              src={post.authorImg}
-              alt=""
-              width={40}
-              height={40}
-              className="size-10 rounded-full object-cover"
-            />
+            {post.authorImg ? (
+              <Image
+                src={post.authorImg}
+                alt=""
+                width={40}
+                height={40}
+                className="size-10 rounded-full object-cover"
+              />
+            ) : (
+              <LogoMark className="size-10" />
+            )}
             <span className="text-sm text-on-brand-muted">{post.authorName}</span>
           </div>
         </div>
