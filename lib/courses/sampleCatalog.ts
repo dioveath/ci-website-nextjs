@@ -3,7 +3,6 @@ import type { RawCourse, RawLesson } from './catalog';
 const INSTRUCTOR: RawCourse['instructor'] = {
   name: 'Charicha Institute Faculty',
   role: 'Instructors, Belbari',
-  photo: '/profile.jpg',
   bio: 'Our instructors have taught computer skills in Belbari for more than ten years, from first-time learners to working professionals preparing for exams and new careers.',
 };
 

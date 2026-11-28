@@ -25,8 +25,8 @@ export default async function BlogPage() {
           level={1}
           tone="brand"
           eyebrow="Blog"
-          title="What's on the run?"
-          description="Handpicked articles from our team."
+          title="Notes and news"
+          description="Articles, guides and updates from the Charicha Institute team."
         />
       </Section>
 

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
+import { Avatar, AvatarFallback, AvatarImage } from '../../../components/ui/avatar';
 import { Badge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
 
@@ -57,13 +57,12 @@ function ProfileView({ userData, certificates }: { userData: UserData; certifica
     <>
       <Section tone="brand" space="sm" as="div">
         <div className="flex flex-wrap items-center gap-6">
-          <Image
-            src={userData.profile_URL || '/profile.jpg'}
-            alt=""
-            width={112}
-            height={112}
-            className="size-28 rounded-full border-4 border-on-brand/30 object-cover"
-          />
+          <Avatar size="xl">
+            <AvatarImage src={userData.profile_URL} alt="" />
+            <AvatarFallback>
+              {(name || 'C').slice(0, 1).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
           <div className="flex flex-col gap-2">
             <h1 className="text-3xl font-semibold tracking-tight text-on-brand md:text-4xl">
               {name || 'Charicha student'}

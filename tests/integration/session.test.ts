@@ -108,7 +108,7 @@ describe('account', () => {
     assert.equal(account.displayName, 'User alice');
     assert.equal(account.email, 'alice@example.com');
     assert.equal(account.joinedAt, null);
-    assert.equal(account.photoURL, '/profile.jpg');
+    assert.equal(account.photoURL, '');
   });
 
   it('saves the name and contact details, and renames the sign-in', async () => {

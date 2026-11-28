@@ -9,7 +9,6 @@ import { firebaseStore } from "./firebase";
 import type { NewUserInput, UserContact, UserData } from '../types';
 
 const USERS = "ci_users";
-const DEFAULT_AVATAR = "/profile.jpg";
 
 const userRef = (userId: string) => doc(firebaseStore, USERS, userId);
 
@@ -32,7 +31,7 @@ export async function createUser(input: NewUserInput): Promise<void> {
     id,
     first_name: firstName ?? "",
     last_name: lastName ?? "",
-    profile_URL: photoURL ?? DEFAULT_AVATAR,
+    profile_URL: photoURL ?? "",
     roles: {},
     joined_at: Date.now()
   };

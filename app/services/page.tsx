@@ -26,16 +26,14 @@ export default async function ServicesPage() {
           tone="brand"
           eyebrow="Services"
           title="What we can help you with"
-          description="Our team covers training, certification, repairs and consulting — so you can bring us a problem rather than a product."
+          description="Beyond our courses, the same team repairs computers, builds websites and sets up networks for homes, schools and businesses in Morang."
         />
       </Section>
 
       <Section>
         <CardGrid>
           {services.map((service) => (
-            <ServiceCard key={service.title} title={service.title} headingLevel={2}>
-              {service.description}
-            </ServiceCard>
+            <ServiceCard key={service.title} title={service.title} description={service.description} />
           ))}
         </CardGrid>
       </Section>

@@ -1,43 +1,31 @@
-import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { Award, CodeXml, DatabaseBackup, GraduationCap, ShieldCheck, Sparkles, Wrench, type LucideIcon } from 'lucide-react';
 
 import { Card, CardContent } from '../ui/card';
 
-export default function ServiceCard({
-  title,
-  children,
-  icon: Icon,
-  headingLevel = 3,
-  className
-}: {
-  title: ReactNode;
-  children?: ReactNode;
-  /** Replaces the highlight rule with an icon tile. */
-  icon?: LucideIcon;
-  headingLevel?: 2 | 3;
-  /** Layout only: where the card sits in its grid. */
-  className?: string;
-}) {
-  const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const ICONS: [RegExp, LucideIcon][] = [
+  [/certif|exam/i, Award],
+  [/repair|maint|hardware/i, Wrench],
+  [/network|secur/i, ShieldCheck],
+  [/web|design|develop|software/i, CodeXml],
+  [/data|backup|recover/i, DatabaseBackup],
+  [/train|course|class|learn/i, GraduationCap]
+];
+
+export default function ServiceCard({ title, description }: { title: string; description: string }) {
+  const Icon = ICONS.find(([pattern]) => pattern.test(title))?.[1] ?? Sparkles;
 
   return (
-    <Card className={className ?? 'h-full'}>
+    <Card interactive className="h-full">
       <CardContent className="h-full">
-        <div className="flex h-full flex-col gap-3">
-          {Icon ? (
-            <span
-              className="flex size-11 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"
-              aria-hidden
-            >
-              <Icon className="size-5" />
-            </span>
-          ) : (
-            <span className="h-1 w-10 rounded-full bg-highlight" aria-hidden />
-          )}
-          <Heading className="text-lg font-semibold text-card-foreground">
-            {title}
-          </Heading>
-          <p className="text-sm text-muted-foreground">{children}</p>
+        <div className="flex h-full flex-col gap-4">
+          <span
+            aria-hidden
+            className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-from to-brand-to text-on-brand shadow-deep"
+          >
+            <Icon className="size-5" />
+          </span>
+          <h2 className="text-lg font-semibold text-card-foreground">{title}</h2>
+          <p className="text-muted-foreground">{description}</p>
         </div>
       </CardContent>
     </Card>

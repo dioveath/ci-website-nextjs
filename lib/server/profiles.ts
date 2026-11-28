@@ -13,7 +13,6 @@ import type { UserContact, UserData } from '../../types';
  */
 
 const USERS = 'ci_users';
-const DEFAULT_AVATAR = '/profile.jpg';
 
 export interface Account {
   uid: Uid;
@@ -54,7 +53,7 @@ export async function getAccount(caller: Pick<Caller, 'uid' | 'name' | 'email'>)
     firstName,
     lastName,
     displayName: [firstName, lastName].filter(Boolean).join(' ') || caller.name,
-    photoURL: text(profile.profile_URL) || DEFAULT_AVATAR,
+    photoURL: text(profile.profile_URL),
     email: contact.email ?? caller.email,
     phoneNumber: text(contact.phone_number),
     address: text(contact.address),
@@ -111,7 +110,7 @@ export async function updateAccount(caller: Pick<Caller, 'uid' | 'email'>, input
       id: caller.uid,
       first_name: firstName,
       last_name: lastName,
-      profile_URL: DEFAULT_AVATAR,
+      profile_URL: '',
       roles: {},
       joined_at: Date.now(),
     };

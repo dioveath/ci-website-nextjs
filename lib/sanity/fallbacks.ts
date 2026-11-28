@@ -17,7 +17,7 @@ export const siteSettingsFallback = {
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
     { label: 'Services', href: '/services' },
-    { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/contact' },
   ],
   playStoreLink:
     'https://play.google.com/store/apps/dev?id=8427452924742673238',
@@ -94,7 +94,6 @@ export const navigationFallback = {
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
     { label: 'Services', href: '/services' },
-    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
 };
@@ -110,26 +109,26 @@ export const contactPageFallback = {
 export const servicesFallback = [
   {
     title: 'Computer training courses',
-    description: 'These may include beginner, intermediate, and advanced courses in various computer software and operating systems.'
+    description: 'Self-paced courses from your very first click to programming, with a certificate when you finish.'
   },
   {
-    title: 'Certification exam preparation',
-    description: 'Many computer institutes offer training and resources to help students prepare for industry-recognized certification exams.'
+    title: 'Exam preparation',
+    description: 'Structured preparation for computer operator and Lok Sewa examinations, with plenty of practice questions.'
   },
   {
-    title: 'Computer repair and maintenance services',
-    description: 'These services can include hardware and software troubleshooting, as well as repairs and maintenance for computers and other electronic devices.'
+    title: 'Computer repair and maintenance',
+    description: 'Hardware and software repairs, upgrades and regular servicing for computers, laptops and printers.'
   },
   {
-    title: 'Network and security consulting',
-    description: 'Computer institutes may offer services to help businesses and organizations set up and secure their networks and protect against cyber threats.'
+    title: 'Network and security setup',
+    description: 'Office and school networks set up properly and kept safe from viruses, intruders and data loss.'
   },
   {
-    title: 'Web design and development services',
-    description: 'These services may include the design and development of websites, as well as search engine optimization and digital marketing.'
+    title: 'Web design and development',
+    description: 'Websites designed, built and published for local businesses, schools and organisations.'
   },
   {
-    title: 'Data recovery and backup services',
-    description: 'Computer institutes may offer services to help individuals and organizations recover lost or damaged data, as well as implement backup solutions to protect against data loss.'
+    title: 'Data recovery and backup',
+    description: 'Lost files recovered from failing drives, and backups set up so it does not happen again.'
   }
 ];
