@@ -5,7 +5,6 @@ There are no in-person classes, batches, schedules or attendance.
 
 - [How it fits together](#how-it-fits-together)
 - [Going live: checklist](#going-live-checklist)
-- [Upgrading the existing site](#upgrading-the-existing-site)
 - [Running it locally](#running-it-locally)
 - [Day-to-day operations](#day-to-day-operations)
 - [Security model](#security-model)
@@ -44,7 +43,7 @@ Students find their courses at `/dashboard/courses`, with their certificates, or
 
 ## Going live: checklist
 
-Do these in order. Steps 1–4 and 7 change production systems, so do them deliberately.
+Do these in order. Steps 1–3 and 6 change production systems, so do them deliberately.
 
 1. **Firebase Admin credentials.** In the hosting environment, set `FIREBASE_SERVICE_ACCOUNT`: Firebase Console → Project settings → Service accounts → "Generate new private key", pasted on one line. On Firebase App Hosting or Cloud Run it can be left unset.
 2. **Deploy the Firestore rules.**
@@ -52,25 +51,20 @@ Do these in order. Steps 1–4 and 7 change production systems, so do them delib
    firebase deploy --only firestore:rules --project <project-id>
    ```
    Run `pnpm run test:rules` first. These rules **replace** whatever is live.
-3. **Migrate existing users.** This moves contact details out of the public profile, removes the old social fields (points, hearts, media) and turns `roles.manager` into the admin claim:
-   ```bash
-   pnpm run admin migrate-users          # dry run: review the output
-   pnpm run admin migrate-users --apply
-   ```
-4. **Make sure at least one admin exists.**
+3. **Make sure at least one admin exists.**
    ```bash
    pnpm run admin list-admins
    pnpm run admin set-admin you@example.com
    ```
    Admins must sign out and back in once to pick up the role.
-5. **Sanity.**
+4. **Sanity.**
    - Run the course migration: `cd studio && pnpm run migrate:digital-courses`, then the same with `--no-dry-run`.
    - Create the private dataset: `pnpm exec sanity dataset create course-content --visibility private`.
    - Create a **Viewer** API token and set it as `SANITY_READ_TOKEN`.
    - Deploy the Studio (`pnpm run deploy`). It now has two workspaces.
    - Review each course: sections, lesson IDs, free previews and price.
-6. **Payments, still in sandbox.** Set `SITE_URL` to the public origin and add `KHALTI_SECRET_KEY` (sandbox key from test-admin.khalti.com). eSewa's sandbox works with its public test merchant. Buy a course end to end with each provider's test accounts.
-7. **Go live.** Set `PAYMENTS_ENV=live`, `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY` and the live `KHALTI_SECRET_KEY`. Redeploy and make one small real purchase per provider.
+5. **Payments, still in sandbox.** Set `SITE_URL` to the public origin and add `KHALTI_SECRET_KEY` (sandbox key from test-admin.khalti.com). eSewa's sandbox works with its public test merchant. Buy a course end to end with each provider's test accounts.
+6. **Go live.** Set `PAYMENTS_ENV=live`, `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY` and the live `KHALTI_SECRET_KEY`. Redeploy and make one small real purchase per provider.
 
 ---
 
@@ -93,43 +87,14 @@ Without Sanity configured, the bundled sample catalog is used: course 1 is free 
 
 ---
 
-## Upgrading the existing site
+## Day-to-day operations
 
-This refresh replaces the old dashboard and social publishing tools:
-
-- **Articles:** user-authored Firebase articles and their editor are removed.
-  `/blog` now reads editorial posts from Sanity only. Export any articles that
-  should survive and republish them in Sanity, retaining their old URL slugs
-  where possible. Check existing article links before release.
-- **Uploads and social profiles:** the media library, upload UI, points,
-  hearts and cover images are removed. Public profiles show names, photos and
-  certificates. Existing remote profile photos can still be displayed.
-- **Accounts:** sign-in is Google-only. `/register` redirects to `/login`.
-  The server needs Firebase Admin credentials to create the session used by
-  dashboards; browser Firebase configuration alone is insufficient.
-- **Roles and private data:** `migrate-users` moves contact details into
-  `private/contact`, converts legacy managers to admin claims, and removes old
-  profile fields. It also removes old `courses` markers; it does **not** convert
-  them into enrollments. Review existing access and grant any required course
-  enrollments before removing those markers.
-
-Back up existing profiles and article/media data before applying a migration.
-Run `pnpm run admin migrate-users` to inspect the dry run before adding
-`--apply`. The migration does not delete article documents or Storage objects;
-their retention is a separate decision. The updated Firestore rules deny
-client access to the old article/media collections, so export required data
-before deploying the rules. Follow the [going-live checklist](#going-live-checklist)
-for credentials, rules, admin access and Sanity changes. Sign out and back in
-after role changes, and smoke-test student and admin access after deployment.
+All of this is under `/admin`, which opens for administrators only. **Overview** shows revenue, paid and pending orders, active enrollments and the last 30 days of sales.
 
 The dashboard totals include every paid order, including historical orders
 without `paidAt` (which use `createdAt`). The query streams projected records
 and retains only totals and daily/course buckets; it needs no new index or
 data migration. It still reads every paid order when those statistics load.
-
-## Day-to-day operations
-
-All of this is under `/admin`, which opens for administrators only. **Overview** shows revenue, paid and pending orders, active enrollments and the last 30 days of sales.
 
 - **Orders** (`/admin/orders`). Every checkout with its status, filterable by status. A `pending` order that the student says they paid for can be re-checked with the provider ("Re-check"). Pending orders are also re-checked automatically whenever the student opens the course page or their dashboard.
 - **Enrollments** (`/admin/enrollments`). Who has which course and how they got it (purchased, free, or granted), filterable by course. "End access" asks whether to revoke it or, for a purchase, mark it refunded, which also marks the order refunded.

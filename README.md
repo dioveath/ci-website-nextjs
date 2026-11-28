@@ -50,10 +50,8 @@ isolated demo project, need no credentials, and must run sequentially because
 they share test ports. Their ports differ from the development emulators.
 `next-env.d.ts` and `.next/` are generated locally and are not committed.
 
-## Architecture and upgrading
+## Architecture
 
 - [Courses](COURSES.md) — access, payments, dashboards, tests and deployment.
-- [Upgrade notes](COURSES.md#upgrading-the-existing-site) — removed features,
-  existing users and required migration review.
 - [Sanity CMS](SANITY.md) — schemas, course content and editorial posts.
 - [Design system](docs/DESIGN-SYSTEM.md) — tokens, components and enforced checks.

@@ -34,7 +34,7 @@ change to this file and nowhere else.
 | `ring` | The focus indicator |
 | `brand-from` / `brand-to` / `on-brand` / `on-brand-muted` | The gradient band and text that is legible on it |
 
-Plus `--font-sans` (Raleway), `--font-heading` (Montserrat), one `--radius`
+Plus `--font-sans` (Inter), `--font-heading` (Space Grotesk), one `--radius`
 with derived steps, and two shadows.
 
 ### Why `accent` is not the brand colour
