@@ -56,3 +56,5 @@ emacs_backtrace.txt
 # firebase emulator data (pnpm run dev:emulators)
 /emulators/data/
 *-debug.log
+
+.netlify
