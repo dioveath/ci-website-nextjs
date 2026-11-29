@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
-export const alt = `${SITE_NAME} — online computer courses`;
+export const alt = `${SITE_NAME} — AI and computer courses online`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

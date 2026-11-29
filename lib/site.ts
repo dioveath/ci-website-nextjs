@@ -3,7 +3,7 @@ export const SITE_URL = 'https://charichainstitute.com.np';
 export const SITE_NAME = 'Charicha Institute';
 
 export const SITE_DESCRIPTION =
-  'Online computer courses from beginner to advanced, exam preparation, computer repair and web design.';
+  'Practical AI and computer courses online: ChatGPT, Claude, AI coding tools and agents, from beginner to advanced.';
 
 export const STATIC_ROUTES = [
   { path: '/', priority: 1, changeFrequency: 'weekly' as const },

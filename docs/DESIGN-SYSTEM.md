@@ -122,16 +122,25 @@ Utilities in `styles/globals.css`, all built from tokens:
   scroll-driven animation. It needs no script, does nothing in browsers
   without support, and is switched off for `prefers-reduced-motion`.
 - `draw` strokes an SVG path in as it scrolls into view, with the same guards.
+- `marquee` scrolls a track holding two copies of a list by half its width, so
+  the loop is seamless. It pauses on hover and stops for reduced motion. Fade
+  its edges with `mask-x-from-*` on the clipping parent.
 
 Elevation has four steps: `shadow-card` and `shadow-pop` for the app,
 `shadow-deep` for layered marketing surfaces, and `shadow-glow` (built into the
 `highlight` button) for the one accent call to action.
 
 The home page hero (`components/home/HeroScene.tsx`) is a three.js point field:
-a ridged-noise mountain range, a star layer and a pointer ripple, coloured from
+a ridged-noise mountain range, a star layer, a neural network of dotted links
+with pulses travelling forward through it, and a pointer ripple, coloured from
 the `on-brand`, `on-brand-muted` and `highlight` tokens at runtime. three.js is
 imported after hydration, the loop pauses off screen, and reduced motion gets a
-single still frame.
+single still frame. Each layer is one entry in the scene's layer list: a vertex
+shader and its attributes.
+
+AI tool and model logos live in `public/logos/`, taken from the MIT-licensed
+LobeHub icon set. They always sit on a white `bg-on-brand` tile, so the
+single-colour marks stay legible in both themes.
 
 ### Documented exceptions
 

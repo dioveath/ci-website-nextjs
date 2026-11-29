@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s · ${SITE_NAME}`,
-    default: `${SITE_NAME} — Online computer courses`
+    default: `${SITE_NAME} — AI and computer courses online`
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,

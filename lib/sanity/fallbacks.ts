@@ -3,7 +3,7 @@ import { sampleCourses } from '../courses/sampleCatalog';
 export const siteSettingsFallback = {
   orgName: 'Charicha Institute',
   footerDescription:
-    'Online computer courses, from the basics to programming. Teaching since 2020.',
+    'Online AI and computer courses, from the basics to AI agents. Teaching since 2020.',
   contact: {
     phone: '+977 981-7388966',
     email: 'charichainstitute@gmail.com',
@@ -64,6 +64,11 @@ export const homePageFallback = {
       answer: 'Yes. Lessons are videos you can watch any time, so there are no classes to attend.',
     },
     {
+      question: 'What will I learn about AI?',
+      answer:
+        'How to use ChatGPT, Claude and other assistants for writing and research, how to build software with Cursor, Codex and Claude Code, and how to set up agents like OpenClaw and Hermes that do tasks for you.',
+    },
+    {
       question: 'Do I need any experience to start?',
       answer: 'No. Beginner courses start from scratch, and every course shows its level.',
     },
@@ -100,7 +105,7 @@ export const contactPageFallback = {
 export const servicesFallback = [
   {
     title: 'Computer courses',
-    description: 'Video courses from the basics to programming, with a certificate when you finish.'
+    description: 'Video courses from computer basics to AI tools and programming, with a certificate when you finish.'
   },
   {
     title: 'Exam preparation',

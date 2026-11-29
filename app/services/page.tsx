@@ -10,7 +10,7 @@ import { getServices } from '../../lib/sanity/fetchers';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Training courses, certification exam prep, computer repair, network and security consulting, web design and data recovery.'
+    'AI and computer courses, exam preparation, computer repair, network and security setup, web design and data recovery.'
 };
 
 export const revalidate = 60;

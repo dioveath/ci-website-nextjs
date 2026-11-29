@@ -10,7 +10,7 @@ import CourseCatalog from './CourseCatalog';
 
 export const metadata: Metadata = {
   title: 'Courses',
-  description: 'Self-paced online computer courses from Charicha Institute, from beginner to advanced.',
+  description: 'Online AI and computer courses from Charicha Institute, from beginner to advanced.',
 };
 
 export const revalidate = 60;
@@ -25,7 +25,7 @@ export default async function CoursesPage() {
           level={1}
           tone="brand"
           title="Courses"
-          description="Video courses from beginner to advanced. Filter by goal or level, or search for a skill."
+          description="Video courses in AI and computer skills, from beginner to advanced. Filter by goal or level, or search for a skill."
         />
       </Section>
 
