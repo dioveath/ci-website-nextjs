@@ -100,8 +100,7 @@ instructor, 6 services and the 4 singleton documents. The blog starts empty.
 
 ```bash
 pnpm run dev          # http://localhost:3333
-# when ready to give the team a hosted URL:
-pnpm run deploy       # publishes to https://<name>.sanity.studio
+pnpm run deploy       # publishes to https://charichainstitute.sanity.studio
 ```
 
 ### 4. Point the website at Sanity
@@ -110,8 +109,14 @@ Add to the Next app's `.env.local` (project root):
 
 ```bash
 NEXT_PUBLIC_SANITY_PROJECT_ID=<your-project-id>
-NEXT_PUBLIC_SANITY_DATASET=production
-# optional: NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
+```
+
+The dataset defaults to `production` and the API version to `2024-01-01`. The
+menu and footer are read in the browser, so every origin the site runs on needs
+a CORS entry (from `studio/`):
+
+```bash
+pnpm exec sanity cors add https://charichainstitute.com.np --no-credentials
 ```
 
 Then in the project root: `nvm use && pnpm run dev` (Node >=24.12, pinned in `.nvmrc`). The wired pages now read
