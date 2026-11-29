@@ -121,7 +121,7 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 
 - **The browser never writes anything that grants access or records money.** Enrollments, orders, certificates and roles are written only by the server (Firebase Admin SDK). `firestore.rules` denies those writes to every client, admins included.
 - **Every server action is a public endpoint and checks for itself.** It verifies the caller's Firebase ID token (`lib/server/authz.ts`). Admin actions also reject revoked sessions.
-- **Signed-in pages are decided on the server.** Signing in with Google in the browser is traded for an httpOnly session cookie (`POST /api/session`, `lib/server/sessionCookie.ts`), minted only for someone who signed in within the last five minutes. `proxy.ts` redirects a visitor without a valid one before anything renders, and every `/dashboard`, `/admin` and lesson page checks again for itself (`lib/server/session.ts`); admin pages also check that the session has not been revoked. The cookie is only for rendering pages: actions still verify the ID token they are handed.
+- **Signed-in pages are decided on the server.** Signing in with Google in the browser is traded for an httpOnly session cookie (`POST /api/session`, `lib/server/sessionCookie.ts`), minted only for someone who signed in within the last five minutes. Every `/dashboard`, `/admin` and lesson page checks it before rendering (`lib/server/session.ts`) and redirects a visitor without a valid one to sign in; admin pages also check that the session has not been revoked. The cookie is only for rendering pages: actions still verify the ID token they are handed.
 - **Roles live only in the `admin` custom claim.** The `roles` field on a profile is a display copy written by the server.
 - **The server decides prices.** The amount comes from Sanity (bypassing the CDN) when the order is created. It is stored on the order, and payment confirmation checks the provider's amount against it.
 - **Paid content stays private.** It is never in the public Sanity dataset. Lesson pages and their content open only to enrolled students and admins.
@@ -194,7 +194,7 @@ app/certificates/[id]/              public certificate
 components/course/                  course card, hero, curriculum, enroll card, queries
 lib/server/sessionCookie.ts, session.ts   the server session: cookie, requireUser, requireAdminUser
 lib/server/learner.ts, profiles.ts, adminStats.ts   what the dashboards read
-app/api/session/route.ts, proxy.ts   opening and closing the session; redirects for the signed-in areas
+app/api/session/route.ts             opening and closing the session
 app/login/                          the one sign-in page (students land on /dashboard, admins on /admin)
 app/dashboard/                      student: overview, courses, certificates, orders, settings
 app/admin/                          admin: overview, orders, enrollments, courses, users
