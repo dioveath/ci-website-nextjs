@@ -1,4 +1,4 @@
-import type { CatalogCourse, Money } from '../../types/courses';
+import type { Money } from '../../types/courses';
 
 export function formatMoney(money: Money | null): string {
   if (!money || money.amount <= 0) return 'Free';
@@ -12,10 +12,6 @@ export function formatMoney(money: Money | null): string {
 export function toRupeeString(paisa: number): string {
   if (!Number.isInteger(paisa) || paisa < 0) throw new Error(`Invalid amount: ${paisa}`);
   return paisa % 100 === 0 ? String(paisa / 100) : (paisa / 100).toFixed(2);
-}
-
-export function formatEnrollment(course: Pick<CatalogCourse, 'enrollmentOpen'>): string {
-  return course.enrollmentOpen ? 'Enrolling now' : 'Seats opening soon';
 }
 
 export function formatDuration(seconds: number | null | undefined): string {

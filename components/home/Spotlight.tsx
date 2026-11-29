@@ -7,7 +7,7 @@ import Section from '../layout/Section';
 import SectionHeading from '../layout/SectionHeading';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
-import { formatDuration, formatEnrollment } from '../../lib/courses/format';
+import { formatDuration } from '../../lib/courses/format';
 import type { CatalogCourse } from '../../types/courses';
 
 export default function Spotlight({ course }: { course?: CatalogCourse }) {
@@ -60,10 +60,6 @@ export default function Spotlight({ course }: { course?: CatalogCourse }) {
                   className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                 />
                 <span aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-to/70 via-brand-to/10 to-transparent" />
-                <span className="absolute inset-x-5 bottom-5 flex w-fit items-center gap-2 rounded-full bg-background/90 px-4 py-2 text-sm font-medium text-foreground backdrop-blur">
-                  <span aria-hidden className="size-2 shrink-0 rounded-full bg-highlight motion-safe:animate-pulse" />
-                  {formatEnrollment(course)}
-                </span>
               </span>
               <span className="flex items-center gap-5 px-5 py-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">

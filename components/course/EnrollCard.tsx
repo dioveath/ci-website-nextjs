@@ -10,7 +10,7 @@ import queryClient from '@/lib/queryClient';
 import { enrollFree, setWaitlisted, startCheckout } from '@/app/courses/actions';
 import { errorMessage, unwrap } from '@/lib/actions/result';
 import { followCheckout } from '@/lib/actions/checkout';
-import { formatDuration, formatEnrollment, formatMoney } from '@/lib/courses/format';
+import { formatDuration, formatMoney } from '@/lib/courses/format';
 import { lessonToOpen } from '@/lib/courses/progress';
 import { cn } from '@/lib/utils';
 import { courseKeys, useCourseAccess } from '@/components/course/queries';
@@ -182,13 +182,7 @@ export default function EnrollCard({
             </p>
           ) : null}
 
-          <div className="flex flex-col gap-1">
-            <p className="font-heading text-3xl font-semibold text-card-foreground">{formatMoney(course.price)}</p>
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span aria-hidden className="size-2 rounded-full bg-highlight motion-safe:animate-pulse" />
-              {formatEnrollment(course)}
-            </p>
-          </div>
+          <p className="font-heading text-3xl font-semibold text-card-foreground">{formatMoney(course.price)}</p>
 
           {access?.enrollment && !access.hasAccess ? (
             <p className="text-sm text-destructive">

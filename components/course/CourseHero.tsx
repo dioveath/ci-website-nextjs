@@ -5,7 +5,7 @@ import { Award, ChevronRight, Clock, Layers } from 'lucide-react';
 import Section from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatDuration, formatEnrollment, formatMoney } from '@/lib/courses/format';
+import { formatDuration, formatMoney } from '@/lib/courses/format';
 import type { CatalogCourse } from '@/types/courses';
 
 export default function CourseHero({ course, enrollAnchor }: { course: CatalogCourse; enrollAnchor: string }) {
@@ -41,10 +41,7 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
             </ol>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="on-brand">{course.level}</Badge>
-            <Badge variant="on-brand">{formatEnrollment(course)}</Badge>
-          </div>
+          <Badge variant="on-brand">{course.level}</Badge>
 
           <h1 className="text-4xl font-semibold tracking-tight text-on-brand md:text-5xl">{course.title}</h1>
           {course.tagline ? <p className="max-w-xl text-lg text-on-brand-muted">{course.tagline}</p> : null}

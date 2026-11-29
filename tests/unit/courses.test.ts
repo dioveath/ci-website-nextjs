@@ -10,7 +10,7 @@ import {
   resumeLessonId,
   summarizeProgress,
 } from '../../lib/courses/progress';
-import { formatDuration, formatEnrollment, formatMoney, toRupeeString } from '../../lib/courses/format';
+import { formatDuration, formatMoney, toRupeeString } from '../../lib/courses/format';
 import { normalizeCourse, normalizeCourses } from '../../lib/courses/catalog';
 import { followUps, groupByCategory, inPrerequisiteOrder } from '../../lib/courses/paths';
 import { sampleCourses } from '../../lib/courses/sampleCatalog';
@@ -126,11 +126,6 @@ describe('format', () => {
     assert.equal(formatMoney(null), 'Free');
     assert.equal(formatMoney({ amount: 150000, currency: 'NPR' }), 'Rs 1,500');
     assert.equal(formatMoney({ amount: 15000050, currency: 'NPR' }), 'Rs 1,50,000.50');
-  });
-
-  it('names where enrollment stands', () => {
-    assert.equal(formatEnrollment({ enrollmentOpen: false }), 'Seats opening soon');
-    assert.equal(formatEnrollment({ enrollmentOpen: true }), 'Enrolling now');
   });
 
   it('produces the exact rupee string eSewa signs', () => {
