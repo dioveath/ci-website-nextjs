@@ -43,7 +43,6 @@ export default function Story({
 
         <div className="reveal flex flex-col gap-8 lg:col-span-7">
           <SectionHeading
-            eyebrow="Our story"
             title="Started in a garage. Still building."
             description="Charicha Institute has taught computer skills in Belbari since 2015. Now we are putting our courses online, free, so anyone can learn from wherever they are."
           />

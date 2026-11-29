@@ -83,7 +83,7 @@ variant in `components/ui/` instead, which is how `Card`'s `interactive` and `fl
 PageShell            header + main landmark + footer + skip link
   Section            vertical rhythm + surface tone (default/muted/card/brand)
     Container        max width + gutter
-      SectionHeading eyebrow + heading (correct level) + description
+      SectionHeading heading (correct level) + description
       CardGrid       the 2/3/4-column grid
 ```
 

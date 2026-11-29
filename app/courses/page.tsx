@@ -24,7 +24,6 @@ export default async function CoursesPage() {
         <SectionHeading
           level={1}
           tone="brand"
-          eyebrow="Courses"
           title="Find the course for your goal"
           description="Each path starts where you are and builds one course at a time. Pick a goal, a level, or search for a skill."
         />

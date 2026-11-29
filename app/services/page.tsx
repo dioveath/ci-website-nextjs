@@ -24,7 +24,6 @@ export default async function ServicesPage() {
         <SectionHeading
           level={1}
           tone="brand"
-          eyebrow="Services"
           title="What we can help you with"
           description="Beyond our courses, the same team repairs computers, builds websites and sets up networks for homes, schools and businesses in Morang."
         />

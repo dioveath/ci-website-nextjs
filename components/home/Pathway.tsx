@@ -7,19 +7,16 @@ import { formatDuration } from '../../lib/courses/format';
 import { cn } from '../../lib/utils';
 import { COURSE_LEVELS, type CatalogCourse, type CourseLevel } from '../../types/courses';
 
-const STAGES: Record<CourseLevel, { title: string; body: string; lift: string }> = {
+const STAGES: Record<CourseLevel, { body: string; lift: string }> = {
   Beginner: {
-    title: 'Find your feet',
     body: 'Switch on, type, save and get online. No experience needed.',
     lift: 'lg:mt-40'
   },
   Intermediate: {
-    title: 'Get job-ready',
     body: 'Office tools, accounting and exam preparation for real work.',
     lift: 'lg:mt-20'
   },
   Advanced: {
-    title: 'Build your own',
     body: 'Write programs, publish websites and ship mobile apps.',
     lift: 'lg:mt-0'
   }
@@ -37,7 +34,6 @@ export default function Pathway({ courses }: { courses: CatalogCourse[] }) {
     <Section className="aurora relative isolate overflow-hidden">
       <SectionHeading
         align="center"
-        eyebrow="The path"
         title="One climb, three camps"
         description="Every course builds on the one before it. Start at the bottom and keep going as far as you want, at your own pace."
         className="reveal"
@@ -78,8 +74,7 @@ export default function Pathway({ courses }: { courses: CatalogCourse[] }) {
                 0{index + 1}
               </span>
               <div className="flex flex-col gap-1.5">
-                <p className="text-sm font-semibold tracking-widest text-primary uppercase">{stage.level}</p>
-                <h3 className="text-2xl font-semibold text-foreground">{STAGES[stage.level].title}</h3>
+                <h3 className="text-2xl font-semibold text-foreground">{stage.level}</h3>
                 <p className="text-muted-foreground">{STAGES[stage.level].body}</p>
               </div>
 

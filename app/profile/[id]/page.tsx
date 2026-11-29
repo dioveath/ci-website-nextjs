@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import PageShell from '../../../components/layout/PageShell';
 import Section from '../../../components/layout/Section';
+import SectionHeading from '../../../components/layout/SectionHeading';
 import { Avatar, AvatarFallback, AvatarImage } from '../../../components/ui/avatar';
 import { Badge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
@@ -24,16 +25,13 @@ export async function generateStaticParams() {
 function UserNotFound() {
   return (
     <Section space="lg">
-      <div className="flex flex-col items-center gap-5 text-center">
-        <p className="text-sm font-semibold tracking-widest text-primary uppercase">
-          Error 404
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-          We couldn&apos;t find that student
-        </h1>
-        <p className="max-w-md text-muted-foreground">
-          The profile may have been removed, or the link may be out of date.
-        </p>
+      <div className="flex flex-col items-center gap-8">
+        <SectionHeading
+          level={1}
+          align="center"
+          title="We couldn't find that student"
+          description="The profile may have been removed, or the link may be out of date."
+        />
         <Button asChild size="xl">
           <Link href="/">Back to home</Link>
         </Button>

@@ -24,7 +24,6 @@ export default async function BlogPage() {
         <SectionHeading
           level={1}
           tone="brand"
-          eyebrow="Blog"
           title="Notes and news"
           description="Articles, guides and updates from the Charicha Institute team."
         />

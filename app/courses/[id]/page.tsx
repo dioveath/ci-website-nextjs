@@ -144,7 +144,7 @@ export default async function CoursePage({ params }: Params) {
 
       {course.faqs.length ? (
         <Section tone="muted" width="narrow">
-          <SectionHeading align="center" eyebrow="Questions" title="Before you enroll" className="mb-10" />
+          <SectionHeading align="center" title="Before you enroll" className="mb-10" />
           <FaqList faqs={course.faqs} />
         </Section>
       ) : null}

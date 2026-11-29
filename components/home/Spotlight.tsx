@@ -24,7 +24,6 @@ export default function Spotlight({ course }: { course?: CatalogCourse }) {
       <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
         <div className="reveal flex flex-col items-start gap-8">
           <SectionHeading
-            eyebrow="Start here, free"
             title={`Your first step: ${course.title}`}
             description={course.tagline ?? course.description}
           />

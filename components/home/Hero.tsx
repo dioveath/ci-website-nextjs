@@ -26,14 +26,6 @@ export default function Hero({
       <HeroScene className="absolute inset-0 -z-10 size-full" />
 
       <Container className="flex flex-1 flex-col justify-center gap-7 pt-20 pb-16 md:pt-28">
-        <p className="flex w-fit items-center gap-2.5 rounded-full bg-on-brand/10 px-4 py-1.5 text-sm font-medium text-on-brand ring-1 ring-on-brand/20 backdrop-blur-md motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 rounded-full bg-highlight motion-safe:animate-ping" />
-            <span className="relative size-2 rounded-full bg-highlight" />
-          </span>
-          Free courses · Self-paced · Since 2015
-        </p>
-
         <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl xl:text-8xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
           {hero.title}
         </h1>

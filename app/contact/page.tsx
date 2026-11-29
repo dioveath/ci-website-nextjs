@@ -23,7 +23,6 @@ export default async function ContactPage() {
         <SectionHeading
           level={1}
           tone="brand"
-          eyebrow="Contact"
           title={page.title}
           description={page.description}
         />
