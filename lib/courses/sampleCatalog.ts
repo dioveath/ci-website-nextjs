@@ -10,7 +10,7 @@ const CATEGORIES = {
   ai: {
     id: 'ai',
     title: 'AI tools',
-    description: 'Practical AI for study, work and code: chat assistants, coding agents and AI that uses your computer.',
+    description: 'Practical AI for study, work, content and code: chat assistants, creative tools, coding agents and AI that uses your computer.',
     order: 0,
   },
   foundations: {
@@ -165,6 +165,35 @@ export const sampleCourses: RawCourse[] = [
       'Projects, GPTs and saved instructions',
       'Working with files and images',
       'A weekly AI routine',
+    ],
+  }),
+  sampleCourse({
+    id: '14',
+    title: 'AI for Content Creators',
+    level: 'Intermediate',
+    priceNpr: 0,
+    category: 'ai',
+    tagline: 'Make thumbnails, videos, voiceovers and music for your channel with AI.',
+    description:
+      'For anyone posting on YouTube, TikTok, Instagram or a business page. You will plan and script with ChatGPT and Claude, make images with Nano Banana and Midjourney, create and edit video with Sora, Kling and CapCut, and add voiceovers and music with ElevenLabs and Suno, while keeping your own style.',
+    outcomes: [
+      'Plan a month of posts and write hooks and scripts',
+      'Make thumbnails, posters and product photos',
+      'Create short videos and cut long ones into clips',
+      'Add voiceovers in Nepali and English, and music',
+    ],
+    audience: ['YouTubers, TikTokers and Instagram creators', 'Shops and small businesses that post online'],
+    prerequisiteIds: ['10'],
+    lessons: [
+      'Ideas, hooks and scripts',
+      'A month of posts in an hour',
+      'Thumbnails and posters',
+      'Product photos and brand images',
+      'Short videos from text and images',
+      'Editing and captions with CapCut',
+      'Voiceovers and dubbing',
+      'Music and sound',
+      'Copyright and labelling AI content',
     ],
   }),
   sampleCourse({
