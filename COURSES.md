@@ -199,7 +199,7 @@ app/login/                          the one sign-in page (students land on /dash
 app/dashboard/                      student: overview, courses, certificates, orders, settings
 app/admin/                          admin: overview, orders, enrollments, courses, users
 components/console/                 the shell and pieces both dashboards are built from
-scripts/admin.ts                    admin CLI (roles, user migration)
+scripts/admin.ts                    admin CLI (roles)
 firestore.rules                     production rules (tested)
 studio/                             Sanity schemas, two workspaces
 ```
