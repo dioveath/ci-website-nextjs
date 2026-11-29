@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Award,
+  BellRing,
   BookOpen,
   ChevronsUpDown,
   GraduationCap,
@@ -57,6 +58,7 @@ const ICONS: Record<ConsoleIcon, LucideIcon> = {
   enrollments: UserCheck,
   users: Users,
   messages: Inbox,
+  waitlist: BellRing,
 };
 
 export interface ConsoleUser {

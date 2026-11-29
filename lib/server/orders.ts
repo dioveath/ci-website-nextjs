@@ -25,8 +25,6 @@ import type {
 
 export const ORDERS = 'orders';
 
-// A student who never reaches the payment step leaves a pending order
-// behind. After this long it is closed as failed.
 const ABANDONED_AFTER_MS = 30 * 60 * 1000;
 const ORDER_ID_PATTERN = /^[A-Za-z0-9]{10,40}$/;
 
@@ -46,10 +44,6 @@ export function toOrderDTO(id: OrderId, order: OrderDoc): OrderDTO {
   return serialize(id, order);
 }
 
-/**
- * Creates a pending order for `course` at its current price (read by the
- * server, never sent by the browser) and starts the payment with `provider`.
- */
 export async function startCheckout(
   course: CatalogCourse,
   student: Student,
@@ -57,8 +51,8 @@ export async function startCheckout(
 ): Promise<{ orderId: OrderId; checkout: CheckoutRedirect }> {
   if (!course.price) fail('invalid', 'This course is free. Enroll directly.');
   if (!course.listed) fail('not_found', 'This course is no longer for sale.');
+  if (!course.enrollmentOpen) fail('enrollment_closed', 'Enrollment for this course opens soon.');
   if (isSampleCatalog() && paymentsEnv() === 'live') {
-    // Never take real money for the bundled sample catalog.
     fail('payment_unavailable', 'Payments are not available right now.');
   }
 
@@ -102,12 +96,6 @@ export async function startCheckout(
   }
 }
 
-/**
- * Asks the provider what happened to a pending order and records the answer:
- * paid orders grant access (in one transaction with the order update), and
- * abandoned or cancelled ones are closed. Safe to call any number of times,
- * from any trigger (return redirect, page visit, admin re-check).
- */
 export async function settleOrder(
   orderId: OrderId,
   { cancelled = false }: { cancelled?: boolean } = {}
@@ -172,7 +160,6 @@ export async function settleOrder(
   return { status, courseId: order.courseId };
 }
 
-/** The user's pending orders (optionally for one course), oldest first. */
 async function pendingOrdersFor(uid: Uid, courseId?: CourseId) {
   let query = adminDb().collection(ORDERS).where('uid', '==', uid).where('status', '==', 'pending');
   if (courseId) query = query.where('courseId', '==', courseId);
@@ -182,11 +169,6 @@ async function pendingOrdersFor(uid: Uid, courseId?: CourseId) {
     .sort((a, b) => a.order.createdAt.toMillis() - b.order.createdAt.toMillis());
 }
 
-/**
- * Settles the user's pending orders. Covers students who paid but closed the
- * tab before being redirected back. Returns the id of an order that is still
- * awaiting confirmation, if any.
- */
 export async function reconcilePendingOrders(uid: Uid, courseId?: CourseId): Promise<OrderId | null> {
   let stillPending: OrderId | null = null;
   for (const { id } of await pendingOrdersFor(uid, courseId)) {
@@ -199,7 +181,6 @@ export async function reconcilePendingOrders(uid: Uid, courseId?: CourseId): Pro
   return stillPending;
 }
 
-/** Every order the user has placed, newest first. */
 export async function listOrdersFor(uid: Uid): Promise<OrderDTO[]> {
   const snapshot = await adminDb().collection(ORDERS).where('uid', '==', uid).get();
   return snapshot.docs

@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
-import { Award, Infinity as InfinityIcon, Layers, MonitorSmartphone, type LucideIcon } from 'lucide-react';
+import { Award, BellRing, CircleCheck, Infinity as InfinityIcon, Layers, MonitorSmartphone, type LucideIcon } from 'lucide-react';
 
 import useAuth from '@/lib/auth';
 import queryClient from '@/lib/queryClient';
-import { enrollFree, startCheckout } from '@/app/courses/actions';
+import { enrollFree, setWaitlisted, startCheckout } from '@/app/courses/actions';
 import { errorMessage, unwrap } from '@/lib/actions/result';
 import { followCheckout } from '@/lib/actions/checkout';
-import { formatDuration, formatMoney } from '@/lib/courses/format';
+import { formatDuration, formatEnrollment, formatMoney } from '@/lib/courses/format';
 import { lessonToOpen } from '@/lib/courses/progress';
 import { cn } from '@/lib/utils';
 import { courseKeys, useCourseAccess } from '@/components/course/queries';
@@ -57,7 +57,7 @@ export default function EnrollCard({
   course: CatalogCourse;
   paymentOptions: PaymentOption[];
 }) {
-  const { getIdToken, loginWithGoogle, fetching } = useAuth();
+  const { user, getIdToken, loginWithGoogle, fetching } = useAuth();
   const { access, signedIn, loading, error } = useCourseAccess(course.id);
   const banner = bannerFor(useSearchParams().get('payment'), access);
 
@@ -70,6 +70,12 @@ export default function EnrollCard({
       ]),
   });
 
+  const waitlist = useMutation({
+    mutationFn: async (waiting: boolean) =>
+      unwrap(await setWaitlisted((await getIdToken()) ?? '', { courseId: course.id, waiting })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: courseKeys.access(course.id) }),
+  });
+
   const checkout = useMutation({
     mutationFn: async (provider: PaymentProvider) =>
       unwrap(await startCheckout((await getIdToken()) ?? '', { courseId: course.id, provider })),
@@ -77,7 +83,7 @@ export default function EnrollCard({
   });
 
   const paying = checkout.isPending || checkout.isSuccess;
-  const actionError = enroll.error ?? checkout.error ?? error;
+  const actionError = enroll.error ?? waitlist.error ?? checkout.error ?? error;
 
   let action: React.ReactNode;
   if (loading) {
@@ -110,6 +116,24 @@ export default function EnrollCard({
     action = (
       <Button size="xl" className="w-full" disabled={fetching} onClick={() => loginWithGoogle()}>
         Sign in to enroll
+      </Button>
+    );
+  } else if (!course.enrollmentOpen) {
+    action = access?.waitlisted ? (
+      <div role="status" className="flex flex-col items-center gap-1 rounded-xl bg-secondary p-4 text-center text-secondary-foreground">
+        <p className="flex items-center gap-2 font-semibold">
+          <CircleCheck className="size-5" aria-hidden />
+          You&apos;re on the list
+        </p>
+        <p className="text-sm">We&apos;ll email {user?.email ?? 'you'} when seats open.</p>
+        <Button variant="link" size="sm" disabled={waitlist.isPending} onClick={() => waitlist.mutate(false)}>
+          Leave the list
+        </Button>
+      </div>
+    ) : (
+      <Button size="xl" className="w-full" disabled={waitlist.isPending} onClick={() => waitlist.mutate(true)}>
+        <BellRing />
+        {waitlist.isPending ? 'Adding you…' : 'Notify me when seats open'}
       </Button>
     );
   } else if (!course.price) {
@@ -158,7 +182,13 @@ export default function EnrollCard({
             </p>
           ) : null}
 
-          <p className="font-heading text-3xl font-semibold text-card-foreground">{formatMoney(course.price)}</p>
+          <div className="flex flex-col gap-1">
+            <p className="font-heading text-3xl font-semibold text-card-foreground">{formatMoney(course.price)}</p>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span aria-hidden className="size-2 rounded-full bg-highlight motion-safe:animate-pulse" />
+              {formatEnrollment(course)}
+            </p>
+          </div>
 
           {access?.enrollment && !access.hasAccess ? (
             <p className="text-sm text-destructive">

@@ -11,6 +11,8 @@ import { getAccount } from '../../lib/server/profiles';
 import { SESSION_MAX_AGE_MS, openSession, readSessionCookie } from '../../lib/server/sessionCookie';
 import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
+for (const course of sampleCourses) course.enrollmentOpen = true;
+
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 

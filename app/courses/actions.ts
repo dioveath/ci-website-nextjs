@@ -17,6 +17,7 @@ import {
 import { myCourses } from '../../lib/server/learner';
 import { reconcilePendingOrders, startCheckout as startCheckoutFor } from '../../lib/server/orders';
 import { isPaymentProvider } from '../../lib/server/payments';
+import { isWaitlisted, setWaitlisted as setWaitlistedFor } from '../../lib/server/waitlist';
 import { isLessonId } from '../../lib/courses/ids';
 import { findLesson } from '../../lib/courses/progress';
 import type {
@@ -45,7 +46,16 @@ export async function getCourseAccess(
     const caller = await optionalCaller(idToken);
     if (!caller) return describeAccess(course, null, null);
     const pendingOrderId = course.price ? await reconcilePendingOrders(caller.uid, course.id) : null;
-    return describeAccess(course, await getEnrollment(course.id, caller.uid), caller.uid, pendingOrderId);
+    const [enrollment, waitlisted] = await Promise.all([getEnrollment(course.id, caller.uid), isWaitlisted(course.id, caller.uid)]);
+    return describeAccess(course, enrollment, caller.uid, pendingOrderId, waitlisted);
+  });
+}
+
+export async function setWaitlisted(idToken: string, input: { courseId: CourseId; waiting: boolean }): Promise<ActionResult<boolean>> {
+  return runAction('setWaitlisted', async () => {
+    const caller = await requireCaller(idToken);
+    const course = await requireCourse(input?.courseId);
+    return setWaitlistedFor(course.id, asStudent(caller), input.waiting === true);
   });
 }
 

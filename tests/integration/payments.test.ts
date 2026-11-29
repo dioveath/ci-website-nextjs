@@ -10,12 +10,9 @@ import { esewaSignature } from '../../lib/server/payments/esewa';
 import { normalizeCourse } from '../../lib/courses/catalog';
 import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
-/*
- * Checkout -> provider -> settlement, with the providers' HTTP APIs replaced
- * by a fake `fetch`. Firestore and Auth are the real emulators.
- */
+for (const course of sampleCourses) course.enrollmentOpen = true;
 
-const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!; // Rs 1,500
+const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!;
 const FREE_ID = '1';
 
 process.env.KHALTI_SECRET_KEY = 'test-khalti-key';
@@ -62,6 +59,14 @@ describe('checkout', () => {
     assert.equal(free.ok || free.error, 'invalid');
     const anonymous = await startCheckout('', { courseId: PAID.id, provider: 'esewa' });
     assert.equal(anonymous.ok || anonymous.error, 'unauthenticated');
+  });
+
+  it('refuses checkout while enrollment is closed', async () => {
+    const raw = sampleCourses.find((course) => course.id === PAID.id)!;
+    raw.enrollmentOpen = false;
+    const closed = await startCheckout(alice, { courseId: PAID.id, provider: 'esewa' });
+    raw.enrollmentOpen = true;
+    assert.equal(closed.ok || closed.error, 'enrollment_closed');
   });
 
   it('builds a signed eSewa form for the server-side price', async () => {

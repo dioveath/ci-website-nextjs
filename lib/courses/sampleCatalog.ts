@@ -102,6 +102,7 @@ function sampleCourse(input: {
     faqs: FAQS,
     price: input.priceNpr > 0 ? { amount: input.priceNpr * 100, currency: 'NPR' } : null,
     listed: true,
+    enrollmentOpen: false,
     prerequisiteIds: input.prerequisiteIds ?? [],
     sections: [
       { key: 's1', title: 'Getting started', lessons: lessons.slice(0, 3) },

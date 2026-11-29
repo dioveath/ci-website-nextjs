@@ -47,6 +47,7 @@ export interface RawCourse {
   price?: Maybe<{ amount?: Maybe<number>; currency?: Maybe<string> }>;
   prerequisiteIds?: Maybe<Maybe<string>[]>;
   listed?: Maybe<boolean>;
+  enrollmentOpen?: Maybe<boolean>;
 }
 
 function text(raw: Maybe<string>): string | null {
@@ -146,6 +147,7 @@ export function normalizeCourse(raw: Maybe<RawCourse>): CatalogCourse | null {
     price: normalizePrice(raw.price),
     prerequisiteIds: (raw.prerequisiteIds ?? []).filter(isCourseId),
     listed: raw.listed !== false,
+    enrollmentOpen: raw.enrollmentOpen === true,
   };
 }
 

@@ -25,12 +25,13 @@ There are no in-person classes, batches, schedules or attendance.
 | `orders/{orderId}` | Firestore | The buyer and admins | Server only |
 | `enrollments/{courseId}_{uid}`: access plus per-lesson progress | Firestore | The student and admins | Server only |
 | `certificates/{id}` | Firestore | Anyone (verifiable links) | Server only |
+| `waitlist/{courseId}_{uid}`: name, email, when they joined | Firestore | Admins | Server only |
 | Admin role | Firebase Auth custom claim `admin` | Read from the ID token | Server only (`pnpm run admin`, `/admin/users`) |
 
 A student's journey:
 
 1. **Browse.** `/courses` and `/courses/<id>` are static pages built from the catalog.
-2. **Enroll.** Free courses: "Enroll for free". Paid courses: "Pay with Khalti" or "Pay with eSewa".
+2. **Enroll.** A course takes enrollments only once its **Open for enrollment** switch is on. Signed out, the button reads "Sign in to enroll". Signed in, a closed course offers "Notify me when seats open", which adds the student to its waiting list; an open one offers "Enroll for free", or "Pay with Khalti" and "Pay with eSewa". The server refuses enrollment and checkout for a closed course.
 3. **Pay.** The server creates an `orders` document at the price it reads from Sanity and sends the student to the provider.
 4. **Confirm.** The provider sends the student back to `/api/payments/<provider>/return/<orderId>`. The server asks the provider directly whether the order was paid for the exact amount. If so, it marks the order `paid` and creates an `active` enrollment, both in one transaction.
 5. **Learn.** `/courses/<id>/learn/<lessonId>` plays the video or shows the article, for enrolled students only. "Mark as complete" (or reaching the end of a video) records progress.
@@ -99,6 +100,7 @@ data migration. It still reads every paid order when those statistics load.
   - **Refunds move no money.** Return the money from the eSewa or Khalti merchant dashboard.
 - **Grant access** (on the Enrollments page). Gives a course to a student by email, for example after a bank transfer or as a scholarship. The student must have signed in once.
 - **Courses** (`/admin/courses`). The catalog, including unlisted courses, with each course's enrollments, paid orders and revenue.
+- **Waiting list** (`/admin/waitlist`). Everyone waiting for a closed course, grouped by course with the most wanted first. "Email everyone" opens a message with the whole list in Bcc, for when seats open.
 
 **Users** (`/admin/users`) lists every account and grants or removes the admin role. Admins cannot remove their own role. A new admin gets access the next time they sign in; removing the role signs that person out everywhere.
 
@@ -107,6 +109,7 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 - **Course page** tab: the promise shown under the title, "What you will learn", "Who this course is for", the instructor and the course's questions and answers. Each is optional; the page leaves out whatever is empty.
 - **Category** groups courses by goal on `/courses`. Create categories and instructors once (their own document types) and pick them on each course.
 - **Recommended before this course** builds the learning path: the catalog orders courses by it and each course page links what comes before and after.
+- **Open for enrollment** is off for every new course. Turn it on once the lessons are uploaded; until then the course takes a waiting list instead.
 - **Price** is in rupees. Leave it empty for a free course. Khalti's minimum is Rs 10.
 - **Listed** off: the course stops being sold and disappears from `/courses`. Existing students keep access.
 - **Course ID and Lesson ID** are permanent keys for purchases and progress. Never change them once a course has sold.

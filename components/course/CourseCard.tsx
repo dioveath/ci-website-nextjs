@@ -5,7 +5,7 @@ import { Clock, FileText, Layers, MonitorPlay, Route } from 'lucide-react';
 import ProgressBar from './ProgressBar';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardFooter } from '../ui/card';
-import { formatDuration, formatMoney } from '../../lib/courses/format';
+import { formatDuration, formatEnrollment, formatMoney } from '../../lib/courses/format';
 import { allLessons } from '../../lib/courses/progress';
 import { cn } from '../../lib/utils';
 import type { CatalogCourse, MyCourseView } from '../../types/courses';
@@ -65,6 +65,7 @@ export default function CourseCard({
             <div className="flex w-full items-center justify-between gap-2">
               <span className="flex flex-wrap items-center gap-2">
                 <Badge variant="highlight">{course.level}</Badge>
+                {owned ? null : <Badge variant="secondary">{formatEnrollment(course)}</Badge>}
               </span>
               {owned ? (
                 <Badge>{finished ? 'Completed' : 'Enrolled'}</Badge>

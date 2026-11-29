@@ -1,12 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-// Keep in sync with lib/courses/ids.ts. Course ids may not contain "_":
-// enrollments are stored as `${courseId}_${uid}`.
 const COURSE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
-// A digital, self-paced course. This document is in the PUBLIC dataset, so it
-// holds only what anyone may see: the outline, lesson titles and the price.
-// Paid lesson bodies live in the private "course content" workspace.
 export default defineType({
   name: 'course',
   title: 'Course',
@@ -136,8 +131,6 @@ export default defineType({
       of: [defineArrayMember({ type: 'courseSection' })],
       validation: (rule) =>
         rule.custom((sections) => {
-          // Lesson ids key each student's progress, so they must be unique
-          // across the whole course, not just within a section.
           const seen = new Set();
           for (const section of sections ?? []) {
             for (const lesson of section.lessons ?? []) {
@@ -164,6 +157,15 @@ export default defineType({
           .custom((value) =>
             !value || value >= 10 ? true : 'Paid courses must cost at least Rs 10.',
           ),
+    }),
+    defineField({
+      name: 'enrollmentOpen',
+      title: 'Open for enrollment',
+      type: 'boolean',
+      group: 'sales',
+      initialValue: false,
+      description:
+        'Turn on once the lessons are uploaded. While off, visitors can join the waiting list instead.',
     }),
     defineField({
       name: 'listed',

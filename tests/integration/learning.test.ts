@@ -8,6 +8,7 @@ import {
   getCourseAccess,
   getLesson,
   getMyCourses,
+  setWaitlisted,
 } from '../../app/courses/actions';
 import { listCertificatesFor } from '../../lib/server/enrollments';
 import { courseToResume, myCourses } from '../../lib/server/learner';
@@ -15,7 +16,8 @@ import { normalizeCourse } from '../../lib/courses/catalog';
 import { allLessons } from '../../lib/courses/progress';
 import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
-// Sample catalog: course 1 is free, course 2 is paid.
+for (const course of sampleCourses) course.enrollmentOpen = true;
+
 const FREE = normalizeCourse(sampleCourses.find((course) => course.id === '1'))!;
 const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!;
 const lessons = allLessons(FREE);
@@ -98,6 +100,27 @@ describe('free enrollment', () => {
     assert.equal(stored.data()?.lastLessonId, article.id);
 
     expectError(await getLesson(bob, { courseId: FREE.id, lessonId: video.id }), 'not_enrolled');
+  });
+});
+
+describe('waiting list', () => {
+  it('refuses enrollment while closed and keeps a waiting list instead', async () => {
+    const closed = sampleCourses.find((course) => course.id === '10')!;
+    closed.enrollmentOpen = false;
+    expectError(await enrollFree(alice, { courseId: closed.id! }), 'enrollment_closed');
+
+    const joined = await setWaitlisted(alice, { courseId: closed.id!, waiting: true });
+    assert.ok(joined.ok && joined.data);
+    const waiting = await getCourseAccess(alice, closed.id!);
+    assert.ok(waiting.ok && waiting.data.waitlisted && !waiting.data.hasAccess);
+    const entry = await adminDb().doc(`waitlist/${closed.id}_alice`).get();
+    assert.equal(entry.get('email'), 'alice@example.com');
+
+    assert.ok((await setWaitlisted(alice, { courseId: closed.id!, waiting: false })).ok);
+    const left = await getCourseAccess(alice, closed.id!);
+    assert.ok(left.ok && !left.data.waitlisted);
+    expectError(await setWaitlisted('', { courseId: closed.id!, waiting: true }), 'unauthenticated');
+    closed.enrollmentOpen = true;
   });
 });
 

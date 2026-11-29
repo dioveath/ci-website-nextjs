@@ -78,6 +78,7 @@ function courseDoc(course: RawCourse, index: number): Doc {
     })),
     price: (course.price?.amount ?? 0) / 100,
     listed: course.listed,
+    enrollmentOpen: course.enrollmentOpen,
   };
 }
 

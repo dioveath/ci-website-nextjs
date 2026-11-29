@@ -78,6 +78,7 @@ export interface CatalogCourse {
   price: Money | null;
   prerequisiteIds: CourseId[];
   listed: boolean;
+  enrollmentOpen: boolean;
 }
 
 export interface VideoPlayback {
@@ -191,6 +192,7 @@ export interface CourseAccess {
   hasAccess: boolean;
   progress: ProgressSummary | null;
   resumeLessonId: LessonId | null;
+  waitlisted: boolean;
 }
 
 export interface MyCourseView {
@@ -216,6 +218,7 @@ export type ActionError =
   | 'invalid'
   | 'not_enrolled'
   | 'already_enrolled'
+  | 'enrollment_closed'
   | 'payment_required'
   | 'payment_unavailable'
   | 'payment_failed'

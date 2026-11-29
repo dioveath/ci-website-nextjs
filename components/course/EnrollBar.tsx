@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { useCourseAccess } from '@/components/course/queries';
 import { Button } from '@/components/ui/button';
-import { formatMoney } from '@/lib/courses/format';
+import { formatEnrollment } from '@/lib/courses/format';
 import { lessonToOpen } from '@/lib/courses/progress';
 import type { CatalogCourse } from '@/types/courses';
 
@@ -17,7 +17,7 @@ export default function EnrollBar({ course, anchor }: { course: CatalogCourse; a
       <div className="min-w-0">
         <p className="truncate text-sm text-muted-foreground">{course.title}</p>
         <p className="font-heading text-lg font-semibold text-foreground">
-          {access?.hasAccess ? 'You are enrolled' : formatMoney(course.price)}
+          {access?.hasAccess ? 'You are enrolled' : formatEnrollment(course)}
         </p>
       </div>
       <Button asChild size="xl">

@@ -10,7 +10,7 @@ import {
   resumeLessonId,
   summarizeProgress,
 } from '../../lib/courses/progress';
-import { formatDuration, formatMoney, toRupeeString } from '../../lib/courses/format';
+import { formatDuration, formatEnrollment, formatMoney, toRupeeString } from '../../lib/courses/format';
 import { normalizeCourse, normalizeCourses } from '../../lib/courses/catalog';
 import { followUps, groupByCategory, inPrerequisiteOrder } from '../../lib/courses/paths';
 import { sampleCourses } from '../../lib/courses/sampleCatalog';
@@ -57,6 +57,8 @@ describe('normalizeCourse', () => {
     assert.equal(course.totalLessons, 3);
     assert.equal(course.totalDurationSec, 900);
     assert.equal(course.listed, true);
+    assert.equal(course.enrollmentOpen, false, 'enrollment stays closed until a course is switched on');
+    assert.equal(normalizeCourse({ id: 'open', title: 'Open', enrollmentOpen: true })!.enrollmentOpen, true);
     assert.equal(course.coverImg, '/courses/course.svg');
     assert.deepEqual(course.sections[0].lessons[0].video, { provider: 'placeholder' });
     assert.equal(course.sections[1].lessons[0].video, null, 'articles have no video');
@@ -124,6 +126,11 @@ describe('format', () => {
     assert.equal(formatMoney(null), 'Free');
     assert.equal(formatMoney({ amount: 150000, currency: 'NPR' }), 'Rs 1,500');
     assert.equal(formatMoney({ amount: 15000050, currency: 'NPR' }), 'Rs 1,50,000.50');
+  });
+
+  it('names where enrollment stands', () => {
+    assert.equal(formatEnrollment({ enrollmentOpen: false }), 'Seats opening soon');
+    assert.equal(formatEnrollment({ enrollmentOpen: true }), 'Enrolling now');
   });
 
   it('produces the exact rupee string eSewa signs', () => {

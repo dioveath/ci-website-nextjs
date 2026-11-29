@@ -5,7 +5,7 @@ import { Award, ChevronRight, Clock, Layers } from 'lucide-react';
 import Section from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatDuration, formatMoney } from '@/lib/courses/format';
+import { formatDuration, formatEnrollment, formatMoney } from '@/lib/courses/format';
 import type { CatalogCourse } from '@/types/courses';
 
 export default function CourseHero({ course, enrollAnchor }: { course: CatalogCourse; enrollAnchor: string }) {
@@ -43,6 +43,7 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
 
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="on-brand">{course.level}</Badge>
+            <Badge variant="on-brand">{formatEnrollment(course)}</Badge>
           </div>
 
           <h1 className="text-4xl font-semibold tracking-tight text-on-brand md:text-5xl">{course.title}</h1>
@@ -57,11 +58,9 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
             ))}
           </ul>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="highlight" size="xl">
-              <a href={`#${enrollAnchor}`}>{course.price ? `Enroll for ${formatMoney(course.price)}` : 'Enroll for free'}</a>
-            </Button>
-          </div>
+          <Button asChild variant="highlight" size="xl">
+            <a href={`#${enrollAnchor}`}>{course.price ? `Enroll for ${formatMoney(course.price)}` : 'Enroll for free'}</a>
+          </Button>
 
           {course.instructor ? (
             <p className="text-sm text-on-brand-muted">Taught by {course.instructor.name}</p>

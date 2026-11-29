@@ -49,10 +49,11 @@ export function describeAccess(
   course: CatalogCourse,
   enrollment: EnrollmentDoc | null,
   uid: Uid | null,
-  pendingOrderId: string | null = null
+  pendingOrderId: string | null = null,
+  waitlisted = false
 ): CourseAccess {
   if (!enrollment || !uid) {
-    return { enrollment: null, pendingOrderId, hasAccess: false, progress: null, resumeLessonId: null };
+    return { enrollment: null, pendingOrderId, hasAccess: false, progress: null, resumeLessonId: null, waitlisted };
   }
   const access = hasActiveAccess(enrollment);
   return {
@@ -61,6 +62,7 @@ export function describeAccess(
     hasAccess: access,
     progress: summarizeProgress(course, enrollment.progress),
     resumeLessonId: access ? resumeLessonId(course, enrollment.progress, enrollment.lastLessonId) : null,
+    waitlisted,
   };
 }
 
@@ -70,14 +72,6 @@ export interface Student {
   email: string | null;
 }
 
-/**
- * Gives `student` active access to `course` inside `transaction`. An ended
- * enrollment (refunded/revoked) is reactivated with its progress kept.
- * Returns false, changing nothing, when access is already active.
- *
- * Must be called after every read in the transaction (Firestore requires all
- * reads before writes); pass the snapshot read by the caller.
- */
 export function activateEnrollment(
   transaction: Transaction,
   ref: DocumentReference<EnrollmentDoc>,
@@ -102,15 +96,14 @@ export function activateEnrollment(
     ...(existing?.completedAt && { completedAt: existing.completedAt }),
     ...(existing?.certificateId && { certificateId: existing.certificateId }),
   };
-  // set() replaces the document, which also clears endedAt/endReason.
   transaction.set(ref, enrollment);
   return enrollment;
 }
 
-/** Enrolls in a free course. Idempotent: an active enrollment is returned as is. */
 export async function enrollInFreeCourse(course: CatalogCourse, student: Student): Promise<EnrollmentDTO> {
   if (course.price) fail('payment_required', 'This course has to be purchased.');
   if (!course.listed) fail('not_found', 'This course is no longer available.');
+  if (!course.enrollmentOpen) fail('enrollment_closed', 'Enrollment for this course opens soon.');
 
   const ref = enrollmentRef(course.id, student.uid);
   const enrollment = await adminDb().runTransaction(async (transaction) => {
@@ -123,14 +116,9 @@ export async function enrollInFreeCourse(course: CatalogCourse, student: Student
 
 export interface CompletionResult {
   progress: ProgressSummary;
-  /** Set once every lesson is done; the certificate is issued exactly once. */
   certificateId: CertificateId | null;
 }
 
-/**
- * Marks a lesson complete for an enrolled student and, when it was the last
- * one, issues the course certificate in the same transaction.
- */
 export async function completeLesson(
   course: CatalogCourse,
   student: Student,
@@ -176,14 +164,12 @@ export async function completeLesson(
   });
 }
 
-/** Remembers the last lesson opened, for "Continue". Best effort. */
 export async function rememberLesson(courseId: string, uid: Uid, lessonId: LessonId): Promise<void> {
   await enrollmentRef(courseId, uid)
     .update({ lastLessonId: lessonId })
     .catch((error) => console.warn('[enrollments] could not record last lesson:', error));
 }
 
-/** The caller's enrollments, newest first. */
 export async function listEnrollmentsFor(uid: Uid): Promise<Array<{ id: string; enrollment: EnrollmentDoc }>> {
   const snapshot = await adminDb().collection(ENROLLMENTS).where('uid', '==', uid).get();
   return snapshot.docs
@@ -191,7 +177,6 @@ export async function listEnrollmentsFor(uid: Uid): Promise<Array<{ id: string; 
     .sort((a, b) => b.enrollment.enrolledAt.toMillis() - a.enrollment.enrolledAt.toMillis());
 }
 
-/** The certificates a student has earned, newest first. */
 export async function listCertificatesFor(uid: Uid): Promise<CertificateDTO[]> {
   const snapshot = await adminDb().collection(CERTIFICATES).where('uid', '==', uid).get();
   return snapshot.docs

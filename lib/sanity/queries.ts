@@ -15,6 +15,7 @@ const courseProjection = `{
   "faqs": coalesce(faqs[]{ question, answer }, []),
   "price": select(price > 0 => { "amount": price * 100, "currency": "NPR" }, null),
   "listed": coalesce(listed, true),
+  "enrollmentOpen": coalesce(enrollmentOpen, false),
   "prerequisiteIds": coalesce(prerequisites[]->courseId, []),
   "sections": coalesce(sections[]{
     "key": _key,
