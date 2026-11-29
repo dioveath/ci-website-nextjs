@@ -22,7 +22,7 @@ export default function Hero({
   const stats = [
     { value: courses.length, label: 'Courses' },
     { value: courses.reduce((total, item) => total + item.totalLessons, 0), label: 'Lessons' },
-    { value: Math.round(courses.reduce((total, item) => total + item.totalDurationSec, 0) / 3600), label: 'Hours of lessons' }
+    { value: Math.round(courses.reduce((total, item) => total + item.totalDurationSec, 0) / 3600), label: 'Hours' }
   ].filter((stat) => stat.value);
 
   return (

@@ -70,7 +70,7 @@ export default function Pathway({ courses }: { courses: CatalogCourse[] }) {
         <ol className="relative grid gap-14 lg:grid-cols-3 lg:gap-8">
           {stages.map((stage, index) => (
             <li key={stage.level} className={cn('reveal flex flex-col gap-5', STAGES[stage.level].lift)}>
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-from to-brand-to font-heading text-lg font-semibold text-on-brand shadow-deep ring-4 ring-background">
+              <span className="brand-band flex size-12 items-center justify-center rounded-2xl font-heading text-lg font-semibold shadow-deep ring-4 ring-background">
                 0{index + 1}
               </span>
               <div className="flex flex-col gap-1.5">

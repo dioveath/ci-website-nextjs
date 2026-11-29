@@ -20,7 +20,7 @@ export default function ServiceCard({ title, description }: { title: string; des
         <div className="flex h-full flex-col gap-4">
           <span
             aria-hidden
-            className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-from to-brand-to text-on-brand shadow-deep"
+            className="brand-band flex size-12 items-center justify-center rounded-2xl shadow-deep"
           >
             <Icon className="size-5" />
           </span>
