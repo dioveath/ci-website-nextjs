@@ -80,6 +80,7 @@ export const homePageQuery = groq`
     hero,
     featureVideoUrl,
     stories,
+    stats,
     faqs,
     appPromo,
     "featuredCourses": coalesce(

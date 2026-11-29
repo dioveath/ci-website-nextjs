@@ -11,19 +11,14 @@ import type { CatalogCourse } from '../../types/courses';
 
 export default function Hero({
   hero,
-  courses,
+  stats,
   course
 }: {
   hero: typeof homePageFallback.hero;
-  courses: CatalogCourse[];
+  stats: typeof homePageFallback.stats;
   course?: CatalogCourse;
 }) {
   const preview = course ? previewLesson(course) : null;
-  const stats = [
-    { value: courses.length, label: 'Courses' },
-    { value: courses.reduce((total, item) => total + item.totalLessons, 0), label: 'Lessons' },
-    { value: Math.round(courses.reduce((total, item) => total + item.totalDurationSec, 0) / 3600), label: 'Hours' }
-  ].filter((stat) => stat.value);
 
   return (
     <section className="brand-band relative isolate flex min-h-svh flex-col overflow-hidden arc-bottom">
@@ -56,7 +51,7 @@ export default function Hero({
       </Container>
 
       <Container className="pb-24 md:pb-32">
-        <dl className="grid auto-cols-fr grid-flow-col gap-px overflow-hidden rounded-2xl bg-on-brand/10 ring-1 ring-on-brand/15 backdrop-blur-md md:max-w-3xl">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-on-brand/10 ring-1 ring-on-brand/15 backdrop-blur-md md:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-1 bg-brand-to/40 px-5 py-5 md:px-7">
               <dt className="text-sm text-on-brand-muted">{stat.label}</dt>

@@ -14,6 +14,7 @@ import story from './objects/story';
 import appPromo from './objects/appPromo';
 import contactInfo from './objects/contactInfo';
 import navLink from './objects/navLink';
+import stat from './objects/stat';
 import courseSection from './objects/courseSection';
 import courseLesson from './objects/courseLesson';
 import faq from './objects/faq';
@@ -35,6 +36,7 @@ export const schemaTypes = [
   appPromo,
   contactInfo,
   navLink,
+  stat,
   courseSection,
   courseLesson,
   faq,

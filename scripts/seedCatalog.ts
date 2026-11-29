@@ -84,7 +84,7 @@ function courseDoc(course: RawCourse, index: number): Doc {
 
 function siteDocs(): Doc[] {
   const { contact, partners, footerLinks, ...settings } = siteSettingsFallback;
-  const { hero, featureVideoUrl, stories, faqs, appPromo } = homePageFallback;
+  const { hero, featureVideoUrl, stories, stats, faqs, appPromo } = homePageFallback;
   return [
     ...servicesFallback.map((service, index) => ({ _id: `service-${index + 1}`, _type: 'service', ...service, order: index + 1 })),
     { _id: 'siteSettings', _type: 'siteSettings', ...settings, contact: { _type: 'contactInfo', ...contact }, partners: typed('navLink', partners) },
@@ -94,6 +94,7 @@ function siteDocs(): Doc[] {
       hero: { _type: 'hero', ...hero },
       featureVideoUrl,
       stories: typed('story', stories),
+      stats: typed('stat', stats),
       faqs: typed('faq', faqs),
       appPromo: { _type: 'appPromo', ...appPromo },
     },
