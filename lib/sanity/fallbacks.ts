@@ -25,9 +25,9 @@ export const siteSettingsFallback = {
 
 export const homePageFallback = {
   hero: {
-    title: 'AI for real life',
+    title: 'AI for real life, taught right',
     subtitle:
-      'Write, create, build and automate the work you already do, with ChatGPT, Claude and the tools around them.',
+      'Write, create, build and automate in minutes what used to take hours, with ChatGPT, Claude and the tools around them.',
     ctaLabel: 'Browse courses',
     ctaLink: '/courses',
   },
