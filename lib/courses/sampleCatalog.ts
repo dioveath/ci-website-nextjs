@@ -7,6 +7,12 @@ const INSTRUCTOR: RawCourse['instructor'] = {
 };
 
 const CATEGORIES = {
+  ai: {
+    id: 'ai',
+    title: 'AI tools',
+    description: 'Practical AI for study, work and code: chat assistants, coding agents and AI that uses your computer.',
+    order: 0,
+  },
   foundations: {
     id: 'foundations',
     title: 'Start here',
@@ -106,6 +112,118 @@ function sampleCourse(input: {
 }
 
 export const sampleCourses: RawCourse[] = [
+  sampleCourse({
+    id: '10',
+    title: 'AI Assistants for Everyday Work',
+    level: 'Beginner',
+    priceNpr: 0,
+    category: 'ai',
+    tagline: 'Use ChatGPT and Claude to write, research and learn faster.',
+    description:
+      'A practical first AI course. You will learn what assistants like ChatGPT, Claude, Gemini and DeepSeek are good at, how to ask for what you need, and how to check their answers before you rely on them.',
+    outcomes: [
+      'Write letters, emails and CVs with ChatGPT and Claude',
+      'Summarise long documents and PDFs in minutes',
+      'Ask clear questions and get better answers',
+      'Check AI answers and keep your private data safe',
+    ],
+    audience: ['Students and office workers new to AI', 'Anyone who has tried ChatGPT but wants to use it well'],
+    lessons: [
+      'What AI assistants can and cannot do',
+      'Getting started with ChatGPT',
+      'Getting started with Claude',
+      'Letters, emails and CVs',
+      'Summarising documents and PDFs',
+      'Research with web search',
+      'Asking good questions',
+      'Checking answers and staying safe',
+    ],
+  }),
+  sampleCourse({
+    id: '11',
+    title: 'AI for Office and Business',
+    level: 'Intermediate',
+    priceNpr: 0,
+    category: 'ai',
+    tagline: 'Put AI to work on spreadsheets, reports, slides and customer messages.',
+    description:
+      'Take AI beyond chat. You will use ChatGPT, Claude and Gemini on real office work: analysing spreadsheets, drafting reports and slides, answering customers and setting up assistants for the tasks you repeat every week.',
+    outcomes: [
+      'Analyse spreadsheets and make charts by asking in plain words',
+      'Draft reports and presentations from your notes',
+      'Set up reusable assistants with Projects and custom GPTs',
+      'Choose between models like DeepSeek, Kimi and Grok for each job',
+    ],
+    audience: ['Office staff, shop owners and accountants', 'Learners who have finished AI Assistants for Everyday Work'],
+    prerequisiteIds: ['10'],
+    lessons: [
+      'Choosing the right AI model',
+      'Spreadsheets and data analysis',
+      'Reports and documents',
+      'Presentations',
+      'Customer messages and social posts',
+      'Projects, GPTs and saved instructions',
+      'Working with files and images',
+      'A weekly AI routine',
+    ],
+  }),
+  sampleCourse({
+    id: '12',
+    title: 'AI Coding with Cursor, Codex and Claude Code',
+    level: 'Advanced',
+    priceNpr: 0,
+    category: 'ai',
+    tagline: 'Build and fix real software with AI coding agents.',
+    description:
+      'Work with AI coding tools the way professional developers do. You will build a website in Cursor, hand whole tasks to Codex and Claude Code, and review what they write so it is safe to publish.',
+    outcomes: [
+      'Set up Cursor, Codex and Claude Code',
+      'Describe a feature clearly enough for an agent to build it',
+      'Review, test and correct AI-written code',
+      'Use Git so every change can be undone',
+    ],
+    audience: ['Learners who have finished Introduction to Programming', 'Developers who want to work faster with AI'],
+    prerequisiteIds: ['7'],
+    lessons: [
+      'How AI coding agents work',
+      'Setting up Cursor',
+      'A website with Cursor',
+      'Git basics for AI work',
+      'Handing tasks to Codex',
+      'Claude Code in the terminal',
+      'Fixing bugs with an agent',
+      'Reviewing and testing AI code',
+      'Publishing your project',
+    ],
+  }),
+  sampleCourse({
+    id: '13',
+    title: 'AI Agents and Computer Use',
+    level: 'Advanced',
+    priceNpr: 0,
+    category: 'ai',
+    tagline: 'Set up agents that handle email, messages and browser tasks for you.',
+    description:
+      'Go from asking AI to letting it act. You will set up OpenClaw and Hermes Agent, connect them to WhatsApp, Telegram and email, let AI work in a browser with computer use, and learn the rules that keep your accounts and data under your control.',
+    outcomes: [
+      'Install and run OpenClaw and Hermes Agent',
+      'Connect an agent to WhatsApp, Telegram and email',
+      'Automate browser tasks with computer use',
+      'Limit what an agent can reach and review what it did',
+    ],
+    audience: ['Learners comfortable with AI chat and basic coding', 'Small business owners who want routine work done for them'],
+    prerequisiteIds: ['12'],
+    lessons: [
+      'From chat to agents',
+      'Installing OpenClaw',
+      'Connecting WhatsApp and Telegram',
+      'Email and calendar tasks',
+      'Hermes Agent and skills',
+      'Scheduled jobs',
+      'Computer use in the browser',
+      'Keeping agents safe',
+    ],
+  }),
   sampleCourse({
     id: '1',
     title: 'Computer Basics',

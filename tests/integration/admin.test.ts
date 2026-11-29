@@ -8,6 +8,7 @@ import { getCourseAccess } from '../../app/courses/actions';
 import { allCourses } from '../../lib/server/catalog';
 import { enrollmentsForCourse, recentOrders } from '../../lib/server/courseAdmin';
 import { listAllUsers } from '../../lib/server/roles';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 const PAID_ID = '2';
 
@@ -91,7 +92,7 @@ describe('course access management', () => {
   });
 
   it('lists the catalog including unlisted courses', async () => {
-    assert.equal((await allCourses()).length, 9);
+    assert.equal((await allCourses()).length, sampleCourses.length);
   });
 });
 

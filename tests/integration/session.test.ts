@@ -9,6 +9,7 @@ import { adminOverview, courseSales } from '../../lib/server/adminStats';
 import { adminAuth } from '../../lib/server/firebaseAdmin';
 import { getAccount } from '../../lib/server/profiles';
 import { SESSION_MAX_AGE_MS, openSession, readSessionCookie } from '../../lib/server/sessionCookie';
+import { sampleCourses } from '../../lib/courses/sampleCatalog';
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
@@ -188,7 +189,7 @@ describe('admin figures', () => {
     );
 
     const sales = await courseSales();
-    assert.equal(sales.length, 9);
+    assert.equal(sales.length, sampleCourses.length);
     const row = (id: string) => sales.find((entry) => entry.course.id === id)!;
     assert.deepEqual([row('2').paidOrders, row('2').revenue], [1, 150000]);
     assert.deepEqual([row('3').paidOrders, row('3').revenue], [1, 50000]);

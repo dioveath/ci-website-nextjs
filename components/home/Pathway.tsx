@@ -13,11 +13,11 @@ const STAGES: Record<CourseLevel, { body: string; lift: string }> = {
     lift: 'lg:mt-40'
   },
   Intermediate: {
-    body: 'Skills for office work and computer exams.',
+    body: 'AI and office skills for work, and computer exam preparation.',
     lift: 'lg:mt-20'
   },
   Advanced: {
-    body: 'Programming, websites and mobile apps.',
+    body: 'Programming, AI coding agents, websites and apps.',
     lift: 'lg:mt-0'
   }
 };
