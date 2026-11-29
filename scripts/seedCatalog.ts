@@ -55,6 +55,7 @@ function courseDoc(course: RawCourse, index: number): Doc {
     slug: slug(course.slug!),
     level: course.level,
     order: index + 1,
+    coverImage: { _type: 'image', _sanityAsset: `image@file://./../public${course.coverImg}` },
     category: course.category?.id ? reference(`courseCategory-${course.category.id}`) : undefined,
     tagline: course.tagline,
     description: course.description,
