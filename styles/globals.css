@@ -237,6 +237,22 @@
   }
 }
 
+@utility marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee 50s linear infinite;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
 @layer base {
     *,
   ::after,

@@ -1,5 +1,6 @@
 import PageShell from '../components/layout/PageShell';
 import Hero from '../components/home/Hero';
+import AiTools from '../components/home/AiTools';
 import Pathway from '../components/home/Pathway';
 import Spotlight from '../components/home/Spotlight';
 import Story from '../components/home/Story';
@@ -16,6 +17,7 @@ export default async function HomePage() {
   return (
     <PageShell>
       <Hero hero={home.hero} stats={home.stats} course={featured} />
+      <AiTools />
       <Pathway courses={courses} />
       <Spotlight course={featured} />
       <Story featureVideoUrl={home.featureVideoUrl} stories={home.stories} />
