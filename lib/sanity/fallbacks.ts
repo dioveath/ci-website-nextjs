@@ -66,7 +66,7 @@ export const homePageFallback = {
     {
       question: 'What will I learn about AI?',
       answer:
-        'How to use ChatGPT, Claude and other assistants for writing and research, how to build software with Cursor, Codex and Claude Code, and how to set up agents like OpenClaw and Hermes that do tasks for you.',
+        'How to use ChatGPT, Claude and other assistants for writing and research, how to make images, videos and voiceovers for your content, how to build software with Cursor, Codex and Claude Code, and how to set up agents like OpenClaw and Hermes that do tasks for you.',
     },
     {
       question: 'Do I need any experience to start?',

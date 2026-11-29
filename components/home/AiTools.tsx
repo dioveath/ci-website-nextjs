@@ -10,15 +10,21 @@ import SectionHeading from '../layout/SectionHeading';
 import { Button } from '../ui/button';
 import { cn } from '../../lib/utils';
 
-const MODELS = [
+const APPS = [
   { name: 'ChatGPT', logo: 'openai' },
   { name: 'Claude', logo: 'claude' },
   { name: 'Gemini', logo: 'gemini' },
+  { name: 'Midjourney', logo: 'midjourney' },
   { name: 'DeepSeek', logo: 'deepseek' },
+  { name: 'Sora', logo: 'sora' },
   { name: 'Kimi', logo: 'kimi' },
+  { name: 'ElevenLabs', logo: 'elevenlabs' },
   { name: 'Grok', logo: 'grok' },
+  { name: 'Kling', logo: 'kling' },
   { name: 'Qwen', logo: 'qwen' },
+  { name: 'Suno', logo: 'suno' },
   { name: 'Mistral', logo: 'mistral' },
+  { name: 'CapCut', logo: 'capcut' },
   { name: 'Meta AI', logo: 'meta' }
 ];
 
@@ -38,6 +44,20 @@ const TOOLS = [
     prompt: 'Here is a 30-page loan agreement. What should I watch out for?',
     reply:
       'Three things stand out:\n• The interest rate is fixed for three years, then follows the bank’s base rate.\n• Paying the loan off early costs a 1% fee.\n• Two missed payments let the bank ask for the full amount.'
+  },
+  {
+    name: 'Nano Banana',
+    logo: 'nano-banana',
+    kind: 'Image creation',
+    prompt: 'Make a YouTube thumbnail for my momo recipe video, bright and easy to read on a phone.',
+    reply: '✓ Made four thumbnail options at 1280×720\n✓ Steaming momos up close, with the title “Perfect Momo in 20 Minutes”\n✓ Checked the text stays readable at phone size'
+  },
+  {
+    name: 'ElevenLabs',
+    logo: 'elevenlabs',
+    kind: 'Voice and dubbing',
+    prompt: 'Turn this script into a Nepali voiceover in my own voice.',
+    reply: '✓ Learned your voice from a one-minute sample\n✓ Recorded the three-minute script in Nepali\n✓ Exported an MP3, plus an English version for your second channel'
   },
   {
     name: 'Codex',
@@ -113,9 +133,9 @@ export default function AiTools() {
                   const { prompt, reply: answer } = TOOLS[script.active];
                   return script.typed > prompt.length + THINKING + answer.length + READING
                     ? { active: (script.active + 1) % TOOLS.length, typed: 0 }
-                    : { active: script.active, typed: script.typed + 2 };
+                    : { active: script.active, typed: script.typed + 4 };
                 }),
-              28
+              50
             )
           : 0;
       },
@@ -133,23 +153,23 @@ export default function AiTools() {
       <SectionHeading
         align="center"
         title="Make AI do the boring parts"
-        description="Learn each tool by using it on real tasks: writing, research, building software and agents that work for you."
+        description="Learn each tool by using it on real tasks: writing, images and video, building software and agents that work for you."
         className="reveal"
       />
 
       <div className="reveal mt-9 overflow-hidden py-3 mask-x-from-85% mask-x-to-100%">
         <div className="marquee flex w-max">
-          {[MODELS, MODELS].map((models, copy) => (
+          {[APPS, APPS].map((apps, copy) => (
             <ul key={copy} aria-hidden={copy > 0} className="flex gap-4 pr-4">
-              {models.map((model) => (
+              {apps.map((app) => (
                 <li
-                  key={model.name}
+                  key={app.name}
                   className="flex items-center gap-3 rounded-2xl bg-card py-2.5 pr-5 pl-2.5 text-card-foreground shadow-card ring-1 ring-foreground/10"
                 >
                   <span className={cn(TILE, 'size-10')}>
-                    <Image src={`/logos/${model.logo}.svg`} alt="" width={24} height={24} className="size-6" />
+                    <Image src={`/logos/${app.logo}.svg`} alt="" width={24} height={24} className="size-6" />
                   </span>
-                  <span className="font-heading font-semibold whitespace-nowrap">{model.name}</span>
+                  <span className="font-heading font-semibold whitespace-nowrap">{app.name}</span>
                 </li>
               ))}
             </ul>
