@@ -21,7 +21,6 @@ export interface RawLesson {
   title?: Maybe<string>;
   type?: Maybe<string>;
   durationSec?: Maybe<number>;
-  isPreview?: Maybe<boolean>;
   video?: Maybe<{ provider?: Maybe<string>; videoUid?: Maybe<string> }>;
 }
 
@@ -110,7 +109,6 @@ function normalizeSections(raw: RawCourse['sections']): CourseSection[] {
         type,
         durationSec:
           typeof lesson.durationSec === 'number' && lesson.durationSec > 0 ? Math.round(lesson.durationSec) : null,
-        isPreview: lesson.isPreview === true,
         video: type === 'video' ? normalizeVideo(lesson.video) : null,
       });
     }

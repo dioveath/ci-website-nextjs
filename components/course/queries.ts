@@ -51,12 +51,12 @@ export function useMyCourses(): Map<CourseId, MyCourseView> {
   return useMemo(() => new Map((data ?? []).map((item) => [item.enrollment.courseId, item])), [data]);
 }
 
-export function useLessonContent(courseId: CourseId, lessonId: LessonId, enabled = true) {
+export function useLessonContent(courseId: CourseId, lessonId: LessonId) {
   const { user, loading: authLoading, getIdToken } = useAuth();
   return useQuery({
     queryKey: [...courseKeys.lesson(courseId, lessonId), viewer(user?.uid)],
     queryFn: async () => unwrap(await getLesson(await getIdToken(), { courseId, lessonId })),
-    enabled: enabled && !authLoading,
+    enabled: !authLoading,
     retry: false,
     refetchOnMount: 'always',
   });

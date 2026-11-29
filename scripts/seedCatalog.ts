@@ -74,7 +74,6 @@ function courseDoc(course: RawCourse, index: number): Doc {
         lessonId: slug(lesson.id!),
         type: lesson.type,
         durationMinutes: Math.round((lesson.durationSec ?? 0) / 60),
-        isPreview: lesson.isPreview,
       })),
     })),
     price: (course.price?.amount ?? 0) / 100,

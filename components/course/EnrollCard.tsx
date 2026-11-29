@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
-import { Award, Infinity as InfinityIcon, Layers, MonitorSmartphone, PlayCircle, type LucideIcon } from 'lucide-react';
+import { Award, Infinity as InfinityIcon, Layers, MonitorSmartphone, type LucideIcon } from 'lucide-react';
 
 import useAuth from '@/lib/auth';
 import queryClient from '@/lib/queryClient';
@@ -11,7 +11,7 @@ import { enrollFree, startCheckout } from '@/app/courses/actions';
 import { errorMessage, unwrap } from '@/lib/actions/result';
 import { followCheckout } from '@/lib/actions/checkout';
 import { formatDuration, formatMoney } from '@/lib/courses/format';
-import { lessonToOpen, previewLesson } from '@/lib/courses/progress';
+import { lessonToOpen } from '@/lib/courses/progress';
 import { cn } from '@/lib/utils';
 import { courseKeys, useCourseAccess } from '@/components/course/queries';
 import ProgressBar from '@/components/course/ProgressBar';
@@ -44,7 +44,6 @@ function inclusions(course: CatalogCourse): Array<{ icon: LucideIcon; label: str
       icon: Layers,
       label: [`${course.totalLessons} ${course.totalLessons === 1 ? 'lesson' : 'lessons'}`, duration].filter(Boolean).join(' · '),
     },
-    ...(course.price && previewLesson(course) ? [{ icon: PlayCircle, label: 'A free preview lesson' }] : []),
     { icon: Award, label: 'Certificate when you finish' },
     { icon: InfinityIcon, label: 'Lifetime access' },
     { icon: MonitorSmartphone, label: 'Learn on a phone or a computer' },

@@ -1,25 +1,19 @@
 import Link from 'next/link';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 import Container from '../layout/Container';
 import HeroScene from './HeroScene';
 import StatFigure from './StatFigure';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
-import { previewLesson } from '../../lib/courses/progress';
-import type { CatalogCourse } from '../../types/courses';
 
 export default function Hero({
   hero,
-  stats,
-  course
+  stats
 }: {
   hero: typeof homePageFallback.hero;
   stats: typeof homePageFallback.stats;
-  course?: CatalogCourse;
 }) {
-  const preview = course ? previewLesson(course) : null;
-
   return (
     <section className="brand-band relative isolate flex min-h-svh flex-col overflow-hidden arc-bottom">
       <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
@@ -42,9 +36,9 @@ export default function Hero({
             </Link>
           </Button>
           <Button asChild size="xl" variant="on-brand">
-            <Link href={course && preview ? `/courses/${course.id}/learn/${preview.id}` : '/courses'}>
-              <Play />
-              Watch a free lesson
+            <Link href="/courses?category=ai">
+              <Sparkles />
+              Explore AI courses
             </Link>
           </Button>
         </div>

@@ -1,17 +1,15 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Award, ChevronRight, Clock, Layers } from 'lucide-react';
 
-import CoursePreview from '@/components/course/CoursePreview';
 import Section from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatDuration, formatMoney } from '@/lib/courses/format';
-import { previewLesson } from '@/lib/courses/progress';
 import type { CatalogCourse } from '@/types/courses';
 
 export default function CourseHero({ course, enrollAnchor }: { course: CatalogCourse; enrollAnchor: string }) {
   const duration = formatDuration(course.totalDurationSec);
-  const preview = previewLesson(course);
   const facts = [
     { icon: Layers, label: `${course.totalLessons} ${course.totalLessons === 1 ? 'lesson' : 'lessons'}` },
     ...(duration ? [{ icon: Clock, label: `${duration} of content` }] : []),
@@ -45,7 +43,6 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
 
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="on-brand">{course.level}</Badge>
-            {course.price && preview ? <Badge variant="on-brand">Free preview</Badge> : null}
           </div>
 
           <h1 className="text-4xl font-semibold tracking-tight text-on-brand md:text-5xl">{course.title}</h1>
@@ -64,11 +61,6 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
             <Button asChild variant="highlight" size="xl">
               <a href={`#${enrollAnchor}`}>{course.price ? `Enroll for ${formatMoney(course.price)}` : 'Enroll for free'}</a>
             </Button>
-            {preview ? (
-              <Button asChild variant="on-brand" size="xl">
-                <Link href={`/courses/${course.id}/learn/${preview.id}`}>Try a free lesson</Link>
-              </Button>
-            ) : null}
           </div>
 
           {course.instructor ? (
@@ -76,7 +68,9 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
           ) : null}
         </div>
 
-        <CoursePreview course={course} lesson={preview} />
+        <div className="relative aspect-video overflow-hidden rounded-2xl shadow-deep ring-1 ring-on-brand/10">
+          <Image src={course.coverImg} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" priority className="object-cover" />
+        </div>
       </div>
     </Section>
   );

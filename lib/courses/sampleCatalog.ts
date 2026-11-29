@@ -82,7 +82,6 @@ function sampleCourse(input: {
       title,
       type,
       durationSec: (6 + ((index * 7) % 12)) * 60,
-      isPreview: index === 0,
       video: type === 'video' ? { provider: 'placeholder' } : null,
     };
   });

@@ -98,15 +98,6 @@ copy), their 5 categories and instructor, 6 services, the
 re-upload them per course in the Studio (the site falls back to `/courses/course.svg`
 until you do).
 
-**Already have courses from before the switch to digital courses?** Convert
-them (flat lesson list -> sections with stable lesson ids; `durationDays`
-removed) instead of re-importing:
-
-```bash
-pnpm run migrate:digital-courses                 # dry run
-pnpm run migrate:digital-courses --no-dry-run
-```
-
 ### 3. Run the Studio
 
 ```bash
@@ -156,7 +147,7 @@ page.
 
 ## Course content (private dataset)
 
-Course outlines (titles, prices, free previews) are public, but what students
+Course outlines (titles, prices) are public, but what students
 pay for is not. Lesson bodies (article text and video notes) live in a
 **private** dataset that only the website's server reads, after checking the
 student's access.

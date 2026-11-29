@@ -19,7 +19,7 @@ There are no in-person classes, batches, schedules or attendance.
 
 | What | Where | Who can read it | Who writes it |
 |---|---|---|---|
-| Catalog: courses, sections, lesson titles, prices, free-preview flags | Sanity, **public** dataset | Anyone | Editors in the Studio ("Website" workspace) |
+| Catalog: courses, sections, lesson titles, prices | Sanity, **public** dataset | Anyone | Editors in the Studio ("Website" workspace) |
 | Paid lesson content: article text, video notes | Sanity, **private** dataset `course-content` | The website's server only (`SANITY_READ_TOKEN`) | Editors ("Course content" workspace) |
 | Videos | Placeholder file now; Cloudflare Stream later | Served after an access check | — |
 | `orders/{orderId}` | Firestore | The buyer and admins | Server only |
@@ -30,12 +30,11 @@ There are no in-person classes, batches, schedules or attendance.
 A student's journey:
 
 1. **Browse.** `/courses` and `/courses/<id>` are static pages built from the catalog.
-2. **Preview.** Lessons marked "Free preview" open for anyone.
-3. **Enroll.** Free courses: "Enroll for free". Paid courses: "Pay with Khalti" or "Pay with eSewa".
-4. **Pay.** The server creates an `orders` document at the price it reads from Sanity and sends the student to the provider.
-5. **Confirm.** The provider sends the student back to `/api/payments/<provider>/return/<orderId>`. The server asks the provider directly whether the order was paid for the exact amount. If so, it marks the order `paid` and creates an `active` enrollment, both in one transaction.
-6. **Learn.** `/courses/<id>/learn/<lessonId>` plays the video or shows the article. "Mark as complete" (or reaching the end of a video) records progress.
-7. **Certificate.** Completing the last lesson issues a certificate at `/certificates/<id>`, linked from the dashboard and the student's public profile.
+2. **Enroll.** Free courses: "Enroll for free". Paid courses: "Pay with Khalti" or "Pay with eSewa".
+3. **Pay.** The server creates an `orders` document at the price it reads from Sanity and sends the student to the provider.
+4. **Confirm.** The provider sends the student back to `/api/payments/<provider>/return/<orderId>`. The server asks the provider directly whether the order was paid for the exact amount. If so, it marks the order `paid` and creates an `active` enrollment, both in one transaction.
+5. **Learn.** `/courses/<id>/learn/<lessonId>` plays the video or shows the article, for enrolled students only. "Mark as complete" (or reaching the end of a video) records progress.
+6. **Certificate.** Completing the last lesson issues a certificate at `/certificates/<id>`, linked from the dashboard and the student's public profile.
 
 Students find their courses at `/dashboard/courses`, with their certificates, orders and account settings beside them.
 
@@ -58,11 +57,10 @@ Do these in order. Steps 1–3 and 6 change production systems, so do them delib
    ```
    Admins must sign out and back in once to pick up the role.
 4. **Sanity.**
-   - Run the course migration: `cd studio && pnpm run migrate:digital-courses`, then the same with `--no-dry-run`.
    - Create the private dataset: `pnpm exec sanity dataset create course-content --visibility private`.
    - Create a **Viewer** API token and set it as `SANITY_READ_TOKEN`.
    - Deploy the Studio (`pnpm run deploy`). It now has two workspaces.
-   - Review each course: sections, lesson IDs, free previews and price.
+   - Review each course: sections, lesson IDs and price.
 5. **Payments, still in sandbox.** Set `SITE_URL` to the public origin and add `KHALTI_SECRET_KEY` (sandbox key from test-admin.khalti.com). eSewa's sandbox works with its public test merchant. Buy a course end to end with each provider's test accounts.
 6. **Go live.** Set `PAYMENTS_ENV=live`, `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY` and the live `KHALTI_SECRET_KEY`. Redeploy and make one small real purchase per provider.
 
@@ -109,7 +107,6 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 - **Course page** tab: the promise shown under the title, "What you will learn", "Who this course is for", the instructor and the course's questions and answers. Each is optional; the page leaves out whatever is empty.
 - **Category** groups courses by goal on `/courses`. Create categories and instructors once (their own document types) and pick them on each course.
 - **Recommended before this course** builds the learning path: the catalog orders courses by it and each course page links what comes before and after.
-- **Free preview** on a lesson lets anyone open it; the first preview video plays in the course page's hero.
 - **Price** is in rupees. Leave it empty for a free course. Khalti's minimum is Rs 10.
 - **Listed** off: the course stops being sold and disappears from `/courses`. Existing students keep access.
 - **Course ID and Lesson ID** are permanent keys for purchases and progress. Never change them once a course has sold.
@@ -121,10 +118,10 @@ Course content, prices and visibility are edited in the **Sanity Studio**:
 
 - **The browser never writes anything that grants access or records money.** Enrollments, orders, certificates and roles are written only by the server (Firebase Admin SDK). `firestore.rules` denies those writes to every client, admins included.
 - **Every server action is a public endpoint and checks for itself.** It verifies the caller's Firebase ID token (`lib/server/authz.ts`). Admin actions also reject revoked sessions.
-- **Signed-in pages are decided on the server.** Signing in with Google in the browser is traded for an httpOnly session cookie (`POST /api/session`, `lib/server/sessionCookie.ts`), minted only for someone who signed in within the last five minutes. `proxy.ts` redirects a visitor without a valid one before anything renders, and every `/dashboard` and `/admin` page checks again for itself (`lib/server/session.ts`); admin pages also check that the session has not been revoked. The cookie is only for rendering pages: actions still verify the ID token they are handed.
+- **Signed-in pages are decided on the server.** Signing in with Google in the browser is traded for an httpOnly session cookie (`POST /api/session`, `lib/server/sessionCookie.ts`), minted only for someone who signed in within the last five minutes. `proxy.ts` redirects a visitor without a valid one before anything renders, and every `/dashboard`, `/admin` and lesson page checks again for itself (`lib/server/session.ts`); admin pages also check that the session has not been revoked. The cookie is only for rendering pages: actions still verify the ID token they are handed.
 - **Roles live only in the `admin` custom claim.** The `roles` field on a profile is a display copy written by the server.
 - **The server decides prices.** The amount comes from Sanity (bypassing the CDN) when the order is created. It is stored on the order, and payment confirmation checks the provider's amount against it.
-- **Paid content stays private.** It is never in the public Sanity dataset. Lesson content is returned only after the access check. Free previews are the exception, by design.
+- **Paid content stays private.** It is never in the public Sanity dataset. Lesson pages and their content open only to enrolled students and admins.
 - **Contact details are private.** Email, phone and address are in `ci_users/{uid}/private/contact`, readable by the user and admins only. Public profiles hold names and photos.
 - **No sample-catalog fallback once Sanity is configured.** Course lookups do not fall back to the bundled sample catalog, so a Sanity outage can never sell sample courses at sample prices.
 
@@ -201,7 +198,7 @@ app/admin/                          admin: overview, orders, enrollments, course
 components/console/                 the shell and pieces both dashboards are built from
 scripts/admin.ts                    admin CLI (roles, user migration)
 firestore.rules                     production rules (tested)
-studio/                             Sanity schemas, migration, two workspaces
+studio/                             Sanity schemas, two workspaces
 ```
 
 ---

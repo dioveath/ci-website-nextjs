@@ -11,8 +11,7 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "import-seed": "sanity dataset import ../seed/seed.ndjson production",
-    "import-content-seed": "sanity dataset import ../seed/course-content.ndjson course-content",
-    "migrate:digital-courses": "sanity migration run digital-courses"
+    "import-content-seed": "sanity dataset import ../seed/course-content.ndjson course-content"
   },
   "dependencies": {
     "@sanity/vision": "^6.23.0",

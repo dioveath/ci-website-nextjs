@@ -19,8 +19,7 @@ import { sampleCourses } from '../../lib/courses/sampleCatalog';
 const FREE = normalizeCourse(sampleCourses.find((course) => course.id === '1'))!;
 const PAID = normalizeCourse(sampleCourses.find((course) => course.id === '2'))!;
 const lessons = allLessons(FREE);
-const preview = lessons.find((lesson) => lesson.isPreview)!;
-const locked = lessons.find((lesson) => !lesson.isPreview && lesson.type === 'video')!;
+const video = lessons.find((lesson) => lesson.type === 'video')!;
 const article = lessons.find((lesson) => lesson.type === 'article')!;
 
 let alice: string;
@@ -43,20 +42,20 @@ function expectError<T>(result: { ok: boolean; error?: string } & T, code: strin
 }
 
 describe('lesson access', () => {
-  it('opens free previews to everyone and nothing else', async () => {
-    const open = await getLesson(null, { courseId: FREE.id, lessonId: preview.id });
-    assert.ok(open.ok);
-    assert.equal(open.data.type, 'video');
-    assert.ok(open.data.type === 'video' && open.data.playback.isPlaceholder);
+  it('opens lessons to enrolled students only', async () => {
+    expectError(await getLesson(null, { courseId: FREE.id, lessonId: video.id }), 'unauthenticated');
+    expectError(await getLesson('not-a-token', { courseId: FREE.id, lessonId: video.id }), 'unauthenticated');
+    expectError(await getLesson(alice, { courseId: FREE.id, lessonId: video.id }), 'not_enrolled');
 
-    expectError(await getLesson(null, { courseId: FREE.id, lessonId: locked.id }), 'unauthenticated');
-    expectError(await getLesson(alice, { courseId: FREE.id, lessonId: locked.id }), 'not_enrolled');
-    expectError(await getLesson('not-a-token', { courseId: FREE.id, lessonId: locked.id }), 'unauthenticated');
+    assert.ok((await enrollFree(alice, { courseId: FREE.id })).ok);
+    const open = await getLesson(alice, { courseId: FREE.id, lessonId: video.id });
+    assert.ok(open.ok);
+    assert.ok(open.data.type === 'video' && open.data.playback.isPlaceholder);
   });
 
   it('rejects unknown and malformed ids', async () => {
     expectError(await getLesson(alice, { courseId: FREE.id, lessonId: 'no-such-lesson' }), 'not_found');
-    expectError(await getLesson(alice, { courseId: 'Bad_Id', lessonId: preview.id }), 'invalid');
+    expectError(await getLesson(alice, { courseId: 'Bad_Id', lessonId: video.id }), 'invalid');
     expectError(await getLesson(alice, { courseId: FREE.id, lessonId: '../x' }), 'invalid');
     expectError(await getCourseAccess(alice, 'missing-course'), 'not_found');
   });
@@ -89,8 +88,8 @@ describe('free enrollment', () => {
     assert.ok(access.ok && access.data.hasAccess);
     assert.equal(access.data.resumeLessonId, lessons[0].id);
 
-    const video = await getLesson(alice, { courseId: FREE.id, lessonId: locked.id });
-    assert.ok(video.ok);
+    const watched = await getLesson(alice, { courseId: FREE.id, lessonId: video.id });
+    assert.ok(watched.ok);
     const text = await getLesson(alice, { courseId: FREE.id, lessonId: article.id });
     assert.ok(text.ok);
     assert.equal(text.data.type, 'article');
@@ -98,7 +97,7 @@ describe('free enrollment', () => {
     const stored = await adminDb().doc(`enrollments/${FREE.id}_alice`).get();
     assert.equal(stored.data()?.lastLessonId, article.id);
 
-    expectError(await getLesson(bob, { courseId: FREE.id, lessonId: locked.id }), 'not_enrolled');
+    expectError(await getLesson(bob, { courseId: FREE.id, lessonId: video.id }), 'not_enrolled');
   });
 });
 
@@ -148,7 +147,7 @@ describe('progress and certificates', () => {
     await enrollFree(alice, { courseId: FREE.id });
     await adminDb().doc(`enrollments/${FREE.id}_alice`).update({ status: 'revoked' });
 
-    expectError(await getLesson(alice, { courseId: FREE.id, lessonId: locked.id }), 'not_enrolled');
+    expectError(await getLesson(alice, { courseId: FREE.id, lessonId: video.id }), 'not_enrolled');
     const access = await getCourseAccess(alice, FREE.id);
     assert.ok(access.ok && !access.data.hasAccess && access.data.enrollment?.status === 'revoked');
     assert.equal((await myCourses('alice')).length, 0);

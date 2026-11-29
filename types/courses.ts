@@ -31,7 +31,6 @@ export interface LessonSummary {
   title: string;
   type: LessonType;
   durationSec: number | null;
-  isPreview: boolean;
   video: VideoSource | null;
 }
 

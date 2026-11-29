@@ -24,7 +24,6 @@ const courseProjection = `{
       title,
       "type": coalesce(type, "video"),
       "durationSec": durationMinutes * 60,
-      "isPreview": coalesce(isPreview, false),
       "video": select(
         type == "article" => null,
         defined(videoUid) => { "provider": "cloudflare", videoUid },

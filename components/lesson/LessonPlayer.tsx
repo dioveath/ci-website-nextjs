@@ -3,14 +3,12 @@
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
-import { Lock, Sparkles } from 'lucide-react';
 
 import PortableBody from '@/components/blog/PortableBody';
 import Curriculum from '@/components/course/Curriculum';
 import LessonVideo from '@/components/course/LessonVideo';
 import { courseKeys, useCourseAccess, useLessonContent } from '@/components/course/queries';
 import CourseComplete from '@/components/lesson/CourseComplete';
-import EnrollPrompt from '@/components/lesson/EnrollPrompt';
 import LessonHeader from '@/components/lesson/LessonHeader';
 import LessonNav from '@/components/lesson/LessonNav';
 import UpNext from '@/components/lesson/UpNext';
@@ -18,12 +16,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Skeleton } from '@/components/ui/skeleton';
 import useAuth from '@/lib/auth';
 import queryClient from '@/lib/queryClient';
-import { ActionResultError, errorMessage, unwrap } from '@/lib/actions/result';
+import { errorMessage, unwrap } from '@/lib/actions/result';
 import { adjacentLessons, findLesson } from '@/lib/courses/progress';
 import { completeLesson } from '@/app/courses/actions';
 import type { CatalogCourse, CertificateId, LessonId } from '@/types/courses';
-
-const LOCKED_ERRORS = new Set(['not_enrolled', 'unauthenticated']);
 
 export default function LessonPlayer({
   course,
@@ -35,7 +31,7 @@ export default function LessonPlayer({
   nextCourses: CatalogCourse[];
 }) {
   const router = useRouter();
-  const { user, getIdToken, loginWithGoogle } = useAuth();
+  const { getIdToken } = useAuth();
   const { access, completed } = useCourseAccess(course.id);
   const content = useLessonContent(course.id, lessonId);
 
@@ -48,7 +44,6 @@ export default function LessonPlayer({
   const { previous, next } = adjacentLessons(course, lessonId);
   const enrolled = access?.hasAccess ?? false;
   const done = completed.has(lessonId);
-  const locked = content.error instanceof ActionResultError && LOCKED_ERRORS.has(content.error.code);
   const certificateId = earned ?? (done && !next ? access?.enrollment?.certificateId ?? null : null);
 
   const openNext = useCallback(() => {
@@ -106,14 +101,6 @@ export default function LessonPlayer({
 
             {content.isPending ? (
               <Skeleton className="aspect-video w-full" />
-            ) : locked ? (
-              <EnrollPrompt
-                course={course}
-                icon={Lock}
-                title={`This lesson is part of ${course.title}`}
-                signedIn={!!user}
-                onSignIn={() => loginWithGoogle()}
-              />
             ) : content.error ? (
               <p role="alert" className="text-destructive">
                 {errorMessage(content.error)}
@@ -129,19 +116,7 @@ export default function LessonPlayer({
               </h1>
             </header>
 
-            {ended && next && (enrolled || next.isPreview) ? (
-              <UpNext lesson={next} onContinue={openNext} onCancel={() => setEnded(false)} />
-            ) : null}
-
-            {ended && !enrolled && !(next?.isPreview ?? false) ? (
-              <EnrollPrompt
-                course={course}
-                icon={Sparkles}
-                title="Enjoyed the preview? Keep going"
-                signedIn={!!user}
-                onSignIn={() => loginWithGoogle()}
-              />
-            ) : null}
+            {ended && next ? <UpNext lesson={next} onContinue={openNext} onCancel={() => setEnded(false)} /> : null}
 
             {content.data?.type === 'article' ? (
               content.data.body ? (

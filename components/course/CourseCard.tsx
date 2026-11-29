@@ -6,7 +6,7 @@ import ProgressBar from './ProgressBar';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardFooter } from '../ui/card';
 import { formatDuration, formatMoney } from '../../lib/courses/format';
-import { allLessons, previewLesson } from '../../lib/courses/progress';
+import { allLessons } from '../../lib/courses/progress';
 import { cn } from '../../lib/utils';
 import type { CatalogCourse, MyCourseView } from '../../types/courses';
 
@@ -51,7 +51,6 @@ export default function CourseCard({
                     <FileText className="size-4 shrink-0 text-primary" aria-hidden />
                   )}
                   <span className="truncate">{lesson.title}</span>
-                  {lesson.isPreview ? <Badge variant="highlight">Free</Badge> : null}
                 </span>
               ))}
               {lessons > lessonPeek.length ? (
@@ -66,7 +65,6 @@ export default function CourseCard({
             <div className="flex w-full items-center justify-between gap-2">
               <span className="flex flex-wrap items-center gap-2">
                 <Badge variant="highlight">{course.level}</Badge>
-                {!owned && course.price && previewLesson(course) ? <Badge variant="secondary">Free preview</Badge> : null}
               </span>
               {owned ? (
                 <Badge>{finished ? 'Completed' : 'Enrolled'}</Badge>

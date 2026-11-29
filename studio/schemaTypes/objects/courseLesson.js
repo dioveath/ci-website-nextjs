@@ -1,11 +1,7 @@
 import { defineField, defineType } from 'sanity';
 
-// Keep in sync with lib/courses/ids.ts.
 const LESSON_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,95}$/;
 
-// The public outline of one lesson. Its paid body (article text or video
-// notes) is a `lessonContent` document in the private "course content"
-// workspace, matched by courseId + lessonId.
 export default defineType({
   name: 'courseLesson',
   title: 'Lesson',
@@ -51,13 +47,6 @@ export default defineType({
       validation: (rule) => rule.min(0),
     }),
     defineField({
-      name: 'isPreview',
-      title: 'Free preview',
-      type: 'boolean',
-      initialValue: false,
-      description: 'Anyone can open this lesson without buying the course.',
-    }),
-    defineField({
       name: 'videoUid',
       title: 'Cloudflare Stream video ID',
       type: 'string',
@@ -67,12 +56,10 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: 'title', type: 'type', isPreview: 'isPreview', minutes: 'durationMinutes' },
-    prepare: ({ title, type, isPreview, minutes }) => ({
+    select: { title: 'title', type: 'type', minutes: 'durationMinutes' },
+    prepare: ({ title, type, minutes }) => ({
       title,
-      subtitle: [type, minutes ? `${minutes} min` : null, isPreview ? 'free preview' : null]
-        .filter(Boolean)
-        .join(' · '),
+      subtitle: [type, minutes ? `${minutes} min` : null].filter(Boolean).join(' · '),
     }),
   },
 });

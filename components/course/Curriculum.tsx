@@ -20,7 +20,6 @@ function LessonRow({
   open,
   done,
   current,
-  showPreviewTag,
   compact,
 }: {
   courseId: string;
@@ -28,7 +27,6 @@ function LessonRow({
   open: boolean;
   done: boolean;
   current: boolean;
-  showPreviewTag: boolean;
   compact: boolean;
 }) {
   const Icon = done ? CircleCheck : lesson.type === 'article' ? FileText : CirclePlay;
@@ -45,9 +43,6 @@ function LessonRow({
         {lesson.title}
         {done ? <span className="sr-only"> (completed)</span> : null}
       </span>
-      {showPreviewTag ? (
-        <span className="shrink-0 text-xs font-semibold tracking-wide text-primary uppercase">Preview</span>
-      ) : null}
       {!compact && lesson.durationSec ? (
         <span className="shrink-0 tabular-nums text-muted-foreground">{formatDuration(lesson.durationSec)}</span>
       ) : null}
@@ -113,10 +108,9 @@ export default function Curriculum({
                     key={lesson.id}
                     courseId={course.id}
                     lesson={lesson}
-                    open={hasAccess || lesson.isPreview}
+                    open={hasAccess}
                     done={completed.has(lesson.id)}
                     current={lesson.id === currentLessonId}
-                    showPreviewTag={lesson.isPreview && !hasAccess}
                     compact={compact}
                   />
                 ))}

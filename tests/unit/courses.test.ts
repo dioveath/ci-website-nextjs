@@ -7,7 +7,6 @@ import {
   findLesson,
   isCourseComplete,
   lessonToOpen,
-  previewLesson,
   resumeLessonId,
   summarizeProgress,
 } from '../../lib/courses/progress';
@@ -25,7 +24,7 @@ const course = normalizeCourse({
       key: 's1',
       title: 'Basics',
       lessons: [
-        { id: 'intro', title: 'Intro', isPreview: true, durationSec: 300 },
+        { id: 'intro', title: 'Intro', durationSec: 300 },
         { id: 'html', title: 'HTML', durationSec: 600 },
       ],
     },
@@ -215,7 +214,7 @@ describe('sample catalog', () => {
     for (const item of sample) {
       assert.ok(item.tagline && item.description && item.category && item.instructor, item.title);
       assert.ok(item.outcomes.length >= 3 && item.audience.length >= 2 && item.faqs.length >= 3, item.title);
-      assert.ok(item.totalLessons >= 5 && item.sections[0].lessons[0].isPreview, item.title);
+      assert.ok(item.totalLessons >= 5, item.title);
     }
   });
 
@@ -226,11 +225,6 @@ describe('sample catalog', () => {
 });
 
 describe('entry points into a course', () => {
-  it('finds the free preview, if there is one', () => {
-    assert.equal(previewLesson(course)?.id, 'intro');
-    assert.equal(previewLesson(normalizeCourse({ id: 'closed', title: 'Closed', sections: [{ lessons: [{ id: 'a', title: 'A' }] }] })!), null);
-  });
-
   it('opens the lesson to resume, else the first, else nothing', () => {
     assert.equal(lessonToOpen(course, 'css')?.id, 'css');
     assert.equal(lessonToOpen(course, null)?.id, 'intro');

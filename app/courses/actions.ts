@@ -32,17 +32,10 @@ import type {
   PaymentProvider,
 } from '../../types/courses';
 
-/*
- * Student-facing course actions. The first argument is always the caller's
- * Firebase ID token (or null where signing in is optional); every action
- * verifies it and checks access itself.
- */
-
 function asStudent(caller: Caller): Student {
   return { uid: caller.uid, name: caller.name, email: caller.email };
 }
 
-/** What the current visitor can do with a course. Anonymous callers get "no access". */
 export async function getCourseAccess(
   idToken: string | null,
   courseId: CourseId
@@ -51,14 +44,11 @@ export async function getCourseAccess(
     const course = await requireCourse(courseId);
     const caller = await optionalCaller(idToken);
     if (!caller) return describeAccess(course, null, null);
-    // Settle any checkout for this course first, so a student who paid and
-    // closed the tab sees their access as soon as they come back.
     const pendingOrderId = course.price ? await reconcilePendingOrders(caller.uid, course.id) : null;
     return describeAccess(course, await getEnrollment(course.id, caller.uid), caller.uid, pendingOrderId);
   });
 }
 
-/** Starts paying for a course. The browser follows the returned redirect. */
 export async function startCheckout(
   idToken: string,
   input: { courseId: CourseId; provider: PaymentProvider }
@@ -79,10 +69,6 @@ export async function enrollFree(idToken: string, input: { courseId: CourseId })
   });
 }
 
-/**
- * The content of one lesson. Free-preview lessons are open to everyone;
- * the rest need an active enrollment. Admins can open everything, to review.
- */
 export async function getLesson(
   idToken: string | null,
   input: { courseId: CourseId; lessonId: LessonId }
@@ -94,17 +80,13 @@ export async function getLesson(
     if (!found) fail('not_found', 'This lesson does not exist.');
     const { lesson } = found;
 
-    const caller = await optionalCaller(idToken);
-    const enrollment = caller ? await getEnrollment(course.id, caller.uid) : null;
+    const caller = await requireCaller(idToken);
+    const enrollment = await getEnrollment(course.id, caller.uid);
     const enrolled = hasActiveAccess(enrollment);
-
-    if (!lesson.isPreview && !enrolled && !caller?.isAdmin) {
-      if (!caller) fail('unauthenticated', 'Sign in and enroll to open this lesson.');
-      fail('not_enrolled', 'Enroll in this course to open this lesson.');
-    }
+    if (!enrolled && !caller.isAdmin) fail('not_enrolled', 'Enroll in this course to open this lesson.');
 
     if (enrolled && enrollment?.lastLessonId !== lesson.id) {
-      await rememberLesson(course.id, caller!.uid, lesson.id);
+      await rememberLesson(course.id, caller.uid, lesson.id);
     }
 
     const body = await getLessonBody(course.id, lesson.id);

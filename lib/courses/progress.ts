@@ -6,7 +6,6 @@ import type {
   ProgressSummary,
 } from '../../types/courses';
 
-/** Any progress map: the Firestore one (Timestamps) or its serialised form. */
 type ProgressMap = Partial<Record<LessonId, unknown>>;
 
 export function allLessons(course: Pick<CatalogCourse, 'sections'>): LessonSummary[] {
@@ -40,10 +39,6 @@ export function adjacentLessons(
   };
 }
 
-/**
- * Only lessons that are still in the course count, so removing a lesson in
- * the Studio never leaves a student stuck below 100%.
- */
 export function summarizeProgress(
   course: Pick<CatalogCourse, 'sections'>,
   progress: ProgressMap | undefined
@@ -66,10 +61,6 @@ export function isCourseComplete(
   return total > 0 && completed === total;
 }
 
-/**
- * Where "Continue" should take the student: the first lesson they have not
- * completed, or, once everything is done, the last lesson they opened.
- */
 export function resumeLessonId(
   course: Pick<CatalogCourse, 'sections'>,
   progress: ProgressMap | undefined,
@@ -81,10 +72,6 @@ export function resumeLessonId(
   if (firstIncomplete) return firstIncomplete.id;
   const last = lastLessonId && lessons.find((lesson) => lesson.id === lastLessonId);
   return last ? last.id : lessons[0].id;
-}
-
-export function previewLesson(course: Pick<CatalogCourse, 'sections'>): LessonSummary | null {
-  return allLessons(course).find((lesson) => lesson.isPreview) ?? null;
 }
 
 export function lessonToOpen(
