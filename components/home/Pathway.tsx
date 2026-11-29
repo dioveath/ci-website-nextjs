@@ -9,15 +9,15 @@ import { COURSE_LEVELS, type CatalogCourse, type CourseLevel } from '../../types
 
 const STAGES: Record<CourseLevel, { body: string; lift: string }> = {
   Beginner: {
-    body: 'Switch on, type, save and get online. No experience needed.',
+    body: 'For people new to computers. No experience needed.',
     lift: 'lg:mt-40'
   },
   Intermediate: {
-    body: 'Office tools, accounting and exam preparation for real work.',
+    body: 'Skills for office work and computer exams.',
     lift: 'lg:mt-20'
   },
   Advanced: {
-    body: 'Write programs, publish websites and ship mobile apps.',
+    body: 'Programming, websites and mobile apps.',
     lift: 'lg:mt-0'
   }
 };
@@ -34,8 +34,8 @@ export default function Pathway({ courses }: { courses: CatalogCourse[] }) {
     <Section className="aurora relative isolate overflow-hidden">
       <SectionHeading
         align="center"
-        title="One climb, three camps"
-        description="Every course builds on the one before it. Start at the bottom and keep going as far as you want, at your own pace."
+        title="Beginner to advanced"
+        description="Courses are grouped by level. Start at Beginner and move up when you're ready."
         className="reveal"
       />
 

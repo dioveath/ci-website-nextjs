@@ -11,7 +11,7 @@ import { formatDuration } from '../../lib/courses/format';
 import { previewLesson } from '../../lib/courses/progress';
 import type { CatalogCourse } from '../../types/courses';
 
-const STEPS = ['Sign in with Google', 'Enrol in one tap', 'Learn at your own pace'];
+const STEPS = ['Sign in with Google', 'Enroll in the course', 'Watch the first lesson'];
 
 export default function Spotlight({ course }: { course?: CatalogCourse }) {
   if (!course) return null;
@@ -24,7 +24,7 @@ export default function Spotlight({ course }: { course?: CatalogCourse }) {
       <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
         <div className="reveal flex flex-col items-start gap-8">
           <SectionHeading
-            title={`Your first step: ${course.title}`}
+            title={`Start with ${course.title}`}
             description={course.tagline ?? course.description}
           />
           <CheckList items={course.outcomes} />
@@ -43,7 +43,7 @@ export default function Spotlight({ course }: { course?: CatalogCourse }) {
           </ol>
           <Button asChild size="xl">
             <Link href={`/courses/${course.id}`}>
-              Start {course.title}
+              View the course
               <ArrowRight />
             </Link>
           </Button>

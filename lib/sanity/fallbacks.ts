@@ -25,10 +25,10 @@ export const siteSettingsFallback = {
 
 export const homePageFallback = {
   hero: {
-    title: 'From your first click to your first app',
+    title: 'Learn computers online, for free',
     subtitle:
-      'Free, self-paced computer courses from Charicha Institute. Start with the very basics and climb all the way to programming, on any device, whenever it suits you.',
-    ctaLabel: 'Browse free courses',
+      'Video lessons from Charicha Institute, from the basics to programming. Watch on your phone or computer, any time.',
+    ctaLabel: 'Browse courses',
     ctaLink: '/courses',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
@@ -36,48 +36,42 @@ export const homePageFallback = {
   stories: [
     {
       title: 'How it all started',
-      body: 'Charicha Institute began in a garage, with a group of friends and a pile of computer parts. Years of hard work later, this is the story of how it grew.',
+      body: 'The story of how a garage project became Charicha Institute.',
       videoUrl: 'https://www.youtube.com/watch?v=ymth0TSHuvU&t=1s',
     },
     {
       title: 'Moments at Charicha Institute',
-      body: 'Learning here is more than lessons. We celebrate festivals and spend evenings together as one team. Thank you to Madan Gurung for a wonderful evening.',
+      body: 'Celebrating festivals and spending evenings together. Thanks to Madan Gurung for a great evening.',
       videoUrl: 'https://www.youtube.com/watch?v=32mWaj4o6Z4',
     },
   ],
   appPromo: {
-    title: 'Take your lessons with you',
-    subtitle:
-      'Get the Charicha Institute app on Google Play and keep learning from your phone.',
+    title: 'Our Android apps',
+    subtitle: 'Find the Charicha Institute apps on Google Play.',
     ctaLabel: 'Get it on Google Play',
     badgeLink:
       'https://play.google.com/store/apps/dev?id=8427452924742673238&hl=en&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1',
   },
   faqs: [
     {
-      question: 'Are the courses online or in person?',
-      answer:
-        'Online. Every course is digital and self-paced, so there are no class times to attend and you can study from anywhere.',
+      question: 'Are the courses online?',
+      answer: 'Yes. Lessons are videos you can watch any time, so there are no classes to attend.',
     },
     {
       question: 'Do I need any experience to start?',
-      answer:
-        'No. The beginner courses start from the very basics, and every course shows its level so you can pick the one that fits where you are now.',
+      answer: 'No. Beginner courses start from scratch, and every course shows its level.',
     },
     {
-      question: 'How do I enrol?',
-      answer:
-        'Sign in with your Google account, open the course you want and enrol from its page.',
+      question: 'How do I enroll?',
+      answer: 'Sign in with Google, open a course and choose Enroll.',
     },
     {
       question: 'Can I learn on my phone?',
-      answer:
-        'Yes. The site works in any modern browser on a phone, tablet or computer.',
+      answer: 'Yes. The site works in any modern browser on a phone, tablet or computer.',
     },
     {
-      question: 'What if I get stuck or have a question?',
-      answer:
-        'Send us a message from the contact page, or call or email us. A real person from our team will get back to you.',
+      question: 'What if I have a question?',
+      answer: "Send us a message from the contact page, or call or email us, and we'll get back to you.",
     },
   ],
 };
@@ -99,27 +93,27 @@ export const contactPageFallback = {
 
 export const servicesFallback = [
   {
-    title: 'Computer training courses',
-    description: 'Self-paced courses from your very first click to programming, with a certificate when you finish.'
+    title: 'Computer courses',
+    description: 'Video courses from the basics to programming, with a certificate when you finish.'
   },
   {
     title: 'Exam preparation',
-    description: 'Structured preparation for computer operator and Lok Sewa examinations, with plenty of practice questions.'
+    description: 'Preparation for computer operator and Lok Sewa exams.'
   },
   {
     title: 'Computer repair and maintenance',
-    description: 'Hardware and software repairs, upgrades and regular servicing for computers, laptops and printers.'
+    description: 'Hardware and software repairs, upgrades and servicing for computers, laptops and printers.'
   },
   {
     title: 'Network and security setup',
-    description: 'Office and school networks set up properly and kept safe from viruses, intruders and data loss.'
+    description: 'Office and school networks, set up and protected against viruses and data loss.'
   },
   {
     title: 'Web design and development',
-    description: 'Websites designed, built and published for local businesses, schools and organisations.'
+    description: 'Websites designed, built and published for businesses, schools and organizations.'
   },
   {
     title: 'Data recovery and backup',
-    description: 'Lost files recovered from failing drives, and backups set up so it does not happen again.'
+    description: "Files recovered from failing drives, and backups set up so you don't lose them again."
   }
 ];

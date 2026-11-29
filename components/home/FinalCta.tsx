@@ -15,20 +15,20 @@ export default function FinalCta({ appPromo }: { appPromo: typeof homePageFallba
 
         <div className="flex flex-col items-start gap-6 lg:col-span-3 lg:py-20">
           <h2 className="text-4xl font-semibold tracking-tighter text-on-brand md:text-6xl">
-            Your first lesson is free. It is waiting.
+            Start your first course today
           </h2>
           <p className="max-w-xl text-lg text-on-brand-muted">
-            Pick a course and begin today, or send us a message and we will help you find the one that fits.
+            Not sure which course to pick? Send us a message and we&apos;ll help you choose.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="xl" variant="highlight">
               <Link href="/courses">
-                Find your course
+                Browse courses
                 <ArrowRight />
               </Link>
             </Button>
             <Button asChild size="xl" variant="on-brand">
-              <Link href="/contact">Talk to us</Link>
+              <Link href="/contact">Contact us</Link>
             </Button>
           </div>
 

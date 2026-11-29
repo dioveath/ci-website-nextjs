@@ -46,7 +46,7 @@ function inclusions(course: CatalogCourse): Array<{ icon: LucideIcon; label: str
     },
     ...(course.price && previewLesson(course) ? [{ icon: PlayCircle, label: 'A free preview lesson' }] : []),
     { icon: Award, label: 'Certificate when you finish' },
-    { icon: InfinityIcon, label: 'Lifetime access, at your own pace' },
+    { icon: InfinityIcon, label: 'Lifetime access' },
     { icon: MonitorSmartphone, label: 'Learn on a phone or a computer' },
   ];
 }

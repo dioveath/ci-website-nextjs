@@ -10,7 +10,7 @@ const CATEGORIES = {
   foundations: {
     id: 'foundations',
     title: 'Start here',
-    description: 'New to computers? Begin with the essentials and build confidence step by step.',
+    description: 'The basics of using a computer, for complete beginners.',
     order: 1,
   },
   office: {

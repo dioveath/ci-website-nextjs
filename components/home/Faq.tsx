@@ -14,13 +14,10 @@ export default function Faq({ faqs }: { faqs: FaqItem[] }) {
     <Section tone="muted">
       <div className="grid gap-10 lg:grid-cols-3 lg:gap-16">
         <div className="reveal flex flex-col items-start gap-6">
-          <SectionHeading
-            title="Good to know before you start"
-            description="The things people ask us most. If yours is not here, we are happy to answer it."
-          />
+          <SectionHeading title="Frequently asked questions" />
           <Button asChild variant="outline" size="lg">
             <Link href="/contact">
-              Ask us anything
+              Ask a question
               <ArrowRight />
             </Link>
           </Button>
