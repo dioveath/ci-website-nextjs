@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 
 import Logo from '../brand/Logo';
 import Container from '../layout/Container';
@@ -48,10 +48,9 @@ export default function Footer() {
   const contact = settings.contact ?? {};
 
   const details = [
-    { Icon: Phone, value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, '')}` : undefined },
-    { Icon: Mail, value: contact.email, href: contact.email ? `mailto:${contact.email}` : undefined },
-    { Icon: MapPin, value: contact.address, href: undefined }
-  ].filter((d) => Boolean(d.value));
+    { Icon: Phone, value: contact.phone, href: `tel:${contact.phone?.replace(/[^+\d]/g, '')}` },
+    { Icon: Mail, value: contact.email, href: `mailto:${contact.email}` }
+  ].filter((detail) => detail.value);
 
   return (
     <footer className="border-t bg-muted text-foreground">
@@ -98,13 +97,9 @@ export default function Footer() {
               {details.map(({ Icon, value, href }) => (
                 <li key={value} className="flex items-start gap-2 text-sm text-muted-foreground">
                   <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                  {href ? (
-                    <a href={href} className="transition-colors hover:text-foreground">
-                      {value}
-                    </a>
-                  ) : (
-                    <span>{value}</span>
-                  )}
+                  <a href={href} className="transition-colors hover:text-foreground">
+                    {value}
+                  </a>
                 </li>
               ))}
             </ul>

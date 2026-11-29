@@ -3,11 +3,10 @@ import { sampleCourses } from '../courses/sampleCatalog';
 export const siteSettingsFallback = {
   orgName: 'Charicha Institute',
   footerDescription:
-    'Computer courses from Belbari, Morang since 2015. Learn at your own pace, from your very first click to building your own apps.',
+    'Online computer courses, from the basics to programming. Teaching since 2020.',
   contact: {
     phone: '+977 981-7388966',
     email: 'charichainstitute@gmail.com',
-    address: 'Laxmimarga, Belbari-11, Morang',
   },
   partners: [
     { label: 'Charicha Productions', href: '#' },
@@ -100,10 +99,8 @@ export const navigationFallback = {
 
 export const contactPageFallback = {
   title: 'Contact us',
-  description: 'Send a message, call or visit us in Belbari. A real person from our team will get back to you.',
+  description: 'Questions about a course? Send us a message, or call or email us.',
   contact: siteSettingsFallback.contact,
-  mapEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14263.539457521121!2d87.4492403!3d26.6521686!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xec11a5cb93e0fac1!2sCharicha%20Institute!5e0!3m2!1sen!2suk!4v1672662347634!5m2!1sen!2suk',
 };
 
 export const servicesFallback = [

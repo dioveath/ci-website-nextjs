@@ -7,7 +7,6 @@ export default defineType({
   fields: [
     defineField({ name: 'phone', title: 'Phone', type: 'string' }),
     defineField({ name: 'email', title: 'Email', type: 'string' }),
-    defineField({ name: 'address', title: 'Address', type: 'string' }),
   ],
   preview: {
     select: { title: 'email', subtitle: 'phone' },

@@ -20,7 +20,7 @@ export default function Story({
           <div className="relative aspect-4/5 overflow-hidden rounded-4xl shadow-deep ring-1 ring-foreground/10">
             <Image
               src="/charichatower.jpg"
-              alt="The Charicha Institute building in Belbari"
+              alt="The Charicha Institute building"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover object-bottom"

@@ -12,12 +12,6 @@ export default defineType({
       type: 'text',
       rows: 3,
     }),
-    defineField({ name: 'contact', title: 'Contact', type: 'contactInfo' }),
-    defineField({
-      name: 'mapEmbedUrl',
-      title: 'Google Maps embed URL',
-      type: 'url',
-    }),
   ],
   preview: {
     prepare: () => ({ title: 'Contact Page' }),

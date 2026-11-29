@@ -2,18 +2,10 @@ import { ImageResponse } from 'next/og';
 
 import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
-export const alt = `${SITE_NAME} — computer training in Belbari, Morang`;
+export const alt = `${SITE_NAME} — online computer courses`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/**
- * The default link preview.
- *
- * Values are written out rather than read from styles/globals.css: Satori
- * resolves no CSS variables and supports no external stylesheet, so the only
- * way to use the tokens here would be to inline them. They are the light
- * theme's --brand-from, --brand-to, --on-brand and --highlight.
- */
 export default function Image() {
   return new ImageResponse(
     (

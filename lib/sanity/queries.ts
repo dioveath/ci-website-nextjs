@@ -107,8 +107,7 @@ export const contactPageQuery = groq`
   *[_type == "contactPage"][0]{
     title,
     description,
-    contact,
-    mapEmbedUrl
+    "contact": *[_type == "siteSettings"][0].contact
   }
 `;
 

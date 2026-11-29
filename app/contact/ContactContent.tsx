@@ -1,7 +1,7 @@
 'use client';
 
 import { startTransition, useActionState } from 'react';
-import { CircleCheck, Mail, MapPin, Phone } from 'lucide-react';
+import { CircleCheck, Mail, Phone } from 'lucide-react';
 
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -23,22 +23,21 @@ export default function ContactContent({ page }: { page: typeof contactPageFallb
   const contact = page.contact ?? {};
 
   const details = [
-    { Icon: Phone, label: 'Phone', value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/[\s-]/g, '')}` : undefined },
-    { Icon: Mail, label: 'Email', value: contact.email, href: contact.email ? `mailto:${contact.email}` : undefined },
-    { Icon: MapPin, label: 'Address', value: contact.address, href: undefined }
-  ].filter((detail) => Boolean(detail.value));
+    { Icon: Phone, label: 'Call us', value: contact.phone, href: `tel:${contact.phone?.replace(/[^+\d]/g, '')}` },
+    { Icon: Mail, label: 'Email us', value: contact.email, href: `mailto:${contact.email}` }
+  ].filter((detail) => detail.value);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2">
-      <Card>
+    <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-10">
+      <Card className="lg:col-span-3">
         <CardContent>
           {result?.ok ? (
             <div role="status" className="flex flex-col items-start gap-4 py-10">
               <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
                 <CircleCheck className="size-6" aria-hidden />
               </span>
-              <h2 className="text-2xl font-semibold text-card-foreground">Thank you, your message is on its way</h2>
-              <p className="text-muted-foreground">A real person from our team will reply by email or phone, usually within a day.</p>
+              <h2 className="text-2xl font-semibold text-card-foreground">Thanks, we&apos;ve got your message</h2>
+              <p className="text-muted-foreground">We&apos;ll reply by email, or by phone if you left a number.</p>
             </div>
           ) : (
             <form
@@ -84,43 +83,29 @@ export default function ContactContent({ page }: { page: typeof contactPageFallb
         </CardContent>
       </Card>
 
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold text-foreground">Charicha Institute</h2>
-          <p className="text-muted-foreground">
-            Questions about a course, or not sure where to start? Call, email or visit us in Belbari.
-          </p>
-        </div>
-
-        <ul className="flex flex-col gap-3">
-          {details.map(({ Icon, label, value, href }) => (
-            <li key={label} className="flex items-start gap-3">
-              <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-              <span className="flex flex-col">
-                <span className="text-sm text-muted-foreground">{label}</span>
-                {href ? (
-                  <a href={href} className="text-foreground hover:text-primary">
-                    {value}
-                  </a>
-                ) : (
-                  <span className="text-foreground">{value}</span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        {page.mapEmbedUrl ? (
-          <iframe
-            src={page.mapEmbedUrl}
-            title="Charicha Institute on Google Maps"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-            className="block h-80 w-full rounded-2xl border shadow-card"
-          />
-        ) : null}
-      </div>
+      <ul className="flex flex-col gap-4 lg:col-span-2">
+        {details.map(({ Icon, label, value, href }) => (
+          <li key={label}>
+            <Card interactive>
+              <a href={href} className="group">
+                <CardContent>
+                  <span className="flex items-center gap-4">
+                    <span aria-hidden className="brand-band flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-deep">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-sm text-muted-foreground">{label}</span>
+                      <span className="truncate text-lg font-semibold text-card-foreground transition-colors group-hover:text-primary">
+                        {value}
+                      </span>
+                    </span>
+                  </span>
+                </CardContent>
+              </a>
+            </Card>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

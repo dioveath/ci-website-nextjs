@@ -8,8 +8,7 @@ import ContactContent from './ContactContent';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'Get in touch with Charicha Institute in Belbari, Morang — by phone, email or in person.'
+  description: 'Contact Charicha Institute by phone, email or the contact form.'
 };
 
 export const revalidate = 60;

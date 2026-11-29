@@ -25,7 +25,7 @@ export default async function ServicesPage() {
           level={1}
           tone="brand"
           title="What we can help you with"
-          description="Beyond our courses, the same team repairs computers, builds websites and sets up networks for homes, schools and businesses in Morang."
+          description="As well as teaching, our team repairs computers, builds websites and sets up networks for homes, schools and businesses."
         />
       </Section>
 

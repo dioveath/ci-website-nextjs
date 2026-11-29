@@ -28,7 +28,7 @@ Wired pages / components:
 - [`app/courses/page.tsx`](app/courses/page.tsx) — `getCourses()` (ISR, `revalidate = 60`)
 - [`app/courses/[id]/page.tsx`](app/courses/[id]/page.tsx) — `getCourseById()` (SSG via `generateStaticParams`, `revalidate = 60`)
 - [`app/page.tsx`](app/page.tsx) — `getHomePage()` → hero / stories / app promo / feature video
-- [`app/contact/page.tsx`](app/contact/page.tsx) — `getContactPage()` → title / description / contact / map
+- [`app/contact/page.tsx`](app/contact/page.tsx) — `getContactPage()` → title / description, plus the contact details from site settings
 - [`components/footer/Footer.tsx`](components/footer/Footer.tsx) — global, driven by
   [`useSiteSettings()`](lib/sanity/hooks.ts). It is rendered on every
   page as a client component, so it renders the static fallback on the
