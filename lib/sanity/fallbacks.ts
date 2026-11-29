@@ -25,9 +25,9 @@ export const siteSettingsFallback = {
 
 export const homePageFallback = {
   hero: {
-    title: 'Learn computers online, for free',
+    title: 'Learn AI and computers, free and online',
     subtitle:
-      'Video lessons from Charicha Institute, from the basics to programming. Watch on your phone or computer, any time.',
+      'Practical lessons on ChatGPT, Claude, AI coding tools and agents, alongside computer basics and programming. Watch on your phone or computer, any time.',
     ctaLabel: 'Browse courses',
     ctaLink: '/courses',
   },

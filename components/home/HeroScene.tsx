@@ -95,6 +95,30 @@ const STARS = `
   }
 `;
 
+const NETWORK = `
+  uniform float uTime;
+  uniform float uPixelRatio;
+  uniform vec3 uPeak;
+  uniform vec3 uGlow;
+  attribute vec3 aTarget;
+  attribute float aSeed;
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  void main() {
+    float travel = step(0.01, distance(position, aTarget));
+    float progress = fract(uTime * 0.22 + aSeed);
+    vec3 point = mix(position, aTarget, progress * travel);
+    point.y += sin(uTime * 0.5 + point.x * 0.3) * 0.35;
+
+    vec4 view = modelViewMatrix * vec4(point, 1.0);
+    gl_Position = projectionMatrix * view;
+    gl_PointSize = clamp(mix(90.0, 190.0, travel) / -view.z, 1.8, 6.5) * uPixelRatio;
+    vColor = mix(uPeak, uGlow, travel);
+    vAlpha = mix(0.38 + 0.12 * sin(uTime * 1.5 + aSeed * 40.0), sin(progress * 3.1416), travel);
+  }
+`;
+
 const GLOW = `
   varying vec3 vColor;
   varying float vAlpha;
@@ -154,13 +178,35 @@ export default function HeroScene({ className }: { className?: string }) {
         sky[index * 3 + 2] = -DEPTH - 10 - Math.random() * 60;
       }
 
+      const tiers = [4, 6, 6, 3].map((count, tier) =>
+        Array.from({ length: count }, (_, index) => new Vector3(6 + tier * 6.5, 12 + (index - (count - 1) / 2) * 2.2, -30 - tier * 3))
+      );
+      const links = tiers.slice(1).flatMap((tier, index) => tiers[index].flatMap((from) => tier.map((to) => [from, to])));
+      const network = [
+        ...tiers.flat().flatMap((node) =>
+          Array.from({ length: 18 }, () => Array(2).fill(node.clone().add(new Vector3().randomDirection().multiplyScalar(Math.random() * 0.22))))
+        ),
+        ...links.flatMap(([from, to]) => [
+          ...Array.from({ length: 30 }, (_, step) => Array(2).fill(from.clone().lerp(to, step / 29))),
+          [from, to],
+          [from, to]
+        ])
+      ];
+
       const layers = [
-        { positions: terrain, vertexShader: TERRAIN },
-        { positions: sky, vertexShader: STARS }
-      ].map(({ positions, vertexShader }) => {
+        { vertexShader: TERRAIN, attributes: { position: terrain } },
+        { vertexShader: STARS, attributes: { position: sky } },
+        {
+          vertexShader: NETWORK,
+          attributes: {
+            position: Float32Array.from(network.flatMap(([from]) => from.toArray())),
+            aTarget: Float32Array.from(network.flatMap(([, to]) => to.toArray()))
+          }
+        }
+      ].map(({ vertexShader, attributes }) => {
         const geometry = new BufferGeometry();
-        geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-        geometry.setAttribute('aSeed', new Float32BufferAttribute(Float32Array.from({ length: positions.length / 3 }, Math.random), 1));
+        Object.entries(attributes).forEach(([name, values]) => geometry.setAttribute(name, new Float32BufferAttribute(values, 3)));
+        geometry.setAttribute('aSeed', new Float32BufferAttribute(Float32Array.from({ length: attributes.position.length / 3 }, Math.random), 1));
         return new Points(
           geometry,
           new ShaderMaterial({
