@@ -2,10 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 import { sampleCourses } from '../lib/courses/sampleCatalog';
 import type { RawCourse } from '../lib/courses/catalog';
+import { contactPageFallback, homePageFallback, navigationFallback, servicesFallback, siteSettingsFallback } from '../lib/sanity/fallbacks';
 
 const SEED = 'seed/seed.ndjson';
 const CONTENT_SEED = 'seed/course-content.ndjson';
-const CATALOG_TYPES = new Set(['course', 'courseCategory', 'instructor']);
+const GENERATED_TYPES = new Set(['course', 'courseCategory', 'instructor', 'service', 'siteSettings', 'homePage', 'contactPage', 'navigation']);
 const CONTENT_COURSE_ID = '1';
 
 type Doc = Record<string, unknown> & { _id: string; _type: string };
@@ -13,6 +14,7 @@ type Doc = Record<string, unknown> & { _id: string; _type: string };
 const slug = (current: string) => ({ _type: 'slug', current });
 const reference = (_ref: string, _key?: string) => ({ _type: 'reference', _ref, ...(_key && { _key }) });
 const keyed = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const typed = <T extends object>(_type: string, items: T[]) => items.map((item, index) => ({ _type, _key: `${_type}-${index + 1}`, ...item }));
 
 function distinct<T extends { id?: string | null }>(items: Array<T | null | undefined>): T[] {
   const byId = new Map<string, T>();
@@ -80,6 +82,26 @@ function courseDoc(course: RawCourse, index: number): Doc {
   };
 }
 
+function siteDocs(): Doc[] {
+  const { contact, partners, footerLinks, ...settings } = siteSettingsFallback;
+  const { hero, featureVideoUrl, stories, faqs, appPromo } = homePageFallback;
+  return [
+    ...servicesFallback.map((service, index) => ({ _id: `service-${index + 1}`, _type: 'service', ...service, order: index + 1 })),
+    { _id: 'siteSettings', _type: 'siteSettings', ...settings, contact: { _type: 'contactInfo', ...contact }, partners: typed('navLink', partners) },
+    {
+      _id: 'homePage',
+      _type: 'homePage',
+      hero: { _type: 'hero', ...hero },
+      featureVideoUrl,
+      stories: typed('story', stories),
+      faqs: typed('faq', faqs),
+      appPromo: { _type: 'appPromo', ...appPromo },
+    },
+    { _id: 'contactPage', _type: 'contactPage', title: contactPageFallback.title, description: contactPageFallback.description },
+    { _id: 'navigation', _type: 'navigation', headerLinks: typed('navLink', navigationFallback.headerLinks), footerLinks: typed('navLink', footerLinks) },
+  ];
+}
+
 function contentDocs(): Doc[] {
   const course = sampleCourses.find((candidate) => candidate.id === CONTENT_COURSE_ID);
   return (course?.sections ?? [])
@@ -108,8 +130,8 @@ const kept = readFileSync(SEED, 'utf8')
   .split('\n')
   .filter(Boolean)
   .map((line) => JSON.parse(line) as Doc)
-  .filter((doc) => !CATALOG_TYPES.has(doc._type));
+  .filter((doc) => !GENERATED_TYPES.has(doc._type));
 
-writeFileSync(SEED, ndjson([...categoryDocs(), ...instructorDocs(), ...sampleCourses.map(courseDoc), ...kept]));
+writeFileSync(SEED, ndjson([...categoryDocs(), ...instructorDocs(), ...sampleCourses.map(courseDoc), ...siteDocs(), ...kept]));
 writeFileSync(CONTENT_SEED, ndjson(contentDocs()));
-console.log(`Wrote ${SEED} and ${CONTENT_SEED} from lib/courses/sampleCatalog.ts`);
+console.log(`Wrote ${SEED} and ${CONTENT_SEED} from lib/courses/sampleCatalog.ts and lib/sanity/fallbacks.ts`);
