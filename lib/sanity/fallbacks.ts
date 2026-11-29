@@ -25,9 +25,9 @@ export const siteSettingsFallback = {
 
 export const homePageFallback = {
   hero: {
-    title: 'Learn AI and computers, free and online',
+    title: 'AI for real life',
     subtitle:
-      'Practical lessons on ChatGPT, Claude, AI coding tools and agents, alongside computer basics and programming. Watch on your phone or computer, any time.',
+      'Write, create, build and automate the work you already do, with ChatGPT, Claude and the tools around them.',
     ctaLabel: 'Browse courses',
     ctaLink: '/courses',
   },

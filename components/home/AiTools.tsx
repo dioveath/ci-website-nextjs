@@ -132,7 +132,7 @@ export default function AiTools() {
     <Section className="relative isolate overflow-hidden">
       <SectionHeading
         align="center"
-        title="Put AI to work"
+        title="Make AI do the boring parts"
         description="Learn each tool by using it on real tasks: writing, research, building software and agents that work for you."
         className="reveal"
       />
