@@ -46,6 +46,7 @@ Students find their courses at `/dashboard/courses`, with their certificates, or
 Do these in order. Steps 1–3 and 6 change production systems, so do them deliberately.
 
 1. **Firebase Admin credentials.** In the hosting environment, set `FIREBASE_SERVICE_ACCOUNT`: Firebase Console → Project settings → Service accounts → "Generate new private key", pasted on one line. On Firebase App Hosting or Cloud Run it can be left unset.
+   On Netlify, also set `NODE_OPTIONS=--experimental-require-module`: `firebase-admin` loads the ES-module-only `jose` through `require()`, which Netlify's functions turn off by default, so every signed-in page would fail with `ERR_REQUIRE_ESM`.
 2. **Deploy the Firestore rules.**
    ```bash
    firebase deploy --only firestore:rules --project <project-id>
