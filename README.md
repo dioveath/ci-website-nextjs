@@ -55,3 +55,13 @@ they share test ports. Their ports differ from the development emulators.
 - [Courses](COURSES.md) — access, payments, dashboards, tests and deployment.
 - [Sanity CMS](SANITY.md) — schemas, course content and editorial posts.
 - [Design system](docs/DESIGN-SYSTEM.md) — tokens, components and enforced checks.
+
+## Analytics
+
+Set `NEXT_PUBLIC_POSTHOG_KEY` (and `NEXT_PUBLIC_POSTHOG_HOST` for the EU region)
+to start [PostHog](https://posthog.com) from `instrumentation-client.ts`. It
+records page views, traffic sources and clicks, with no event code in the app:
+build funnels such as home → course page → "Sign in to enroll" → "Notify me when
+seats open" from the autocaptured clicks. The dashboard and admin console carry
+`ph-no-capture`, so their clicks and personal details stay out of recordings.
+The waiting list itself lives in Firestore and is listed at `/admin/waitlist`.

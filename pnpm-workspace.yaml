@@ -12,5 +12,6 @@ overrides:
 allowBuilds:
   '@firebase/util': false
   '@tsparticles/engine': false
+  core-js: false
   esbuild: false
   protobufjs: false

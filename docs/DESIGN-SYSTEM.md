@@ -153,9 +153,9 @@ Four, each scoped in `eslint.config.mjs` with its reason:
   reproduced in its owner's colours or not at all.
 - `app/**/opengraph-image.tsx` may use inline styles. Satori supports neither
   classes nor custom properties.
-- `not-prose` is an allowed class name everywhere, and `toaster` inside
-  `components/ui`. Both are real — one from `@tailwindcss/typography`, one
-  from Sonner — but neither is generated from the theme.
+- `not-prose` and `ph-no-capture` are allowed class names everywhere, and
+  `toaster` inside `components/ui`. All are real — from `@tailwindcss/typography`,
+  PostHog and Sonner — but none is generated from the theme.
 
 ---
 
