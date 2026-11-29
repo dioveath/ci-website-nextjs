@@ -32,12 +32,6 @@ export const homePageFallback = {
     ctaLink: '/courses',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
-  stats: [
-    { value: '10+', label: 'Years teaching in Belbari' },
-    { value: '1,500+', label: 'Students trained' },
-    { value: '100%', label: 'Free to learn' },
-    { value: '24/7', label: 'Online and self-paced' },
-  ],
   featuredCourses: sampleCourses.slice(0, 3),
   stories: [
     {

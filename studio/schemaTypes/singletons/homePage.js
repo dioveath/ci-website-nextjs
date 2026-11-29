@@ -18,14 +18,6 @@ export default defineType({
       of: [{ type: 'story' }],
     }),
     defineField({
-      name: 'stats',
-      title: 'Proof points',
-      description: 'The short trust band under the hero. Three or four reads best.',
-      type: 'array',
-      of: [{ type: 'stat' }],
-      validation: (Rule) => Rule.max(4),
-    }),
-    defineField({
       name: 'featuredCourses',
       title: 'Featured courses',
       description: 'Shown on the home page. Leave empty to fall back to the newest courses.',

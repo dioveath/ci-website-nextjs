@@ -1,9 +1,5 @@
 import groq from 'groq';
 
-// Course projections return the RawCourse shape (lib/courses/catalog.ts);
-// fetchers run every result through normalizeCourse. Prices are stored in the
-// Studio in rupees and returned in paisa. A video lesson with no Cloudflare
-// video uid plays the placeholder video.
 const courseProjection = `{
   "id": courseId,
   "slug": slug.current,
@@ -38,8 +34,6 @@ const courseProjection = `{
   }, [])
 }`;
 
-// The public catalog: unlisted courses are hidden here but still resolvable
-// by id, so students who bought them keep access.
 export const coursesQuery = groq`
   *[_type == "course" && defined(courseId) && coalesce(listed, true)] | order(order asc) ${courseProjection}
 `;
@@ -52,14 +46,12 @@ export const coursesByIdsQuery = groq`
   *[_type == "course" && courseId in $ids] ${courseProjection}
 `;
 
-// Every course, listed or not (admin panel).
 export const allCoursesQuery = groq`
   *[_type == "course" && defined(courseId)] | order(order asc) ${courseProjection}
 `;
 
 export const courseIdsQuery = groq`*[_type == "course" && defined(courseId)].courseId`;
 
-// Private "course content" dataset: the paid body of one lesson.
 export const lessonContentQuery = groq`
   *[_type == "lessonContent" && courseId == $courseId && lessonId == $lessonId][0]{ body }
 `;
@@ -71,7 +63,6 @@ export const servicesQuery = groq`
   }
 `;
 
-// Footer pulls site settings + the footer link list from the navigation doc.
 export const siteSettingsQuery = groq`
   *[_type == "siteSettings"][0]{
     orgName,
@@ -89,13 +80,8 @@ export const homePageQuery = groq`
     hero,
     featureVideoUrl,
     stories,
-    stats,
     faqs,
     appPromo,
-    // Editor-picked featured courses, in the same RawCourse shape as
-    // coursesQuery (getHomePage normalises them), so <CourseCard> needs no
-    // second variant. Falls back to the first three listed courses by order
-    // when the editor has chosen none; unlisted courses are never featured.
     "featuredCourses": coalesce(
       featuredCourses[]->[defined(courseId) && coalesce(listed, true)] ${courseProjection},
       *[_type == "course" && defined(courseId) && coalesce(listed, true)] | order(order asc) [0...3] ${courseProjection}
@@ -111,15 +97,12 @@ export const contactPageQuery = groq`
   }
 `;
 
-// Header navigation for the global <Navbar>.
 export const navigationQuery = groq`
   *[_type == "navigation"][0]{
     headerLinks
   }
 `;
 
-// Editorial blog posts from Sanity. An absent author image is rendered with
-// the Charicha logo mark by the blog components.
 export const postsQuery = groq`
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
     "slug": slug.current,

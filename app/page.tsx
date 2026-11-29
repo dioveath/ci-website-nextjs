@@ -15,7 +15,7 @@ export default async function HomePage() {
 
   return (
     <PageShell>
-      <Hero hero={home.hero} stats={home.stats} course={featured} />
+      <Hero hero={home.hero} courses={courses} course={featured} />
       <Pathway courses={courses} />
       <Spotlight course={featured} />
       <Story featureVideoUrl={home.featureVideoUrl} stories={home.stories} />
