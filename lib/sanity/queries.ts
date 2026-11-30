@@ -56,13 +56,6 @@ export const lessonContentQuery = groq`
   *[_type == "lessonContent" && courseId == $courseId && lessonId == $lessonId][0]{ body }
 `;
 
-export const servicesQuery = groq`
-  *[_type == "service"] | order(order asc) {
-    title,
-    description
-  }
-`;
-
 export const siteSettingsQuery = groq`
   *[_type == "siteSettings"][0]{
     orgName,
@@ -104,6 +97,9 @@ export const businessPageQuery = groq`
     promise,
     capacity,
     figures,
+    offer,
+    focus,
+    services,
     reply,
     reach,
     steps,

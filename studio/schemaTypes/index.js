@@ -1,7 +1,6 @@
 import course from './documents/course';
 import courseCategory from './documents/courseCategory';
 import instructor from './documents/instructor';
-import service from './documents/service';
 import post from './documents/post';
 
 import siteSettings from './singletons/siteSettings';
@@ -21,6 +20,7 @@ import courseLesson from './objects/courseLesson';
 import faq from './objects/faq';
 import statSection from './objects/statSection';
 import step from './objects/step';
+import service from './objects/service';
 
 import lessonContent from './content/lessonContent';
 
@@ -28,7 +28,6 @@ export const schemaTypes = [
   course,
   courseCategory,
   instructor,
-  service,
   post,
   siteSettings,
   homePage,
@@ -46,6 +45,7 @@ export const schemaTypes = [
   faq,
   statSection,
   step,
+  service,
 ];
 
 export const contentSchemaTypes = [lessonContent];

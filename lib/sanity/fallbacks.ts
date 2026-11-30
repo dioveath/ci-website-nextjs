@@ -15,8 +15,8 @@ export const siteSettingsFallback = {
   footerLinks: [
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
-    { label: 'Services', href: '/services' },
     { label: 'For business', href: '/business' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
   playStoreLink:
@@ -92,9 +92,8 @@ export const navigationFallback = {
   headerLinks: [
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
-    { label: 'Services', href: '/services' },
     { label: 'For business', href: '/business' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Blog', href: '/blog' },
   ],
 };
 
@@ -135,6 +134,43 @@ export const businessPageFallback = {
       sourceUrl: 'https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf'
     }
   ],
+  offer: {
+    title: 'Content first',
+    description: "Your competitors' posts are already being drafted by AI. We set up the same for you, in your own voice, and start there.",
+    stats: [
+      {
+        value: '80%',
+        label: 'of marketers already use AI to create content.',
+        source: 'HubSpot State of Marketing, 2026, 1,500+ marketers',
+        sourceUrl: 'https://www.hubspot.com/stateofmarketing'
+      },
+      {
+        value: '81%',
+        label: 'of marketers in India have already adopted AI.',
+        source: 'Salesforce State of Marketing, India, 2026',
+        sourceUrl:
+          'https://www.salesforce.com/in/news/press-releases/2026/07/07/india-marketers-ai-adoption-unified-data-customer-engagement/'
+      }
+    ]
+  },
+  focus: [
+    {
+      title: 'Content automation',
+      body: "Posts, captions, newsletters and product descriptions drafted every week in your brand's voice. Nothing goes out until your team approves it.",
+      points: ['Your products, topics and tone', 'Drafts in Nepali and English', 'Your team approves', 'Scheduled to every platform']
+    },
+    {
+      title: 'Content repurposing',
+      body: 'One video becomes a week of content: short clips, posts, a blog article and a newsletter, each cut for its platform.',
+      points: ['One long video', 'Captioned clips for Reels, TikTok and Shorts', 'Posts and a blog article', 'A newsletter for your list']
+    }
+  ],
+  services: [
+    { title: 'Customer support agents', body: 'Answer common questions from your own documents and pass harder cases to your team.' },
+    { title: 'Chatbots', body: 'On your website, WhatsApp and Messenger, in Nepali and English, replying at any hour.' },
+    { title: 'Workflow automation', body: 'Moves data between your apps, sheets and inbox, so nobody copies and pastes.' },
+    { title: 'In-house agents', body: "Custom agents for your team's own work: reports, research and data entry." }
+  ],
   reply: {
     title: 'What a slow reply costs you',
     description: 'Customers expect answers fast, and most businesses are too slow. AI answers in seconds, at any hour, in Nepali or English.',
@@ -154,10 +190,10 @@ export const businessPageFallback = {
     description: "They're messaging someone. Make sure you answer first.",
     stats: [
       {
-        value: '14.8 million',
-        label: 'active social media user identities in Nepal, October 2025',
-        source: 'DataReportal, Digital 2026: Nepal',
-        sourceUrl: 'https://datareportal.com/reports/digital-2026-nepal'
+        value: '15.0 million',
+        label: 'active social media user identities in Nepal, October 2026',
+        source: 'DataReportal, Digital 2027: Nepal',
+        sourceUrl: 'https://datareportal.com/reports/digital-2027-nepal'
       }
     ]
   },
@@ -183,7 +219,7 @@ export const businessPageFallback = {
     {
       question: 'What work can AI take over?',
       answer:
-        'Work that repeats: answering common customer questions, turning one video into posts for every platform, moving data between apps and drafting reports.'
+        'Content first: drafting posts, captions and newsletters, and turning one video into clips and posts for every platform. Then work that repeats: answering common customer questions, moving data between apps and drafting reports.'
     },
     {
       question: 'Do we need technical staff?',
@@ -200,30 +236,3 @@ export const businessPageFallback = {
     link: 'https://cal.com/charicha-institute-zecpx3/15min'
   }
 };
-
-export const servicesFallback = [
-  {
-    title: 'Computer courses',
-    description: 'Video courses from computer basics to AI tools and programming, with a certificate when you finish.'
-  },
-  {
-    title: 'Exam preparation',
-    description: 'Preparation for computer operator and Lok Sewa exams.'
-  },
-  {
-    title: 'Computer repair and maintenance',
-    description: 'Hardware and software repairs, upgrades and servicing for computers, laptops and printers.'
-  },
-  {
-    title: 'Network and security setup',
-    description: 'Office and school networks, set up and protected against viruses and data loss.'
-  },
-  {
-    title: 'Web design and development',
-    description: 'Websites designed, built and published for businesses, schools and organizations.'
-  },
-  {
-    title: 'Data recovery and backup',
-    description: "Files recovered from failing drives, and backups set up so you don't lose them again."
-  }
-];

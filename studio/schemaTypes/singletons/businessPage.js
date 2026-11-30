@@ -26,6 +26,16 @@ export default defineType({
       of: [{ type: 'stat' }],
       validation: (Rule) => Rule.max(4),
     }),
+    defineField({ name: 'offer', title: 'Services section', type: 'statSection' }),
+    defineField({
+      name: 'focus',
+      title: 'Primary services',
+      description: 'Shown large, first.',
+      type: 'array',
+      of: [{ type: 'service' }],
+      validation: (Rule) => Rule.max(2),
+    }),
+    defineField({ name: 'services', title: 'More services', type: 'array', of: [{ type: 'service' }] }),
     defineField({ name: 'reply', title: 'Reply section', type: 'statSection' }),
     defineField({ name: 'reach', title: 'Reach section', type: 'statSection' }),
     defineField({

@@ -4,6 +4,9 @@ const useEmulators = process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1';
 const nextConfig = {
   reactStrictMode: true,
   turbopack: { root: __dirname },
+  async redirects() {
+    return [{ source: '/services', destination: '/business', permanent: true }];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },

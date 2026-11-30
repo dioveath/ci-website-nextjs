@@ -4,7 +4,6 @@ import {
   courseByIdQuery,
   coursesByIdsQuery,
   courseIdsQuery,
-  servicesQuery,
   homePageQuery,
   contactPageQuery,
   businessPageQuery,
@@ -15,28 +14,10 @@ import {
 import { normalizeCourse, normalizeCourses, type RawCourse } from '../courses/catalog';
 import type { CatalogCourse, CourseId } from '../../types/courses';
 import { sampleCourses } from '../courses/sampleCatalog';
-import { servicesFallback, homePageFallback, contactPageFallback, businessPageFallback } from './fallbacks';
+import { homePageFallback, contactPageFallback, businessPageFallback } from './fallbacks';
 
 function messageOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
-}
-
-async function fetchOrFallback<T>(
-  query: string, params: Record<string, unknown>, fallback: T, label: string
-): Promise<T> {
-  if (!sanityClient) return fallback;
-  try {
-    const data = await sanityClient.fetch(query, params);
-    if (Array.isArray(data)) return (data.length ? data : fallback) as T;
-    return data ?? fallback;
-  } catch (err) {
-    console.warn(`[sanity] ${label} failed, using fallback:`, messageOf(err));
-    return fallback;
-  }
-}
-
-export function getServices() {
-  return fetchOrFallback(servicesQuery, {}, servicesFallback, 'getServices');
 }
 
 export async function getCourses(): Promise<CatalogCourse[]> {

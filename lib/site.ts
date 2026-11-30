@@ -8,7 +8,6 @@ export const SITE_DESCRIPTION =
 export const STATIC_ROUTES = [
   { path: '/', priority: 1, changeFrequency: 'weekly' as const },
   { path: '/courses', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/services', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/business', priority: 0.9, changeFrequency: 'monthly' as const },
   { path: '/blog', priority: 0.7, changeFrequency: 'daily' as const },
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' as const }

@@ -7,12 +7,6 @@ const COLUMNS = {
   4: 'sm:grid-cols-2 lg:grid-cols-4'
 } as const;
 
-/**
- * The card grid, defined once.
- *
- * Each listing page previously set its own columns and gaps in a CSS module,
- * so /courses, /services and /blog disagreed about both.
- */
 export default function CardGrid({
   children,
   columns = 3,
