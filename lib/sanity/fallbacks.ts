@@ -10,7 +10,7 @@ export const siteSettingsFallback = {
   },
   partners: [
     { label: 'Charicha Productions', href: '#' },
-    { label: 'Charicha Gaming', href: 'https://chcgaming.azurewebsites.net' },
+    { label: 'Charicha Gaming', href: 'https://charichagaming.com.np' },
   ],
   footerLinks: [
     { label: 'Home', href: '/' },
