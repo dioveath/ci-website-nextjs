@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 
 import Container from '../layout/Container';
 import HeroScene from './HeroScene';
-import StatFigure from './StatFigure';
+import StatFigure from '../content/StatFigure';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
 

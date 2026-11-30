@@ -7,6 +7,7 @@ import post from './documents/post';
 import siteSettings from './singletons/siteSettings';
 import homePage from './singletons/homePage';
 import contactPage from './singletons/contactPage';
+import businessPage from './singletons/businessPage';
 import navigation from './singletons/navigation';
 
 import hero from './objects/hero';
@@ -18,6 +19,8 @@ import stat from './objects/stat';
 import courseSection from './objects/courseSection';
 import courseLesson from './objects/courseLesson';
 import faq from './objects/faq';
+import statSection from './objects/statSection';
+import step from './objects/step';
 
 import lessonContent from './content/lessonContent';
 
@@ -30,6 +33,7 @@ export const schemaTypes = [
   siteSettings,
   homePage,
   contactPage,
+  businessPage,
   navigation,
   hero,
   story,
@@ -40,6 +44,8 @@ export const schemaTypes = [
   courseSection,
   courseLesson,
   faq,
+  statSection,
+  step,
 ];
 
 export const contentSchemaTypes = [lessonContent];

@@ -20,6 +20,7 @@
     "test:rules": "firebase emulators:exec --config emulators/firebase.test.json --project demo-charicha-test --only firestore \"tsx --test 'tests/rules/**/*.test.ts'\""
   },
   "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
     "@portabletext/react": "^8.0.1",
     "@sanity/client": "^8.16.0",
     "@sanity/image-url": "^2.2.0",

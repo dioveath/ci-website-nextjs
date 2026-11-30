@@ -1,9 +1,8 @@
-// Desk structure: pin the four singletons as single editable documents,
-// and list the repeatable Course / Service documents below a divider.
 const SINGLETONS = [
   { id: 'siteSettings', title: 'Site Settings', schemaType: 'siteSettings' },
   { id: 'homePage', title: 'Home Page', schemaType: 'homePage' },
   { id: 'contactPage', title: 'Contact Page', schemaType: 'contactPage' },
+  { id: 'businessPage', title: 'Business Page', schemaType: 'businessPage' },
   { id: 'navigation', title: 'Navigation', schemaType: 'navigation' },
 ];
 

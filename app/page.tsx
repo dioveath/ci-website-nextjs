@@ -4,7 +4,7 @@ import AiTools from '../components/home/AiTools';
 import Pathway from '../components/home/Pathway';
 import Spotlight from '../components/home/Spotlight';
 import Story from '../components/home/Story';
-import Faq from '../components/home/Faq';
+import Faq from '../components/content/Faq';
 import FinalCta from '../components/home/FinalCta';
 import { getCourses, getHomePage } from '../lib/sanity/fetchers';
 

@@ -98,6 +98,20 @@ export const contactPageQuery = groq`
   }
 `;
 
+export const businessPageQuery = groq`
+  *[_type == "businessPage"][0]{
+    hero,
+    promise,
+    capacity,
+    figures,
+    reply,
+    reach,
+    steps,
+    faqs,
+    booking
+  }
+`;
+
 export const navigationQuery = groq`
   *[_type == "navigation"][0]{
     headerLinks

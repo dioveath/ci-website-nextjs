@@ -2,11 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 import { sampleCourses } from '../lib/courses/sampleCatalog';
 import type { RawCourse } from '../lib/courses/catalog';
-import { contactPageFallback, homePageFallback, navigationFallback, servicesFallback, siteSettingsFallback } from '../lib/sanity/fallbacks';
+import { businessPageFallback, contactPageFallback, homePageFallback, navigationFallback, servicesFallback, siteSettingsFallback } from '../lib/sanity/fallbacks';
 
 const SEED = 'seed/seed.ndjson';
 const CONTENT_SEED = 'seed/course-content.ndjson';
-const GENERATED_TYPES = new Set(['course', 'courseCategory', 'instructor', 'service', 'siteSettings', 'homePage', 'contactPage', 'navigation']);
+const GENERATED_TYPES = new Set(['course', 'courseCategory', 'instructor', 'service', 'siteSettings', 'homePage', 'contactPage', 'businessPage', 'navigation']);
 const CONTENT_COURSE_ID = '1';
 
 type Doc = Record<string, unknown> & { _id: string; _type: string };
@@ -86,6 +86,8 @@ function courseDoc(course: RawCourse, index: number): Doc {
 function siteDocs(): Doc[] {
   const { contact, partners, footerLinks, ...settings } = siteSettingsFallback;
   const { hero, featureVideoUrl, stories, stats, faqs, appPromo } = homePageFallback;
+  const business = businessPageFallback;
+  const { link, ...booking } = business.booking;
   return [
     ...servicesFallback.map((service, index) => ({ _id: `service-${index + 1}`, _type: 'service', ...service, order: index + 1 })),
     { _id: 'siteSettings', _type: 'siteSettings', ...settings, contact: { _type: 'contactInfo', ...contact }, partners: typed('navLink', partners) },
@@ -100,6 +102,19 @@ function siteDocs(): Doc[] {
       appPromo: { _type: 'appPromo', ...appPromo },
     },
     { _id: 'contactPage', _type: 'contactPage', title: contactPageFallback.title, description: contactPageFallback.description },
+    {
+      _id: 'businessPage',
+      _type: 'businessPage',
+      hero: { _type: 'hero', ...business.hero },
+      promise: business.promise,
+      capacity: business.capacity,
+      figures: typed('stat', business.figures),
+      reply: { _type: 'statSection', ...business.reply, stats: typed('stat', business.reply.stats) },
+      reach: { _type: 'statSection', ...business.reach, stats: typed('stat', business.reach.stats) },
+      steps: typed('step', business.steps),
+      faqs: typed('faq', business.faqs),
+      booking: { ...booking, ...(link && { link }) },
+    },
     { _id: 'navigation', _type: 'navigation', headerLinks: typed('navLink', navigationFallback.headerLinks), footerLinks: typed('navLink', footerLinks) },
   ];
 }

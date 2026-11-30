@@ -237,6 +237,19 @@
   }
 }
 
+@utility grow {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-origin: left;
+    animation: grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
 @utility marquee {
   @media (prefers-reduced-motion: no-preference) {
     animation: marquee 50s linear infinite;

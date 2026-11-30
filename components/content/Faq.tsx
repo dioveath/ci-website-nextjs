@@ -1,13 +1,19 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-import FaqList from '../content/FaqList';
+import FaqList from './FaqList';
 import Section from '../layout/Section';
 import SectionHeading from '../layout/SectionHeading';
 import { Button } from '../ui/button';
 import type { Faq as FaqItem } from '../../types/courses';
 
-export default function Faq({ faqs }: { faqs: FaqItem[] }) {
+export default function Faq({
+  faqs,
+  link = { label: 'Ask a question', href: '/contact' }
+}: {
+  faqs: FaqItem[];
+  link?: { label: string; href: string };
+}) {
   if (!faqs.length) return null;
 
   return (
@@ -16,8 +22,8 @@ export default function Faq({ faqs }: { faqs: FaqItem[] }) {
         <div className="reveal flex flex-col items-start gap-6">
           <SectionHeading title="Frequently asked questions" />
           <Button asChild variant="outline" size="lg">
-            <Link href="/contact">
-              Ask a question
+            <Link href={link.href}>
+              {link.label}
               <ArrowRight />
             </Link>
           </Button>

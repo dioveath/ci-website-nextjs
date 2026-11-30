@@ -16,6 +16,7 @@ export const siteSettingsFallback = {
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
     { label: 'Services', href: '/services' },
+    { label: 'For business', href: '/business' },
     { label: 'Contact', href: '/contact' },
   ],
   playStoreLink:
@@ -92,6 +93,7 @@ export const navigationFallback = {
     { label: 'Home', href: '/' },
     { label: 'Courses', href: '/courses' },
     { label: 'Services', href: '/services' },
+    { label: 'For business', href: '/business' },
     { label: 'Contact', href: '/contact' },
   ],
 };
@@ -100,6 +102,103 @@ export const contactPageFallback = {
   title: 'Contact us',
   description: 'Questions about a course? Send us a message, or call or email us.',
   contact: siteSettingsFallback.contact,
+};
+
+const GOLDMAN_SACHS = {
+  source: 'Goldman Sachs survey of 2,400+ US small business owners, October 2026',
+  sourceUrl:
+    'https://www.goldmansachs.com/pressroom/press-releases/2026/goldman-sachs-commits-500-million-to-launch-small-business-ai-institute'
+};
+
+const TWILIO = {
+  source: 'Twilio survey of 3,900 consumers worldwide, 2024',
+  sourceUrl: 'https://www.twilio.com/en-us/lp/consumer-preferences-report/introduction/insight-4'
+};
+
+export const businessPageFallback = {
+  hero: {
+    title: '86% of small businesses already use AI. Only 15% have built it into how they run.',
+    subtitle:
+      'In Nepal, fewer than 15% of working-age people use AI at all. The businesses that set it up properly now are the ones everyone else will be catching up to.',
+    ctaLabel: 'Book a call',
+    ctaLink: '#book'
+  },
+  promise: 'We build it. Then we teach your team to run it without us.',
+  capacity: 'We take on 3 new businesses a month.',
+  figures: [
+    { value: '86%', label: 'of US small business owners surveyed use AI', ...GOLDMAN_SACHS },
+    { value: '15%', label: 'have it fully built into how they run', ...GOLDMAN_SACHS },
+    {
+      value: '14.6%',
+      label: 'of working-age Nepalis use generative AI',
+      source: 'Microsoft AI Economy Institute, June 2026',
+      sourceUrl: 'https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf'
+    }
+  ],
+  reply: {
+    title: 'What a slow reply costs you',
+    description: 'Customers expect answers fast, and most businesses are too slow. AI answers in seconds, at any hour, in Nepali or English.',
+    stats: [
+      {
+        value: '7×',
+        label: 'Firms that replied to a lead within the hour were nearly seven times as likely to reach a decision maker as firms that waited longer.',
+        source: 'Harvard Business Review, 2011',
+        sourceUrl: 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads'
+      },
+      { value: '51%', label: 'of consumers expect a brand to reply within an hour.', ...TWILIO },
+      { value: '41%', label: 'say brands often or always reply as fast as they expect.', ...TWILIO }
+    ]
+  },
+  reach: {
+    title: 'Your customers are already online',
+    description: "They're messaging someone. Make sure you answer first.",
+    stats: [
+      {
+        value: '14.8 million',
+        label: 'active social media user identities in Nepal, October 2025',
+        source: 'DataReportal, Digital 2026: Nepal',
+        sourceUrl: 'https://datareportal.com/reports/digital-2026-nepal'
+      }
+    ]
+  },
+  steps: [
+    {
+      title: 'Find the hours',
+      body: "On a call, we look at where your team's time goes and pick the work AI should take first."
+    },
+    {
+      title: 'Build it',
+      body: 'We set up the assistants and automations, and test them on your real work before anything goes live.'
+    },
+    {
+      title: 'Teach your team',
+      body: "Your team learns to run and change it themselves. Teaching is what we've done since 2020."
+    }
+  ],
+  faqs: [
+    {
+      question: 'What does it cost?',
+      answer: 'It depends on what we build. After the call we send a written quote, before any work starts.'
+    },
+    {
+      question: 'What work can AI take over?',
+      answer:
+        'Work that repeats: answering common customer questions, turning one video into posts for every platform, moving data between apps and drafting reports.'
+    },
+    {
+      question: 'Do we need technical staff?',
+      answer: 'No. We set everything up, then teach the people who will use it day to day.'
+    },
+    {
+      question: 'Can it reply in Nepali?',
+      answer: 'Yes. Assistants can reply in Nepali, English or both, and hand a conversation to your team when it needs a person.'
+    }
+  ],
+  booking: {
+    title: 'Book a call',
+    description: "Thirty minutes on where your team's time goes.",
+    link: ''
+  }
 };
 
 export const servicesFallback = [

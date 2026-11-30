@@ -19,6 +19,13 @@ export default defineType({
       description: 'Shown small underneath, e.g. "Students trained".',
       validation: (Rule) => Rule.required(),
     }),
+    defineField({
+      name: 'source',
+      title: 'Source',
+      type: 'string',
+      description: 'Who published the figure and when, e.g. "Harvard Business Review, 2011".',
+    }),
+    defineField({ name: 'sourceUrl', title: 'Source link', type: 'url' }),
   ],
   preview: {
     select: { title: 'value', subtitle: 'label' },
