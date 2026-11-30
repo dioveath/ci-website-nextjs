@@ -21,8 +21,6 @@ export async function generateMetadata(
 
   const description = post.excerpt || 'Charicha Institute blog';
 
-  // Link previews (Facebook, WhatsApp, LinkedIn...). Relative URLs resolve
-  // against metadataBase in the root layout.
   return {
     title: post.title,
     description,
@@ -89,7 +87,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ id:
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 768px"
-            priority
+            preload
             className="object-cover"
           />
         </div>

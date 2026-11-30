@@ -65,7 +65,7 @@ export default function CourseHero({ course, enrollAnchor }: { course: CatalogCo
         </div>
 
         <div className="relative aspect-video overflow-hidden rounded-2xl shadow-deep ring-1 ring-on-brand/10">
-          <Image src={course.coverImg} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" priority className="object-cover" />
+          <Image src={course.coverImg} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" preload className="object-cover" />
         </div>
       </div>
     </Section>

@@ -35,7 +35,7 @@ export default function LoginForm({ next }: { next: string | null }) {
       <Card className="w-full max-w-md">
         <CardContent>
           <div className="flex flex-col items-center gap-6 text-center">
-            <Image src="/ci_pc.webp" alt="" width={688} height={460} priority className="h-auto w-full max-w-xs" />
+            <Image src="/ci_pc.webp" alt="" width={688} height={460} preload className="h-auto w-full max-w-xs" />
 
             <div className="flex flex-col gap-2">
               <h1 className="font-heading text-2xl font-semibold text-card-foreground">
