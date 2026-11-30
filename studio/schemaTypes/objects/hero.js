@@ -11,9 +11,10 @@ export default defineType({
     defineField({ name: 'ctaLink', title: 'CTA link', type: 'string' }),
     defineField({
       name: 'image',
-      title: 'Illustration',
+      title: 'Photo',
       type: 'image',
       options: { hotspot: true },
+      validation: (Rule) => Rule.required(),
     }),
   ],
 });

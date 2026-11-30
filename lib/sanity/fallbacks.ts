@@ -31,6 +31,7 @@ export const homePageFallback = {
       'Do more in less time. Write, create, build and automate with the AI tools people use at work.',
     ctaLabel: 'Browse courses',
     ctaLink: '/courses',
+    image: '/images/home-hero.webp',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
   stats: [
@@ -100,6 +101,7 @@ export const navigationFallback = {
 export const contactPageFallback = {
   title: 'Contact us',
   description: 'Questions about a course? Send us a message, or call or email us.',
+  image: '/images/contact.webp',
   contact: siteSettingsFallback.contact,
 };
 
@@ -120,7 +122,8 @@ export const businessPageFallback = {
     subtitle:
       'In Nepal, fewer than 15% of working-age people use AI at all. The businesses that set it up properly now are the ones everyone else will be catching up to.',
     ctaLabel: 'Book a call',
-    ctaLink: '#book'
+    ctaLink: '#book',
+    image: '/images/business-hero.webp'
   },
   promise: 'We build it. Then we teach your team to run it without us.',
   capacity: 'We take on 3 new businesses a month.',
@@ -157,11 +160,13 @@ export const businessPageFallback = {
     {
       title: 'Content automation',
       body: "Posts, captions, newsletters and product descriptions drafted every week in your brand's voice. Nothing goes out until your team approves it.",
+      image: '/images/content-automation.webp',
       points: ['Your products, topics and tone', 'Drafts in Nepali and English', 'Your team approves', 'Scheduled to every platform']
     },
     {
       title: 'Content repurposing',
       body: 'One video becomes a week of content: short clips, posts, a blog article and a newsletter, each cut for its platform.',
+      image: '/images/content-repurposing.webp',
       points: ['One long video', 'Captioned clips for Reels, TikTok and Shorts', 'Posts and a blog article', 'A newsletter for your list']
     }
   ],

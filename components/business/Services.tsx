@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 
 import Section from '../layout/Section';
@@ -39,9 +40,20 @@ export default function Services({ offer, focus, services }: Pick<typeof busines
         {focus.map((service) => (
           <li
             key={service.title}
-            className="reveal brand-band relative isolate flex flex-col gap-8 overflow-hidden rounded-4xl p-8 shadow-deep md:p-10"
+            className="group reveal brand-band relative isolate flex flex-col gap-8 overflow-hidden rounded-4xl p-8 shadow-deep md:p-10"
           >
             <div aria-hidden className="brand-backdrop absolute inset-0 -z-10" />
+            {service.image ? (
+              <div className="relative aspect-3/2 overflow-hidden rounded-3xl shadow-deep ring-1 ring-on-brand/15">
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 motion-safe:group-hover:scale-105"
+                />
+              </div>
+            ) : null}
             <div className="flex flex-col gap-3">
               <h3 className="text-3xl font-semibold tracking-tight text-on-brand md:text-4xl">{service.title}</h3>
               <p className="text-lg text-on-brand-muted">{service.body}</p>

@@ -13,6 +13,7 @@ type Doc = Record<string, unknown> & { _id: string; _type: string };
 
 const slug = (current: string) => ({ _type: 'slug', current });
 const reference = (_ref: string, _key?: string) => ({ _type: 'reference', _ref, ...(_key && { _key }) });
+const image = (path: string) => ({ _type: 'image', _sanityAsset: `image@file://./../public${path}` });
 const keyed = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const typed = <T extends object>(_type: string, items: T[]) => items.map((item, index) => ({ _type, _key: `${_type}-${index + 1}`, ...item }));
 
@@ -55,7 +56,7 @@ function courseDoc(course: RawCourse, index: number): Doc {
     slug: slug(course.slug!),
     level: course.level,
     order: index + 1,
-    coverImage: { _type: 'image', _sanityAsset: `image@file://./../public${course.coverImg}` },
+    coverImage: image(course.coverImg!),
     category: course.category?.id ? reference(`courseCategory-${course.category.id}`) : undefined,
     tagline: course.tagline,
     description: course.description,
@@ -93,23 +94,23 @@ function siteDocs(): Doc[] {
     {
       _id: 'homePage',
       _type: 'homePage',
-      hero: { _type: 'hero', ...hero },
+      hero: { _type: 'hero', ...hero, image: image(hero.image) },
       featureVideoUrl,
       stories: typed('story', stories),
       stats: typed('stat', stats),
       faqs: typed('faq', faqs),
       appPromo: { _type: 'appPromo', ...appPromo },
     },
-    { _id: 'contactPage', _type: 'contactPage', title: contactPageFallback.title, description: contactPageFallback.description },
+    { _id: 'contactPage', _type: 'contactPage', title: contactPageFallback.title, description: contactPageFallback.description, image: image(contactPageFallback.image) },
     {
       _id: 'businessPage',
       _type: 'businessPage',
-      hero: { _type: 'hero', ...business.hero },
+      hero: { _type: 'hero', ...business.hero, image: image(business.hero.image) },
       promise: business.promise,
       capacity: business.capacity,
       figures: typed('stat', business.figures),
       offer: { _type: 'statSection', ...business.offer, stats: typed('stat', business.offer.stats) },
-      focus: typed('service', business.focus),
+      focus: typed('service', business.focus.map((service) => ({ ...service, image: image(service.image) }))),
       services: typed('service', business.services),
       reply: { _type: 'statSection', ...business.reply, stats: typed('stat', business.reply.stats) },
       reach: { _type: 'statSection', ...business.reach, stats: typed('stat', business.reach.stats) },

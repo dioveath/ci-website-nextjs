@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CalendarClock } from 'lucide-react';
 
@@ -43,31 +44,36 @@ export default function Hero({ page }: { page: typeof businessPageFallback }) {
           </p>
         </div>
 
-        <figure className="rounded-3xl bg-brand-to/50 p-6 shadow-deep ring-1 ring-on-brand/15 backdrop-blur-md md:p-8 lg:col-span-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
-          <dl className="flex flex-col gap-7">
-            {figures.map((figure) => (
-              <div key={figure.label} className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-                <dt className="flex-1 text-on-brand-muted">{figure.label}</dt>
-                <dd className="font-heading text-3xl leading-none font-semibold tracking-tight text-on-brand md:text-4xl">
-                  <StatFigure value={figure.value} />
-                </dd>
-                <dd aria-hidden className="h-2 basis-full overflow-hidden rounded-full bg-on-brand/15">
-                  <div className="grow h-full w-(--fill) rounded-full bg-highlight shadow-glow" style={{ '--fill': figure.value } as CSSProperties} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <figcaption className="mt-7 border-t border-on-brand/15 pt-4 text-xs leading-relaxed text-on-brand-muted">
-            {sources.map((figure, index) => (
-              <span key={figure.source}>
-                {index ? ' · ' : 'Sources: '}
-                <a href={figure.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-on-brand hover:underline">
-                  {figure.source}
-                </a>
-              </span>
-            ))}
-          </figcaption>
-        </figure>
+        <div className="flex flex-col lg:col-span-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
+          <div className="relative ml-auto aspect-4/5 w-4/5 overflow-hidden rounded-4xl shadow-deep ring-1 ring-on-brand/20">
+            <Image src={hero.image} alt="" fill preload sizes="(max-width: 1024px) 80vw, 33vw" className="object-cover" />
+          </div>
+          <figure className="relative -mt-44 mr-auto w-11/12 rounded-3xl bg-brand-to/70 p-6 shadow-deep ring-1 ring-on-brand/15 backdrop-blur-xl md:p-8">
+            <dl className="flex flex-col gap-7">
+              {figures.map((figure) => (
+                <div key={figure.label} className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+                  <dt className="flex-1 text-on-brand-muted">{figure.label}</dt>
+                  <dd className="font-heading text-3xl leading-none font-semibold tracking-tight text-on-brand md:text-4xl">
+                    <StatFigure value={figure.value} />
+                  </dd>
+                  <dd aria-hidden className="h-2 basis-full overflow-hidden rounded-full bg-on-brand/15">
+                    <div className="grow h-full w-(--fill) rounded-full bg-highlight shadow-glow" style={{ '--fill': figure.value } as CSSProperties} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <figcaption className="mt-7 border-t border-on-brand/15 pt-4 text-xs leading-relaxed text-on-brand-muted">
+              {sources.map((figure, index) => (
+                <span key={figure.source}>
+                  {index ? ' · ' : 'Sources: '}
+                  <a href={figure.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-on-brand hover:underline">
+                    {figure.source}
+                  </a>
+                </span>
+              ))}
+            </figcaption>
+          </figure>
+        </div>
       </Container>
     </section>
   );

@@ -70,7 +70,7 @@ export const siteSettingsQuery = groq`
 
 export const homePageQuery = groq`
   *[_type == "homePage"][0]{
-    hero,
+    "hero": hero{ ..., "image": image.asset->url },
     featureVideoUrl,
     stories,
     stats,
@@ -87,18 +87,19 @@ export const contactPageQuery = groq`
   *[_type == "contactPage"][0]{
     title,
     description,
+    "image": image.asset->url,
     "contact": *[_type == "siteSettings"][0].contact
   }
 `;
 
 export const businessPageQuery = groq`
   *[_type == "businessPage"][0]{
-    hero,
+    "hero": hero{ ..., "image": image.asset->url },
     promise,
     capacity,
     figures,
     offer,
-    focus,
+    "focus": focus[]{ ..., "image": image.asset->url },
     services,
     reply,
     reach,

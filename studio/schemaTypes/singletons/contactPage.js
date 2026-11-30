@@ -12,6 +12,7 @@ export default defineType({
       type: 'text',
       rows: 3,
     }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', options: { hotspot: true } }),
   ],
   preview: {
     prepare: () => ({ title: 'Contact Page' }),

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
@@ -19,28 +20,37 @@ export default function Hero({
       <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
       <HeroScene className="absolute inset-0 -z-10 size-full" />
 
-      <Container className="flex flex-1 flex-col justify-center gap-7 pt-20 pb-16 md:pt-28">
-        <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl xl:text-8xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
-          {hero.title}
-        </h1>
+      <Container className="grid flex-1 content-center items-center gap-12 pt-20 pb-16 md:pt-28 lg:grid-cols-12 lg:gap-10">
+        <div className="flex flex-col gap-7 lg:col-span-7">
+          <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
+            {hero.title}
+          </h1>
 
-        <p className="max-w-xl text-lg text-on-brand-muted md:text-xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-150 motion-safe:duration-1000 motion-safe:fill-mode-both">
-          {hero.subtitle}
-        </p>
+          <p className="max-w-xl text-lg text-on-brand-muted md:text-xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-150 motion-safe:duration-1000 motion-safe:fill-mode-both">
+            {hero.subtitle}
+          </p>
 
-        <div className="flex flex-wrap gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
-          <Button asChild size="xl" variant="highlight">
-            <Link href={hero.ctaLink || '/login'}>
-              {hero.ctaLabel}
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild size="xl" variant="on-brand">
-            <Link href="/courses?category=ai">
-              <Sparkles />
-              Explore AI courses
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
+            <Button asChild size="xl" variant="highlight">
+              <Link href={hero.ctaLink || '/login'}>
+                {hero.ctaLabel}
+                <ArrowRight />
+              </Link>
+            </Button>
+            <Button asChild size="xl" variant="on-brand">
+              <Link href="/courses?category=ai">
+                <Sparkles />
+                Explore AI courses
+              </Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="relative lg:col-span-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
+          <div aria-hidden className="absolute -inset-8 -z-10 rounded-4xl bg-highlight/20 blur-3xl" />
+          <div className="relative aspect-16/10 overflow-hidden rounded-4xl shadow-deep ring-1 ring-on-brand/20 lg:aspect-4/5 lg:rotate-2">
+            <Image src={hero.image} alt="" fill preload sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+          </div>
         </div>
       </Container>
 
