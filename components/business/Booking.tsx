@@ -24,7 +24,7 @@ export default function Booking({ booking, capacity }: Pick<typeof businessPageF
         </p>
       </div>
 
-      <div className="mt-14 grid items-start gap-8 lg:auto-cols-fr lg:grid-flow-col">
+      <div className="mt-14 grid gap-10">
         {booking.link ? <Calendar link={booking.link} /> : null}
 
         <div className="reveal w-full max-w-3xl justify-self-center rounded-xl shadow-deep">

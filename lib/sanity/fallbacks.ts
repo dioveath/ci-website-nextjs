@@ -196,8 +196,8 @@ export const businessPageFallback = {
   ],
   booking: {
     title: 'Book a call',
-    description: "Thirty minutes on where your team's time goes.",
-    link: ''
+    description: "Fifteen minutes on where your team's time goes.",
+    link: 'https://cal.com/charicha-institute-zecpx3/15min'
   }
 };
 
