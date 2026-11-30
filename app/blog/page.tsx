@@ -9,8 +9,7 @@ import { getBlogSummaries } from '../../lib/blog/posts';
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description:
-    'Articles from the Charicha Institute team.'
+  description: 'AI news and practical guides from Charicha Institute, explained in plain language.'
 };
 
 export const revalidate = 60;
@@ -25,7 +24,7 @@ export default async function BlogPage() {
           level={1}
           tone="brand"
           title="Blog"
-          description="Articles and updates from the Charicha Institute team."
+          description="What changed in AI, and how to put it to work, in plain language."
         />
       </Section>
 
