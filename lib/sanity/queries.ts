@@ -70,7 +70,7 @@ export const siteSettingsQuery = groq`
 
 export const homePageQuery = groq`
   *[_type == "homePage"][0]{
-    "hero": hero{ ..., "image": image.asset->url },
+    hero,
     featureVideoUrl,
     stories,
     stats,

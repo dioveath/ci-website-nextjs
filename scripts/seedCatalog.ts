@@ -94,7 +94,7 @@ function siteDocs(): Doc[] {
     {
       _id: 'homePage',
       _type: 'homePage',
-      hero: { _type: 'hero', ...hero, image: image(hero.image) },
+      hero: { _type: 'hero', ...hero },
       featureVideoUrl,
       stories: typed('story', stories),
       stats: typed('stat', stats),

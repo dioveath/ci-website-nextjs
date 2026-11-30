@@ -9,12 +9,6 @@ export default defineType({
     defineField({ name: 'subtitle', title: 'Subtitle', type: 'text', rows: 4 }),
     defineField({ name: 'ctaLabel', title: 'CTA label', type: 'string' }),
     defineField({ name: 'ctaLink', title: 'CTA link', type: 'string' }),
-    defineField({
-      name: 'image',
-      title: 'Photo',
-      type: 'image',
-      options: { hotspot: true },
-      validation: (Rule) => Rule.required(),
-    }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', options: { hotspot: true } }),
   ],
 });

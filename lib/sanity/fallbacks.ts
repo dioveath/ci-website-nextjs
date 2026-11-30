@@ -31,7 +31,6 @@ export const homePageFallback = {
       'Do more in less time. Write, create, build and automate with the AI tools people use at work.',
     ctaLabel: 'Browse courses',
     ctaLink: '/courses',
-    image: '/images/home-hero.webp',
   },
   featureVideoUrl: 'https://www.youtube.com/watch?v=lvWUO2YTe-M',
   stats: [
