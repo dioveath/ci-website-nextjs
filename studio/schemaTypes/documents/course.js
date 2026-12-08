@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 const COURSE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const COURSE_LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
 export default defineType({
   name: 'course',
@@ -49,10 +50,15 @@ export default defineType({
       type: 'string',
       group: 'details',
       options: {
-        list: ['Beginner', 'Intermediate', 'Advanced'],
+        list: COURSE_LEVELS,
         layout: 'radio',
       },
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.required().custom((value) =>
+          !value || COURSE_LEVELS.includes(value)
+            ? true
+            : 'Choose Beginner, Intermediate, or Advanced.',
+        ),
     }),
     defineField({
       name: 'coverImage',

@@ -34,8 +34,8 @@ export default function Pathway({ courses }: { courses: CatalogCourse[] }) {
     <Section className="aurora relative isolate overflow-hidden">
       <SectionHeading
         align="center"
-        title="Beginner to advanced"
-        description="Courses are grouped by level. Start at Beginner and move up when you're ready."
+        title="Explore AI and computer courses by level"
+        description="Start with computer basics or build on your skills with intermediate and advanced courses."
         className="reveal"
       />
 

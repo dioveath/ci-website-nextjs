@@ -13,13 +13,4 @@ export interface UserContact {
   address: string;
 }
 
-export interface NewUserInput {
-  id: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  photoURL?: string | null;
-  email?: string | null;
-  phoneNumber?: string | null;
-}
-
 export type * from './courses';

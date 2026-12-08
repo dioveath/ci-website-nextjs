@@ -7,7 +7,7 @@
 
 import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 
-import { firebaseStore } from './firebase';
+import { firebaseStore } from './firestore';
 import type { CertificateDoc, CertificateDTO } from '../types/courses';
 
 const CERTIFICATES = 'certificates';

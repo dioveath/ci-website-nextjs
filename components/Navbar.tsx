@@ -27,7 +27,6 @@ import {
 import { cn } from '@/lib/utils';
 
 import useAuth from '@/lib/auth';
-import { useNavigation } from '@/lib/sanity/hooks';
 
 interface NavLink {
   href: string;
@@ -142,12 +141,9 @@ function AccountMenu() {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ links }: { links: NavLink[] }) {
   const pathname = usePathname() ?? '/';
-  const { headerLinks } = useNavigation();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const links: NavLink[] = headerLinks ?? [];
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-sm">

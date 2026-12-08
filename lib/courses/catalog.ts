@@ -72,7 +72,10 @@ function normalizePrice(raw: RawCourse['price']): Money | null {
 }
 
 function normalizeLevel(raw: Maybe<string>): CourseLevel {
-  return COURSE_LEVELS.find((level) => level === raw) ?? 'Beginner';
+  const value = raw?.trim();
+  // Older Sanity records used "Advance" for the Advanced level.
+  if (value === 'Advance') return 'Advanced';
+  return COURSE_LEVELS.find((level) => level === value) ?? 'Beginner';
 }
 
 function normalizeCategory(raw: RawCourse['category']): CourseCategory | null {

@@ -1,9 +1,8 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 
 // NEXT_PUBLIC_ values are inlined into the browser bundle at build time.
-const firebaseApp = initializeApp({
+export const firebaseApp = initializeApp({
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
@@ -12,7 +11,6 @@ const firebaseApp = initializeApp({
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 });
-const firebaseStore = getFirestore(firebaseApp);
 
 // Local development without Firebase credentials: `pnpm run dev:emulators`
 // sets NEXT_PUBLIC_FIREBASE_EMULATORS=1 and points Auth and Firestore at the
@@ -25,22 +23,14 @@ const firebaseStore = getFirestore(firebaseApp);
 // this module once per bundle layer, each with its own instances, and every
 // one of those must connect.
 const globalForEmulators = globalThis as typeof globalThis & { __ciFirebaseEmulators?: WeakSet<object> };
-const connected = (globalForEmulators.__ciFirebaseEmulators ??= new WeakSet());
+export const connectedEmulators = (globalForEmulators.__ciFirebaseEmulators ??= new WeakSet());
 //
 // Addresses come from the variables `firebase emulators:exec` sets for the
 // Admin SDK (passed to the browser by next.config.js), so the site and its
 // server actions always talk to the same emulators, whatever ports they run on.
-function emulatorAddress(hostPort: string | undefined, fallbackPort: number): [string, number] {
+export function emulatorAddress(hostPort: string | undefined, fallbackPort: number): [string, number] {
   const [host, port] = (hostPort || `127.0.0.1:${fallbackPort}`).split(':');
   return [host, Number(port) || fallbackPort];
-}
-
-if (process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1' && !connected.has(firebaseStore)) {
-  connected.add(firebaseStore);
-  const [authHost, authPort] = emulatorAddress(process.env.FIREBASE_AUTH_EMULATOR_HOST, 9099);
-  const [storeHost, storePort] = emulatorAddress(process.env.FIRESTORE_EMULATOR_HOST, 8085);
-  connectAuthEmulator(getAuth(firebaseApp), `http://${authHost}:${authPort}`, { disableWarnings: true });
-  connectFirestoreEmulator(firebaseStore, storeHost, storePort);
 }
 
 /**
@@ -57,10 +47,15 @@ function firebaseAuth(): Auth | null {
   if (!process.env.NEXT_PUBLIC_FIREBASE_API_KEY) return null;
   try {
     authInstance ??= getAuth(firebaseApp);
+    if (process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1' && !connectedEmulators.has(authInstance)) {
+      const [host, port] = emulatorAddress(process.env.FIREBASE_AUTH_EMULATOR_HOST, 9099);
+      connectAuthEmulator(authInstance, `http://${host}:${port}`, { disableWarnings: true });
+      connectedEmulators.add(authInstance);
+    }
   } catch {
     return null;
   }
   return authInstance;
 }
 
-export { firebaseStore, firebaseAuth };
+export { firebaseAuth };

@@ -12,7 +12,7 @@ import useAuth from '@/lib/auth';
 import { homeFor } from '@/lib/session/shared';
 
 export default function LoginForm({ next }: { next: string | null }) {
-  const { user, isLoggedIn, isAdmin, error, fetching, loading, loginWithGoogle, logout } = useAuth();
+  const { user, isLoggedIn, isAdmin, error, fetching, loading, loginWithGoogle, retrySignIn, logout } = useAuth();
   const [attempted, setAttempted] = useState(false);
 
   const settled = !loading && !fetching;
@@ -29,6 +29,10 @@ export default function LoginForm({ next }: { next: string | null }) {
   }, [leftover, logout]);
 
   const busy = loading || fetching || signedIn || leftover;
+  let buttonLabel = 'Continue with Google';
+  if (signedIn) buttonLabel = 'Opening your dashboard…';
+  else if (fetching) buttonLabel = 'Signing in…';
+  else if (unavailable) buttonLabel = 'Retry sign-in';
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted px-6 py-16">
@@ -54,7 +58,7 @@ export default function LoginForm({ next }: { next: string | null }) {
 
             {unavailable && !error ? (
               <p role="alert" className="w-full rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive">
-                You are signed in, but your dashboard is not available right now. Please try again in a little while.
+                Your Google account is signed in. Retry to finish opening your dashboard.
               </p>
             ) : null}
 
@@ -64,12 +68,19 @@ export default function LoginForm({ next }: { next: string | null }) {
               disabled={busy}
               onClick={() => {
                 setAttempted(true);
-                void loginWithGoogle();
+                if (unavailable) retrySignIn();
+                else void loginWithGoogle();
               }}
             >
               {busy ? <Loader2 className="animate-spin" aria-hidden /> : <GoogleMark />}
-              {signedIn ? 'Opening your dashboard…' : fetching ? 'Signing in…' : 'Continue with Google'}
+              {buttonLabel}
             </Button>
+
+            {unavailable && (
+              <Button size="inline" variant="link" onClick={() => void logout()}>
+                Use another account
+              </Button>
+            )}
 
             <Button asChild variant="link" size="inline">
               <Link href="/">Back to the site</Link>

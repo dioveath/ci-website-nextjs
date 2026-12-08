@@ -1,8 +1,10 @@
-import posthog from 'posthog-js';
+const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
-if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.i.posthog.com',
-    defaults: '2026-08-30'
+if (posthogKey) {
+  void import('posthog-js').then(({ default: posthog }) => {
+    posthog.init(posthogKey, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.i.posthog.com',
+      defaults: '2026-08-30'
+    });
   });
 }

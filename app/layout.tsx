@@ -11,6 +11,7 @@ import { siteSettingsFallback } from '../lib/sanity/fallbacks';
 const inter = Inter({
   subsets: ['latin'],
   style: ['normal', 'italic'],
+  preload: false,
   variable: '--font-inter',
   display: 'swap'
 });

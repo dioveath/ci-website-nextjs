@@ -5,7 +5,10 @@ const nextConfig = {
   reactStrictMode: true,
   turbopack: { root: __dirname },
   async redirects() {
-    return [{ source: '/services', destination: '/business', permanent: true }];
+    return [
+      { source: '/services', destination: '/business', permanent: true },
+      { source: '/register', destination: '/login', permanent: true }
+    ];
   },
   images: {
     remotePatterns: [
