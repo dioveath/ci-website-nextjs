@@ -53,6 +53,26 @@ describe('ids', () => {
 });
 
 describe('normalizeCourse', () => {
+  it('keeps legacy advanced courses in the Advanced group', () => {
+    const catalog = normalizeCourses([
+      { id: 'basics', title: 'Computer Basics', level: 'Beginner' },
+      { id: 'office', title: 'Office Skills', level: 'Intermediate' },
+      { id: 'web', title: 'Web Development', level: 'Advance' },
+      { id: 'apps', title: 'App Development', level: ' Advanced ' },
+      { id: 'ai', title: 'AI Engineering', level: 'Advanced' },
+    ]);
+
+    assert.deepEqual(
+      catalog.filter((item) => item.level === 'Advanced').map((item) => item.id),
+      ['web', 'apps', 'ai'],
+    );
+    assert.deepEqual(
+      catalog.filter((item) => item.level === 'Beginner').map((item) => item.id),
+      ['basics'],
+    );
+    assert.equal(catalog[1].level, 'Intermediate');
+  });
+
   it('fills defaults and computes totals', () => {
     assert.equal(course.totalLessons, 3);
     assert.equal(course.totalDurationSec, 900);

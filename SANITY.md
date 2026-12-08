@@ -29,14 +29,7 @@ Wired pages / components:
 - [`app/page.tsx`](app/page.tsx) — `getHomePage()` → hero / stories / app promo / feature video
 - [`app/contact/page.tsx`](app/contact/page.tsx) — `getContactPage()` → title / description, plus the contact details from site settings
 - [`app/business/page.tsx`](app/business/page.tsx) — `getBusinessPage()` → hero, hero figures, the services section (two primary services drawn large with their flow, then the rest), the reply and reach figures, steps, FAQ and booking. Every figure carries its source and link, which the page prints under it. Paste the Cal.com event link (`https://cal.com/<user>/<event>`) into **Business Page → Booking → Cal.com link** to show the booking calendar beside the enquiry form; without it the page shows only the form. Enquiries land in **Admin → Messages → Business enquiries**.
-- [`components/footer/Footer.tsx`](components/footer/Footer.tsx) — global, driven by
-  [`useSiteSettings()`](lib/sanity/hooks.ts). It is rendered on every
-  page as a client component, so it renders the static fallback on the
-  server / first client render (no hydration mismatch) and swaps in CMS data
-  after mount.
-- [`components/Navbar.tsx`](components/Navbar.tsx) — global header nav, driven by
-  [`useNavigation()`](lib/sanity/hooks.ts) (`navigation.headerLinks`).
-  Same render strategy as the footer: static fallback first, CMS data after mount.
+- The public page layout fetches navigation and footer settings on the server with a 60-second cache. The header and footer render published CMS values in the initial HTML and use the bundled defaults when the settings are unavailable.
 - [`app/blog/page.tsx`](app/blog/page.tsx) — **hybrid** (see below).
 
 ---
@@ -111,13 +104,7 @@ Add to the Next app's `.env.local` (project root):
 NEXT_PUBLIC_SANITY_PROJECT_ID=<your-project-id>
 ```
 
-The dataset defaults to `production` and the API version to `2024-01-01`. The
-menu and footer are read in the browser, so every origin the site runs on needs
-a CORS entry (from `studio/`):
-
-```bash
-pnpm exec sanity cors add https://charichainstitute.com.np --no-credentials
-```
+The dataset defaults to `production` and the API version to `2024-01-01`. The Next.js server reads the published menu and footer.
 
 Then in the project root: `nvm use && pnpm run dev` (Node >=24.12, pinned in `.nvmrc`). The wired pages now read
 from Sanity. Edit a course in the Studio → it shows on `/courses` (ISR

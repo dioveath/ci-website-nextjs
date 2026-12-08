@@ -45,6 +45,8 @@ pnpm run build
 pnpm start                # serve the production build
 ```
 
+With the production build running and Chrome installed, run `pnpm run audit:home` in another terminal. Pass a deployed homepage URL to check that environment. The command saves three mobile Lighthouse reports and exits with an error if any run scores below 100 for Performance or Best Practices.
+
 CI runs all of these checks except `pnpm start`. The emulator suites use an
 isolated demo project, need no credentials, and must run sequentially because
 they share test ports. Their ports differ from the development emulators.

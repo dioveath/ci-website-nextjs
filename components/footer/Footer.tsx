@@ -8,7 +8,7 @@ import Logo from '../brand/Logo';
 import Container from '../layout/Container';
 import { Separator } from '../ui/separator';
 import { cn } from '@/lib/utils';
-import { useSiteSettings } from '@/lib/sanity/hooks';
+import type { siteSettingsFallback } from '@/lib/sanity/fallbacks';
 
 function FooterLink({ href, label, active }: { href: string; label: string; active: boolean }) {
   return (
@@ -42,9 +42,8 @@ function LinkColumn({
   );
 }
 
-export default function Footer() {
+export default function Footer({ settings }: { settings: typeof siteSettingsFallback }) {
   const pathname = usePathname() ?? '/';
-  const settings = useSiteSettings();
   const contact = settings.contact ?? {};
 
   const details = [

@@ -36,7 +36,6 @@ export default function Spotlight({ course }: { course?: CatalogCourse }) {
           <div aria-hidden className="absolute -inset-8 -z-10 rounded-4xl bg-linear-to-br from-primary/25 via-highlight/15 to-transparent blur-3xl" />
           <Link
             href={`/courses/${course.id}`}
-            aria-label={`Open ${course.title}`}
             className="group block rounded-3xl outline-none transform-3d focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:lg:-rotate-y-9 motion-safe:lg:rotate-x-5 motion-safe:lg:hover:rotate-x-0 motion-safe:lg:hover:rotate-y-0"
           >
             <span className="block overflow-hidden rounded-3xl bg-card text-card-foreground shadow-deep ring-1 ring-foreground/10">

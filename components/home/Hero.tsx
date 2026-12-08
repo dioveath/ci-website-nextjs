@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 import Container from '../layout/Container';
-import HeroScene from './HeroScene';
+import HeroBackdrop from './HeroBackdrop';
 import StatFigure from '../content/StatFigure';
 import { Button } from '../ui/button';
 import { homePageFallback } from '../../lib/sanity/fallbacks';
@@ -17,18 +17,18 @@ export default function Hero({
   return (
     <section className="brand-band relative isolate flex min-h-svh flex-col overflow-hidden arc-bottom">
       <div aria-hidden className="hero-veil absolute inset-0 -z-10" />
-      <HeroScene className="absolute inset-0 -z-10 size-full" />
+      <HeroBackdrop />
 
       <Container className="flex flex-1 flex-col justify-center gap-7 pt-20 pb-16 md:pt-28">
-        <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl xl:text-8xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-1000">
+        <h1 className="max-w-4xl bg-linear-to-br from-on-brand from-40% to-on-brand-muted bg-clip-text pb-2 text-5xl leading-none font-semibold tracking-tighter text-transparent sm:text-6xl lg:text-7xl xl:text-8xl">
           {hero.title}
         </h1>
 
-        <p className="max-w-xl text-lg text-on-brand-muted md:text-xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-150 motion-safe:duration-1000 motion-safe:fill-mode-both">
+        <p className="max-w-xl text-lg text-on-brand-muted md:text-xl">
           {hero.subtitle}
         </p>
 
-        <div className="flex flex-wrap gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-300 motion-safe:duration-1000 motion-safe:fill-mode-both">
+        <div className="flex flex-wrap gap-3">
           <Button asChild size="xl" variant="highlight">
             <Link href={hero.ctaLink || '/login'}>
               {hero.ctaLabel}

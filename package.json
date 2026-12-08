@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "audit:home": "node scripts/audit-home.mjs",
     "contrast": "node scripts/contrast.mjs",
     "verify": "pnpm run typecheck && pnpm run lint && pnpm run contrast",
     "admin": "tsx --conditions=react-server scripts/admin.ts",

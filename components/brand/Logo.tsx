@@ -9,16 +9,15 @@ export default function Logo({ className }: { className?: string }) {
         alt="Charicha Institute"
         width={2048}
         height={699}
-        preload
+        sizes="110px"
         className={cn('w-auto dark:hidden', className)}
       />
       <Image
         src="/ci_logo_light_blue.png"
-        alt=""
-        aria-hidden
+        alt="Charicha Institute"
         width={1670}
         height={558}
-        preload
+        sizes="110px"
         className={cn('hidden w-auto dark:block', className)}
       />
     </>

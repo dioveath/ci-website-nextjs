@@ -2,10 +2,9 @@
 
 import { createContext, useState, useContext, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { deleteUser, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, type User } from "firebase/auth";
+import { onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, type User } from "firebase/auth";
 
 import { firebaseAuth } from "./firebase";
-import { createUser, getUser } from "./users";
 import { PROTECTED_PATHS, type SessionResponse } from "./session/shared";
 import type { UserData } from "../types";
 
@@ -20,6 +19,7 @@ export interface AuthContextValue {
   isAdmin: boolean;
   getIdToken: () => Promise<string | null>;
   loginWithGoogle: () => Promise<void>;
+  retrySignIn: () => void;
   logout: () => Promise<void>;
 }
 
@@ -33,28 +33,6 @@ export default function useAuth(): AuthContextValue {
 
 function messageOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
-}
-
-async function loadOrCreateProfile(authUser: User): Promise<UserData | null> {
-  const existing = await getUser(authUser.uid);
-  if (existing) return existing;
-
-  const profile = authUser.providerData[0];
-  const names = profile?.displayName ? profile.displayName.split(" ") : null;
-  try {
-    await createUser({
-      id: authUser.uid,
-      firstName: names && names[0],
-      lastName: names && names.length > 1 ? names[names.length - 1] : "",
-      email: authUser.email,
-      photoURL: profile?.photoURL,
-      phoneNumber: profile?.phoneNumber
-    });
-  } catch (e) {
-    deleteUser(authUser);
-    throw e;
-  }
-  return getUser(authUser.uid);
 }
 
 async function openServerSession(idToken: string): Promise<SessionResponse> {
@@ -85,6 +63,7 @@ export function AuthProvider(props: { children?: ReactNode }) {
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [signInAttempt, setSignInAttempt] = useState(0);
   const wasSignedIn = useRef(false);
 
   const handleError = (err: unknown) => {
@@ -106,6 +85,13 @@ export function AuthProvider(props: { children?: ReactNode }) {
       handleError(err);
       setFetching(false);
     });
+  };
+
+  const retrySignIn = () => {
+    setError(null);
+    setFetching(true);
+    // A new listener replays the current Firebase user, including after a failed profile write.
+    setSignInAttempt((attempt) => attempt + 1);
   };
 
   const logout = async () => {
@@ -142,11 +128,16 @@ export function AuthProvider(props: { children?: ReactNode }) {
 
     if (!auth) return undefined;
 
+    let active = true;
     const unsubscribe = onAuthStateChanged(auth, async (authUser) => {
+      const isCurrent = () => active && auth.currentUser?.uid === authUser?.uid;
+      if (!isCurrent()) return;
       setFetching(true);
 
       if (authUser) {
         const session = await authUser.getIdToken().then(openServerSession, () => null);
+
+        if (!isCurrent()) return;
 
         if (session && !session.ok && (session.error === "stale" || session.error === "invalid")) {
           wasSignedIn.current = false;
@@ -156,24 +147,31 @@ export function AuthProvider(props: { children?: ReactNode }) {
 
         wasSignedIn.current = true;
         setUser(authUser);
+        setUserData((profile) => profile?.id === authUser.uid ? profile : null);
         setHasSession(session?.ok === true);
 
         if (session?.ok) {
           setIsAdmin(session.isAdmin);
         } else {
           const claims = await authUser.getIdTokenResult().then((result) => result.claims, () => null);
+          if (!isCurrent()) return;
           setIsAdmin(claims?.admin === true);
         }
 
         try {
-          setUserData(await loadOrCreateProfile(authUser));
+          const { loadOrCreateProfile } = await import("./users");
+          const profile = await loadOrCreateProfile(authUser);
+          if (!isCurrent()) return;
+          setUserData(profile);
         } catch (e) {
+          if (!isCurrent()) return;
           handleError(e);
         }
       } else {
         if (wasSignedIn.current) {
           wasSignedIn.current = false;
           await closeServerSession();
+          if (!isCurrent()) return;
           router.refresh();
         }
         setUser(null);
@@ -186,8 +184,11 @@ export function AuthProvider(props: { children?: ReactNode }) {
       setLoading(false);
     });
 
-    return () => unsubscribe();
-  }, [router]);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [router, signInAttempt]);
 
   const value: AuthContextValue = {
     user,
@@ -200,6 +201,7 @@ export function AuthProvider(props: { children?: ReactNode }) {
     isAdmin,
     getIdToken,
     loginWithGoogle,
+    retrySignIn,
     logout
   };
 

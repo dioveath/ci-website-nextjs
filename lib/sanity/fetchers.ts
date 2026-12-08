@@ -5,6 +5,8 @@ import {
   coursesByIdsQuery,
   courseIdsQuery,
   homePageQuery,
+  navigationQuery,
+  siteSettingsQuery,
   contactPageQuery,
   businessPageQuery,
   postsQuery,
@@ -14,7 +16,7 @@ import {
 import { normalizeCourse, normalizeCourses, type RawCourse } from '../courses/catalog';
 import type { CatalogCourse, CourseId } from '../../types/courses';
 import { sampleCourses } from '../courses/sampleCatalog';
-import { homePageFallback, contactPageFallback, businessPageFallback } from './fallbacks';
+import { navigationFallback, siteSettingsFallback, homePageFallback, contactPageFallback, businessPageFallback } from './fallbacks';
 
 function messageOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
@@ -67,6 +69,25 @@ async function fetchSingleton<T extends object>(
     console.warn(`[sanity] ${label} failed, using fallback:`, messageOf(err));
     return fallback;
   }
+}
+
+export async function getSiteChrome() {
+  let data: { navigation?: Record<string, unknown>; settings?: Record<string, unknown> } | null = null;
+  if (sanityClient) {
+    try {
+      data = await sanityClient.fetch(
+        `{ "navigation": ${navigationQuery}, "settings": ${siteSettingsQuery} }`,
+        {},
+        { next: { revalidate: 60 } }
+      );
+    } catch (error) {
+      console.warn('[sanity] Navigation and footer fetch failed:', messageOf(error));
+    }
+  }
+  return {
+    navigation: mergeDefined(navigationFallback, data?.navigation),
+    settings: mergeDefined(siteSettingsFallback, data?.settings)
+  };
 }
 
 export async function getHomePage() {

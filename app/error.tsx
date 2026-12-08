@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-import PageShell from '../components/layout/PageShell';
+import PageFrame from '../components/layout/PageFrame';
 import Section from '../components/layout/Section';
 import SectionHeading from '../components/layout/SectionHeading';
 import { Button } from '../components/ui/button';
@@ -19,7 +19,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <PageShell>
+    <PageFrame>
       <Section space="lg">
         <div className="flex flex-col items-center gap-8">
           <SectionHeading
@@ -33,6 +33,6 @@ export default function Error({
           </Button>
         </div>
       </Section>
-    </PageShell>
+    </PageFrame>
   );
 }
